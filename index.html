@@ -43,11 +43,17 @@
   .ok { color: var(--ok); }
   .hidden { display: none; }
 
+  /* Animasi tunggu */
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: putar .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+
   /* Kotak OTP 6 digit */
   .otp-wrap { position: relative; margin-top: 4px; }
   .otp-boxes { display: flex; gap: 8px; justify-content: center; pointer-events: none; }
   .otp-boxes span { width: 44px; height: 52px; border: 1px solid var(--border); border-radius: 12px; background: var(--input); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
   .otp-boxes span.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(200, 162, 122, 0.25); }
+  .otp-boxes span.on::after { content: ''; width: 2px; height: 24px; border-radius: 1px; background: var(--accent); animation: kedip 1s steps(2, start) infinite; }
+  @keyframes kedip { to { visibility: hidden; } }
   #otp { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; margin: 0; padding: 0; border: 0; }
 
   /* Tombol tema terang/gelap */
@@ -181,11 +187,23 @@
     el.textContent = text;
     el.className = 'msg ' + (cls || '');
   }
+  // Pesan dengan animasi berputar, untuk saat siswa sedang menunggu.
+  function setLoading(text) {
+    const el = document.getElementById('msg');
+    el.className = 'msg';
+    el.textContent = '';
+    const s = document.createElement('span');
+    s.className = 'spinner';
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(text));
+  }
 
   function showStep(id) {
     ['step-email', 'step-otp', 'step-done'].forEach(function (s) {
       document.getElementById(s).classList.toggle('hidden', s !== id);
     });
+    // Langsung fokus ke kolom OTP, supaya siswa bisa mengetik tanpa klik dulu.
+    if (id === 'step-otp') otpInput.focus();
   }
 
   function startCooldown() {
@@ -224,7 +242,7 @@
     const email = document.getElementById('email').value.trim().toLowerCase();
     const btn = document.getElementById('btn-send');
     btn.disabled = true;
-    setMsg('Mengirim kode...');
+    setLoading('Mengirim kode...');
     const ok = await kirimOtp(email);
     btn.disabled = false;
     if (ok) {
@@ -249,7 +267,7 @@
     const btn = document.getElementById('btn-verify');
     btn.disabled = true;
     otpInput.readOnly = true;
-    setMsg('Memverifikasi...');
+    setLoading('Memverifikasi kode...');
     const { data, error } = await sb.auth.verifyOtp({
       email: currentEmail,
       token: token,
@@ -267,12 +285,12 @@
     }
     document.getElementById('done-email').textContent = data.user.email;
     showStep('step-done');
-    setMsg('');
-    lanjut();
+    setLoading('Sedang menyiapkan simulasi...');
+    setTimeout(lanjut, 800);
   });
 
   document.getElementById('btn-resend').addEventListener('click', async function () {
-    setMsg('Mengirim ulang kode...');
+    setLoading('Mengirim ulang kode...');
     const ok = await kirimOtp(currentEmail);
     if (ok) {
       setMsg('Kode baru sudah dikirim.', 'ok');
