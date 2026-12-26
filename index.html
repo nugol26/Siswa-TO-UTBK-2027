@@ -161,7 +161,18 @@
       box.classList.toggle('on', i === v.length && v.length < 6);
     });
   }
-  otpInput.addEventListener('input', renderOtp);
+  // Setelah 6 digit terisi, verifikasi langsung dijalankan tanpa perlu klik atau Enter.
+  otpInput.addEventListener('input', function () {
+    renderOtp();
+    if (otpInput.value.length === 6) document.getElementById('form-otp').requestSubmit();
+  });
+  // Enter saat kode belum lengkap: beri tahu, jangan diam saja.
+  otpInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && otpInput.value.length < 6) {
+      e.preventDefault();
+      setMsg('Masukkan 6 digit kode dari email.', 'err');
+    }
+  });
   renderOtp();
 
   function setMsg(text, cls) {
@@ -224,20 +235,33 @@
     }
   });
 
+  let verifying = false;
   document.getElementById('form-otp').addEventListener('submit', async function (e) {
     e.preventDefault();
+    if (verifying) return;
     const token = otpInput.value.trim();
+    if (token.length !== 6) {
+      setMsg('Masukkan 6 digit kode dari email.', 'err');
+      return;
+    }
+    verifying = true;
     const btn = document.getElementById('btn-verify');
     btn.disabled = true;
+    otpInput.readOnly = true;
     setMsg('Memverifikasi...');
     const { data, error } = await sb.auth.verifyOtp({
       email: currentEmail,
       token: token,
       type: 'email'
     });
+    verifying = false;
     btn.disabled = false;
+    otpInput.readOnly = false;
     if (error) {
       setMsg('Kode salah atau sudah kedaluwarsa.', 'err');
+      otpInput.value = '';
+      renderOtp();
+      otpInput.focus();
       return;
     }
     document.getElementById('done-email').textContent = data.user.email;
