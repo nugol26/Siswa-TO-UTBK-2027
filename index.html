@@ -132,8 +132,9 @@
     const n = new URLSearchParams(location.search).get('next');
     return n && n.indexOf('https://nugol26.github.io/') === 0 ? n : null;
   })();
+  // Kalau tidak ada ?next=, tetap kembali ke halaman simulasi.
   function lanjut() {
-    if (NEXT_URL) location.replace(NEXT_URL);
+    location.replace(NEXT_URL || 'https://nugol26.github.io/Simulasi-TO-UTBK-2027/');
   }
 
   // ---- Tema terang / gelap (kunci yang sama dengan halaman simulasi) ----
