@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F3D2B">
+<title>Masuk • Simulasi TO UTBK 2027</title>
+<script>
+  // Terapkan tema sebelum halaman tampil, supaya tidak ada kedipan warna.
+  (function () {
+    try {
+      if (localStorage.getItem('nugol_to_utbk_theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+  })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #F4ECE1; --card: #FAF6F0; --text: #1F3D2B; --muted: rgba(31, 61, 43, 0.85);
+    --border: #E2D5C3; --input: #FFFFFF; --btn: #1F3D2B; --btn-text: #F4ECE1;
+    --accent: #C8A27A; --err: #9F1239; --ok: #166534; --shadow: rgba(31, 61, 43, 0.08);
+    --track: #E2D5C3; --thumb: #FAF6F0;
+  }
+  html.dark {
+    --bg: #16291E; --card: #1F3D2B; --text: #F4ECE1; --muted: rgba(244, 236, 225, 0.85);
+    --border: #2F523C; --input: #16291E; --btn: #C8A27A; --btn-text: #16291E;
+    --accent: #C8A27A; --err: #FDA4AF; --ok: #86EFAC; --shadow: rgba(0, 0, 0, 0.3);
+    --track: #2F523C; --thumb: #C8A27A;
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; transition: background-color .3s, color .3s; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; max-width: 380px; width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px var(--shadow); transition: background-color .3s, border-color .3s; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; color: var(--muted); }
+  label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--input); color: var(--text); -webkit-appearance: none; appearance: none; }
+  input:focus { outline: 2px solid var(--accent); }
+  button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-text); font-weight: 700; font-size: 15px; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.link { background: none; color: var(--text); text-decoration: underline; font-weight: 600; font-size: 13px; margin-top: 10px; padding: 4px 0; width: auto; display: block; }
+  button.link:disabled { text-decoration: none; }
+  .msg { font-size: 13px; margin-top: 12px; min-height: 18px; }
+  .err { color: var(--err); }
+  .ok { color: var(--ok); }
+  .hidden { display: none; }
+
+  /* Kotak OTP 6 digit */
+  .otp-wrap { position: relative; margin-top: 4px; }
+  .otp-boxes { display: flex; gap: 8px; justify-content: center; pointer-events: none; }
+  .otp-boxes span { width: 44px; height: 52px; border: 1px solid var(--border); border-radius: 12px; background: var(--input); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+  .otp-boxes span.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(200, 162, 122, 0.25); }
+  #otp { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; margin: 0; padding: 0; border: 0; }
+
+  /* Tombol tema terang/gelap */
+  .theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 40; display: inline-flex; align-items: center; justify-content: space-between; width: 68px; height: 36px; margin: 0; padding: 4px; box-sizing: border-box; border-radius: 999px; background: var(--track); border: 1px solid rgba(200, 162, 122, 0.6); box-shadow: 0 1px 3px var(--shadow); cursor: pointer; transition: background-color .3s; }
+  .theme-toggle:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-toggle .thumb { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--thumb); box-shadow: 0 2px 6px var(--shadow); transition: transform .3s ease-out, background-color .3s; z-index: 0; }
+  html.dark .theme-toggle .thumb { transform: translateX(30px); }
+  .theme-toggle .ico { position: relative; z-index: 1; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; transition: color .3s, opacity .3s; }
+  .theme-toggle .ico svg { width: 16px; height: 16px; }
+  .theme-toggle .ico-sun { color: var(--text); opacity: 1; }
+  .theme-toggle .ico-moon { color: var(--text); opacity: .45; }
+  html.dark .theme-toggle .ico-sun { color: var(--text); opacity: .45; }
+  html.dark .theme-toggle .ico-moon { color: #16291E; opacity: 1; }
+</style>
+</head>
+<body>
+
+<button id="btn-theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Ganti tema" onclick="toggleTheme()">
+  <span class="thumb" aria-hidden="true"></span>
+  <span class="ico ico-sun" aria-hidden="true">
+    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+    </svg>
+  </span>
+  <span class="ico ico-moon" aria-hidden="true">
+    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+    </svg>
+  </span>
+</button>
+
+<div class="card">
+
+  <div id="step-email">
+    <h1>Masuk ke Simulasi TO</h1>
+    <p>Masukkan email Anda. Kami akan mengirim kode OTP ke email tersebut.</p>
+    <form id="form-email">
+      <label for="email">Email</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+      <button id="btn-send" type="submit">Kirim kode OTP</button>
+    </form>
+  </div>
+
+  <div id="step-otp" class="hidden">
+    <h1>Masukkan kode OTP</h1>
+    <p>Kode dikirim ke <strong id="show-email"></strong>. Cek juga folder spam.</p>
+    <form id="form-otp">
+      <label for="otp">Kode OTP</label>
+      <div class="otp-wrap">
+        <div class="otp-boxes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <input id="otp" name="one-time-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required aria-label="Kode OTP 6 digit">
+      </div>
+      <button id="btn-verify" type="submit">Verifikasi</button>
+    </form>
+    <button id="btn-resend" class="link" type="button" disabled>Kirim ulang kode</button>
+    <button id="btn-back" class="link" type="button">Ganti email</button>
+  </div>
+
+  <div id="step-done" class="hidden">
+    <h1>Berhasil masuk</h1>
+    <p>Anda masuk sebagai <strong id="done-email"></strong>.</p>
+    <button id="btn-logout" type="button">Keluar</button>
+  </div>
+
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+  // Nilai ini adalah publishable key, memang aman dipakai di browser.
+  const SUPABASE_URL = 'https://chhhndrodkvcfqpkinbs.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zu2X57faYlOdC4TEDC0q6A_mKgHK51o';
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let currentEmail = '';
+  let cooldownTimer = null;
+
+  // Alamat kembali setelah masuk, diambil dari ?next= (hanya boleh ke GitHub Pages milik nugol26).
+  const NEXT_URL = (function () {
+    const n = new URLSearchParams(location.search).get('next');
+    return n && n.indexOf('https://nugol26.github.io/') === 0 ? n : null;
+  })();
+  function lanjut() {
+    if (NEXT_URL) location.replace(NEXT_URL);
+  }
+
+  // ---- Tema terang / gelap (kunci yang sama dengan halaman simulasi) ----
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    document.getElementById('btn-theme-toggle').setAttribute('aria-checked', dark ? 'true' : 'false');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#16291E' : '#1F3D2B');
+  }
+  function toggleTheme() {
+    const dark = !document.documentElement.classList.contains('dark');
+    applyTheme(dark);
+    try { localStorage.setItem('nugol_to_utbk_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  applyTheme(document.documentElement.classList.contains('dark'));
+
+  // ---- Kotak OTP ----
+  const otpInput = document.getElementById('otp');
+  const otpBoxes = document.querySelectorAll('.otp-boxes span');
+  function renderOtp() {
+    const v = otpInput.value.replace(/\D/g, '').slice(0, 6);
+    otpInput.value = v;
+    otpBoxes.forEach(function (box, i) {
+      box.textContent = v[i] || '';
+      box.classList.toggle('on', i === v.length && v.length < 6);
+    });
+  }
+  otpInput.addEventListener('input', renderOtp);
+  renderOtp();
+
+  function setMsg(text, cls) {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'msg ' + (cls || '');
+  }
+
+  function showStep(id) {
+    ['step-email', 'step-otp', 'step-done'].forEach(function (s) {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+  }
+
+  function startCooldown() {
+    let sisa = 60;
+    const btn = document.getElementById('btn-resend');
+    btn.disabled = true;
+    clearInterval(cooldownTimer);
+    btn.textContent = 'Kirim ulang kode (' + sisa + ' dtk)';
+    cooldownTimer = setInterval(function () {
+      sisa--;
+      if (sisa <= 0) {
+        clearInterval(cooldownTimer);
+        btn.disabled = false;
+        btn.textContent = 'Kirim ulang kode';
+      } else {
+        btn.textContent = 'Kirim ulang kode (' + sisa + ' dtk)';
+      }
+    }, 1000);
+  }
+
+  async function kirimOtp(email) {
+    const { error } = await sb.auth.signInWithOtp({
+      email: email,
+      options: { shouldCreateUser: true }
+    });
+    if (error) {
+      setMsg('Kode belum bisa dikirim. Coba lagi nanti.', 'err');
+      return false;
+    }
+    return true;
+  }
+
+  // Pesan dibuat umum agar tidak membocorkan apakah email tertentu terdaftar.
+  document.getElementById('form-email').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const btn = document.getElementById('btn-send');
+    btn.disabled = true;
+    setMsg('Mengirim kode...');
+    const ok = await kirimOtp(email);
+    btn.disabled = false;
+    if (ok) {
+      currentEmail = email;
+      document.getElementById('show-email').textContent = email;
+      showStep('step-otp');
+      setMsg('Jika email valid, kode OTP sudah dikirim.', 'ok');
+      startCooldown();
+    }
+  });
+
+  document.getElementById('form-otp').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const token = otpInput.value.trim();
+    const btn = document.getElementById('btn-verify');
+    btn.disabled = true;
+    setMsg('Memverifikasi...');
+    const { data, error } = await sb.auth.verifyOtp({
+      email: currentEmail,
+      token: token,
+      type: 'email'
+    });
+    btn.disabled = false;
+    if (error) {
+      setMsg('Kode salah atau sudah kedaluwarsa.', 'err');
+      return;
+    }
+    document.getElementById('done-email').textContent = data.user.email;
+    showStep('step-done');
+    setMsg('');
+    lanjut();
+  });
+
+  document.getElementById('btn-resend').addEventListener('click', async function () {
+    setMsg('Mengirim ulang kode...');
+    const ok = await kirimOtp(currentEmail);
+    if (ok) {
+      setMsg('Kode baru sudah dikirim.', 'ok');
+      startCooldown();
+    }
+  });
+
+  document.getElementById('btn-back').addEventListener('click', function () {
+    clearInterval(cooldownTimer);
+    otpInput.value = '';
+    renderOtp();
+    showStep('step-email');
+    setMsg('');
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', async function () {
+    await sb.auth.signOut();
+    clearInterval(cooldownTimer);
+    currentEmail = '';
+    document.getElementById('email').value = '';
+    otpInput.value = '';
+    renderOtp();
+    document.getElementById('show-email').textContent = '';
+    showStep('step-email');
+    setMsg('Anda sudah keluar.', 'ok');
+  });
+
+  // Jika sudah pernah masuk, langsung tampilkan status masuk.
+  sb.auth.getSession().then(function (res) {
+    const session = res.data.session;
+    if (session) {
+      document.getElementById('done-email').textContent = session.user.email;
+      showStep('step-done');
+      lanjut();
+    }
+  });
+</script>
+</body>
+</html>
