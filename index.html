@@ -120,7 +120,6 @@
   <div id="step-done" class="hidden">
     <h1>Berhasil masuk</h1>
     <p>Anda masuk sebagai <strong id="done-email"></strong>.</p>
-    <button id="btn-logout" type="button">Keluar</button>
   </div>
 
   <div id="msg" class="msg"></div>
@@ -318,22 +317,12 @@
     setMsg('');
   });
 
-  document.getElementById('btn-logout').addEventListener('click', async function () {
-    await sb.auth.signOut();
-    clearInterval(cooldownTimer);
-    currentEmail = '';
-    currentNomor = '';
-    document.getElementById('email').value = '';
-    document.getElementById('nomor').value = '';
-    otpInput.value = '';
-    renderOtp();
-    document.getElementById('show-email').textContent = '';
-    showStep('step-email');
-    setMsg('Anda sudah keluar.', 'ok');
-  });
-
   // Jika sudah pernah masuk, langsung tampilkan status masuk.
-  sb.auth.getSession().then(function (res) {
+  // Tambahan ?keluar=1 menghapus sesi lama, supaya bisa mengetes alur login dari awal.
+  const minta_keluar = new URLSearchParams(location.search).has('keluar');
+  (minta_keluar ? sb.auth.signOut() : Promise.resolve())
+    .then(function () { return sb.auth.getSession(); })
+    .then(function (res) {
     const session = res.data.session;
     if (session) {
       document.getElementById('done-email').textContent = session.user.email;
