@@ -11,7 +11,7 @@
   h1 { font-size: 20px; margin: 0 0 6px; }
   p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; opacity: 0.85; }
   label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
-  input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #E2D5C3; border-radius: 12px; font-size: 15px; background: #fff; color: #1F3D2B; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #E2D5C3; border-radius: 12px; font-size: 16px; background: #fff; color: #1F3D2B; -webkit-appearance: none; appearance: none; }
   input:focus { outline: 2px solid #C8A27A; }
   button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: #1F3D2B; color: #F4ECE1; font-weight: 700; font-size: 15px; cursor: pointer; }
   button:disabled { opacity: 0.5; cursor: default; }
@@ -41,7 +41,7 @@
     <p>Kode dikirim ke <strong id="show-email"></strong>. Cek juga folder spam.</p>
     <form id="form-otp">
       <label for="otp">Kode OTP</label>
-      <input id="otp" inputmode="numeric" autocomplete="one-time-code" required placeholder="Kode dari email">
+      <input id="otp" name="one-time-code" type="text" inputmode="numeric" pattern="[0-9]*" minlength="6" maxlength="10" autocomplete="one-time-code" required placeholder="Kode dari email">
       <button id="btn-verify" type="submit">Verifikasi</button>
     </form>
     <button id="btn-resend" class="link" type="button" disabled>Kirim ulang kode</button>
