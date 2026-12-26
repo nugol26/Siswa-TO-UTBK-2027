@@ -90,10 +90,12 @@
 
   <div id="step-email">
     <h1>Masuk ke Simulasi TO</h1>
-    <p>Masukkan email Anda. Kami akan mengirim kode OTP ke email tersebut.</p>
+    <p>Masukkan email dan nomor peserta Anda. Kode OTP akan dikirim ke email tersebut.</p>
     <form id="form-email">
       <label for="email">Email</label>
       <input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+      <label for="nomor" style="margin-top:12px">Nomor peserta</label>
+      <input id="nomor" type="text" required autocomplete="off" autocapitalize="characters" placeholder="UTBK27-XXXXXXXX">
       <button id="btn-send" type="submit">Kirim kode OTP</button>
     </form>
   </div>
@@ -131,6 +133,7 @@
 
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let currentEmail = '';
+  let currentNomor = '';
   let cooldownTimer = null;
 
   // Alamat kembali setelah masuk, diambil dari ?next= (hanya boleh ke GitHub Pages milik nugol26).
@@ -224,7 +227,14 @@
     }, 1000);
   }
 
-  async function kirimOtp(email) {
+  // Langkah 1: email + nomor peserta harus cocok dengan data peserta di server.
+  // Langkah 2: baru OTP dikirim ke email tersebut.
+  async function kirimOtp(email, nomor) {
+    const cek = await sb.rpc('cek_login_peserta', { p_email: email, p_nomor: nomor });
+    if (cek.error || cek.data !== true) {
+      setMsg('Email atau nomor peserta tidak cocok.', 'err');
+      return false;
+    }
     const { error } = await sb.auth.signInWithOtp({
       email: email,
       options: { shouldCreateUser: true }
@@ -240,13 +250,15 @@
   document.getElementById('form-email').addEventListener('submit', async function (e) {
     e.preventDefault();
     const email = document.getElementById('email').value.trim().toLowerCase();
+    const nomor = document.getElementById('nomor').value.trim().toUpperCase();
     const btn = document.getElementById('btn-send');
     btn.disabled = true;
     setLoading('Mengirim kode...');
-    const ok = await kirimOtp(email);
+    const ok = await kirimOtp(email, nomor);
     btn.disabled = false;
     if (ok) {
       currentEmail = email;
+      currentNomor = nomor;
       document.getElementById('show-email').textContent = email;
       showStep('step-otp');
       setMsg('Jika email valid, kode OTP sudah dikirim.', 'ok');
@@ -291,7 +303,7 @@
 
   document.getElementById('btn-resend').addEventListener('click', async function () {
     setLoading('Mengirim ulang kode...');
-    const ok = await kirimOtp(currentEmail);
+    const ok = await kirimOtp(currentEmail, currentNomor);
     if (ok) {
       setMsg('Kode baru sudah dikirim.', 'ok');
       startCooldown();
@@ -310,7 +322,9 @@
     await sb.auth.signOut();
     clearInterval(cooldownTimer);
     currentEmail = '';
+    currentNomor = '';
     document.getElementById('email').value = '';
+    document.getElementById('nomor').value = '';
     otpInput.value = '';
     renderOtp();
     document.getElementById('show-email').textContent = '';
