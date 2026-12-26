@@ -165,7 +165,11 @@
 
   document.getElementById('btn-logout').addEventListener('click', async function () {
     await sb.auth.signOut();
+    clearInterval(cooldownTimer);
+    currentEmail = '';
     document.getElementById('email').value = '';
+    document.getElementById('otp').value = '';
+    document.getElementById('show-email').textContent = '';
     showStep('step-email');
     setMsg('Anda sudah keluar.', 'ok');
   });
