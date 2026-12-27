@@ -229,8 +229,16 @@
   // Langkah 1: email + nomor peserta harus cocok dengan data peserta di server.
   // Langkah 2: baru OTP dikirim ke email tersebut.
   async function kirimOtp(email, nomor) {
-    const cek = await sb.rpc('cek_login_peserta', { p_email: email, p_nomor: nomor });
-    if (cek.error || cek.data !== true) {
+    const cek = await sb.rpc('cek_status_login', { p_email: email, p_nomor: nomor });
+    if (cek.error) {
+      setMsg('Kode belum bisa dikirim. Coba lagi nanti.', 'err');
+      return false;
+    }
+    if (cek.data === 'nonaktif') {
+      setMsg('Akses Anda sudah tidak aktif. Silakan hubungi admin.', 'err');
+      return false;
+    }
+    if (cek.data !== 'ok') {
       setMsg('Email atau nomor peserta tidak cocok.', 'err');
       return false;
     }
