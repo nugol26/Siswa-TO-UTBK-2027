@@ -462,7 +462,7 @@
     if (t.percobaan === 'berjalan') {
       tombol = '<div class="aksi-to"><button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Lanjutkan</button></div>';
     } else if (t.percobaan === 'selesai') {
-      tombol = '<div class="aksi-to"><button type="button" class="tombol-kedua" data-hasil="' + esc(t.id) + '">Lihat Hasil</button>' +
+      tombol = '<div class="aksi-to"><button type="button" class="tombol-kedua" data-hasil="' + esc(t.id) + '">Lihat Rangkuman</button>' +
         '<button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Mulai Kembali</button></div>';
     } else {
       tombol = '<div class="aksi-to"><button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Mulai Tryout</button></div>';
@@ -491,7 +491,7 @@
       ? 'Coba ulang ' + Math.min(2, pool.length) + ' soal ini: ' + pool.slice(0, 2).map(function (s) { return s.id; }).join(', ') +
         (topikTop ? '. Topik yang paling sering salah: ' + topikTop + '.' : '.')
       : 'Tidak ada soal salah di subtes ini.';
-    const daftar = salah.map(function (s) {
+    const daftar = soal.map(function (s) {
       const st = statusSoal(s);
       return '<details class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
         '<summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">' +
