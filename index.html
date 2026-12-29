@@ -15,6 +15,12 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+  @font-face { font-family: 'Inter'; src: url('./fonts/Inter-Regular.woff') format('woff'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/Inter-Medium.woff') format('woff'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/Inter-SemiBold.woff') format('woff'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/Inter-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/Inter-ExtraBold.woff') format('woff'); font-weight: 800; font-display: swap; }
+
   :root {
     --bg: #F4ECE1; --card: #FAF6F0; --text: #1F3D2B; --muted: rgba(31, 61, 43, 0.85);
     --border: #E2D5C3; --input: #FFFFFF; --btn: #1F3D2B; --btn-text: #F4ECE1;
@@ -27,21 +33,21 @@
     --accent: #C8A27A; --err: #FDA4AF; --ok: #86EFAC; --shadow: rgba(0, 0, 0, 0.3);
     --track: #2F523C; --thumb: #C8A27A;
   }
-  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; transition: background-color .3s, color .3s; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; transition: background-color .3s, color .3s; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; max-width: 380px; width: 100%; box-sizing: border-box; box-shadow: 0 4px 16px var(--shadow); transition: background-color .3s, border-color .3s; }
-  h1 { font-size: 20px; margin: 0 0 6px; }
-  p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; color: var(--muted); }
-  label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
-  input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--input); color: var(--text); -webkit-appearance: none; appearance: none; }
-  input:focus { outline: 2px solid var(--accent); }
-  button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-text); font-weight: 700; font-size: 15px; cursor: pointer; }
-  button:disabled { opacity: 0.5; cursor: default; }
-  button.link { background: none; color: var(--text); text-decoration: underline; font-weight: 600; font-size: 13px; margin-top: 10px; padding: 4px 0; width: auto; display: block; }
-  button.link:disabled { text-decoration: none; }
+  body h1 { font-size: 20px; margin: 0 0 6px; }
+  body p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; color: var(--muted); }
+  body label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+  body input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--input); color: var(--text); -webkit-appearance: none; appearance: none; }
+  body input:focus { outline: 2px solid var(--accent); }
+  body button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-text); font-weight: 700; font-size: 15px; cursor: pointer; }
+  body button:disabled { opacity: 0.5; cursor: default; }
+  body button.link { background: none; color: var(--text); text-decoration: underline; font-weight: 600; font-size: 13px; margin-top: 10px; padding: 4px 0; width: auto; display: block; }
+  body button.link:disabled { text-decoration: none; }
   .msg { font-size: 13px; margin-top: 12px; min-height: 18px; }
   .err { color: var(--err); }
   .ok { color: var(--ok); }
-  .hidden { display: none; }
+  .hidden { display: none !important; }
 
   /* Animasi tunggu */
   .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: putar .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
@@ -58,6 +64,8 @@
 
   /* Tombol tema terang/gelap */
   .theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 40; display: inline-flex; align-items: center; justify-content: space-between; width: 68px; height: 36px; margin: 0; padding: 4px; box-sizing: border-box; border-radius: 999px; background: var(--track); border: 1px solid rgba(200, 162, 122, 0.6); box-shadow: 0 1px 3px var(--shadow); cursor: pointer; transition: background-color .3s; }
+  .keluar-top { position: fixed; top: 12px; right: 96px; z-index: 40; width: auto; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px var(--shadow); }
+  .keluar-top:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
   .theme-toggle:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
   .theme-toggle .thumb { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--thumb); box-shadow: 0 2px 6px var(--shadow); transition: transform .3s ease-out, background-color .3s; z-index: 0; }
   html.dark .theme-toggle .thumb { transform: translateX(30px); }
@@ -67,6 +75,21 @@
   .theme-toggle .ico-moon { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-sun { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-moon { color: #16291E; opacity: 1; }
+
+  /* Menu siswa (beranda dan hasil) */
+  #menu-screen { width: 100%; max-width: 56rem; margin: 40px auto 0; }
+  #menu-screen button { margin-top: 0; }
+  #menu-screen button:not(.w-full) { width: auto; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: 0 4px 16px var(--shadow); }
+  @media (min-width: 640px) { .panel { padding: 32px; } }
+  .panel-title { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .muted { color: var(--muted); }
+  .sub { font-size: 12px; font-weight: 600; opacity: .75; margin: 4px 0 0; }
+  .tombol-utama { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; margin: 0; padding: 10px 20px; border-radius: 16px; background: var(--btn); color: var(--btn-text); font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: 0; }
+  .tombol-kedua { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; margin: 0; padding: 10px 20px; border-radius: 16px; background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 800; cursor: pointer; }
+  .kartu-to { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
+  @media (min-width: 640px) { .kartu-to { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .aksi-to { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
@@ -86,7 +109,10 @@
   </span>
 </button>
 
-<div class="card">
+<button id="btn-keluar-top" class="keluar-top hidden" type="button">Keluar</button>
+
+<!-- ==================== LOGIN ==================== -->
+<div class="card" id="login-card">
 
   <div id="step-email">
     <h1>Masuk ke Simulasi TO</h1>
@@ -125,25 +151,55 @@
   <div id="msg" class="msg"></div>
 </div>
 
+<!-- ==================== MENU SISWA (beranda dan hasil) ==================== -->
+<main id="menu-screen" class="hidden">
+
+  <section id="beranda-screen" class="panel space-y-4">
+    <div>
+      <h1 class="panel-title">Daftar Tryout</h1>
+      <p id="beranda-identitas" class="sub"></p>
+    </div>
+    <p id="beranda-info" class="muted" style="font-size:14px;font-weight:500;">Memuat daftar TO...</p>
+    <div id="beranda-daftar" style="display:grid; gap:12px;"></div>
+  </section>
+
+  <section id="hasil-screen" class="panel space-y-4 hidden">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <h1 class="panel-title">Hasil Tryout</h1>
+      <button type="button" id="btn-kembali-daftar" class="link" style="margin:0; width:auto;">&larr; Daftar TO</button>
+    </div>
+    <p id="hasil-info" class="muted" style="font-size:14px;font-weight:500;"></p>
+    <div id="hasil-tabs" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+    <div id="hasil-isi" style="display:grid; gap:12px;"></div>
+  </section>
+
+</main>
+
+<!-- KaTeX dan renderer rumus, memakai salinan di repo simulasi -->
+<link rel="stylesheet" href="https://nugol26.github.io/Simulasi-TO-UTBK-2027/katex/katex.min.css?v=13">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { darkMode: 'class' };</script>
+<script src="https://nugol26.github.io/Simulasi-TO-UTBK-2027/katex/katex.min.js?v=13"></script>
+<script src="https://nugol26.github.io/Simulasi-TO-UTBK-2027/math-render.js?v=14"></script>
+
 <script>
   // Nilai ini adalah publishable key, memang aman dipakai di browser.
   const SUPABASE_URL = 'https://chhhndrodkvcfqpkinbs.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zu2X57faYlOdC4TEDC0q6A_mKgHK51o';
+  const HALAMAN_INI = location.origin + location.pathname;
+  const SIMULASI = 'https://nugol26.github.io/Simulasi-TO-UTBK-2027/';
 
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let currentEmail = '';
   let currentNomor = '';
   let cooldownTimer = null;
 
-  // Alamat kembali setelah masuk, diambil dari ?next= (hanya boleh ke GitHub Pages milik nugol26).
+  // Alamat kembali setelah masuk, dari ?next= (hanya boleh ke GitHub Pages milik nugol26).
+  // Dipakai saat siswa datang dari halaman simulasi yang meminta login.
   const NEXT_URL = (function () {
     const n = new URLSearchParams(location.search).get('next');
     return n && n.indexOf('https://nugol26.github.io/') === 0 ? n : null;
   })();
-  // Kalau tidak ada ?next=, tetap kembali ke halaman simulasi.
-  function lanjut() {
-    location.replace(NEXT_URL || 'https://nugol26.github.io/Simulasi-TO-UTBK-2027/');
-  }
 
   // ---- Tema terang / gelap (kunci yang sama dengan halaman simulasi) ----
   function applyTheme(dark) {
@@ -304,8 +360,8 @@
     }
     document.getElementById('done-email').textContent = data.user.email;
     showStep('step-done');
-    setLoading('Sedang menyiapkan simulasi...');
-    setTimeout(lanjut, 800);
+    setLoading('Sedang menyiapkan halaman siswa...');
+    setTimeout(setelahMasuk, 800);
   });
 
   document.getElementById('btn-resend').addEventListener('click', async function () {
@@ -325,19 +381,335 @@
     setMsg('');
   });
 
-  // Jika sudah pernah masuk, langsung tampilkan status masuk.
+  // ---- Setelah masuk ----
+  // Datang dari simulasi (?next=): kembali ke sana. Kalau tidak, tampilkan menu siswa.
+  function setelahMasuk() {
+    if (NEXT_URL) { location.replace(NEXT_URL); return; }
+    tampilMenu();
+  }
+
+  // Tombol Keluar: hapus sesi, lalu kembali ke tampilan login.
+  function keluar() {
+    sb.auth.signOut().then(function () { location.replace(HALAMAN_INI); }).catch(function () { location.replace(HALAMAN_INI); });
+  }
+
+  // Panggil Edge Function submit-tryout dengan sesi login pengguna.
+  function panggilFungsi(body) {
+    return sb.auth.getSession().then(function (r) {
+      const token = r.data && r.data.session && r.data.session.access_token;
+      if (!token) throw { code: 'belum_login' };
+      return fetch(SUPABASE_URL + '/functions/v1/submit-tryout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'apikey': SUPABASE_PUBLISHABLE_KEY },
+        body: JSON.stringify(body)
+      });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (!res.ok) throw { code: j.error || 'gagal', status: res.status };
+        return j;
+      });
+    });
+  }
+
+  // ==================== MENU SISWA ====================
+  let menuSiap = false;
+  let idleTimer = null;
+  let hasilTid = '', hasilCache = null;
+  let ulangQueue = [], ulangIdx = 0, ulangKode = '', ulangJawab = null, ulangBs = [], ulangHasil = null, ulangIsianVal = '';
+  const NAMA_SUBTES = { PU: 'Penalaran Umum', PK: 'Pengetahuan Kuantitatif', PM: 'Penalaran Matematika' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function mmss(d) { const m = Math.floor((d || 0) / 60), s = (d || 0) % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function kodeHuruf(i) { return typeof i === 'number' ? String.fromCharCode(65 + i) : '—'; }
+  function fmtJawab(tipe, v) {
+    if (v === null || v === undefined || v === '') return '—';
+    if (tipe === 'isian') return esc(v);
+    if (tipe === 'bs' && Array.isArray(v)) {
+      return v.map(function (b, i) { return (i + 1) + '. ' + (b === true ? 'Benar' : b === false ? 'Salah' : '—'); }).join(' · ');
+    }
+    if (Array.isArray(v)) return v.length ? v.map(kodeHuruf).join(', ') : '—';
+    return kodeHuruf(v);
+  }
+  function statusSoal(s) {
+    if (!s.dijawab) return ['Kosong', 'bg-slate-200 text-slate-700'];
+    if (s.skor >= 1) return ['Benar', 'bg-[#1F3D2B] text-[#F4ECE1]'];
+    if (s.skor > 0) return ['Sebagian', 'bg-amber-200 text-amber-900'];
+    return ['Salah', 'bg-rose-600 text-white'];
+  }
+  function tabClass(aktif) {
+    return 'min-h-[40px] px-4 py-2 rounded-xl text-sm font-extrabold cursor-pointer border ' +
+      (aktif ? 'bg-[#1F3D2B] text-[#F4ECE1] border-[#1F3D2B] dark:bg-[#C8A27A] dark:text-[#16291E] dark:border-[#C8A27A]'
+             : 'bg-[#F4ECE1] text-[#1F3D2B] border-[#E2D5C3] dark:bg-[#16291E] dark:text-[#F4ECE1] dark:border-[#2F523C]');
+  }
+  function statBox(label, nilai) {
+    return '<div class="p-3 rounded-xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#F4ECE1] dark:bg-[#16291E]">' +
+      '<p class="text-[11px] font-bold opacity-75">' + label + '</p><p class="text-lg font-extrabold">' + nilai + '</p></div>';
+  }
+  function fm(t) { return window.formatMathHtml ? window.formatMathHtml(t || '', true) : esc(t || ''); }
+
+  // Kartu TO: "Mulai Tryout" (belum ada hasil), "Lanjutkan" (sedang berjalan),
+  // dan "Lihat Hasil" + "Mulai Kembali" (sudah ada hasil terakhir).
+  function kartuTO(t) {
+    const subtes = t.subtes || [];
+    const total = subtes.reduce(function (a, x) { return a + (x.durasi_detik || 0); }, 0);
+    const rincian = subtes.map(function (x) { return esc(x.kode) + ' ' + mmss(x.durasi_detik); }).join(' &middot; ');
+    const kelasUtama = 'tombol-utama';
+    let tombol;
+    if (t.percobaan === 'berjalan') {
+      tombol = '<div class="aksi-to"><button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Lanjutkan</button></div>';
+    } else if (t.percobaan === 'selesai') {
+      tombol = '<div class="aksi-to"><button type="button" class="tombol-kedua" data-hasil="' + esc(t.id) + '">Lihat Hasil</button>' +
+        '<button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Mulai Kembali</button></div>';
+    } else {
+      tombol = '<div class="aksi-to"><button type="button" class="' + kelasUtama + '" data-to="' + esc(t.id) + '">Mulai Tryout</button></div>';
+    }
+    return '<div class="kartu-to">' +
+      '<div style="display:grid; gap:4px;">' +
+      '<p style="font-size:16px;font-weight:800;margin:0;">' + esc(t.nama) + '</p>' +
+      '<p class="sub" style="margin:0;">' + esc(t.id) + ' &middot; Total ' + mmss(total) + ' (menit:detik)</p>' +
+      '<p class="sub" style="margin:0;">' + rincian + '</p>' +
+      '</div>' + tombol + '</div>';
+  }
+
+  // ---- Hasil per subtes ----
+  function renderHasilTab(kode) {
+    const sub = (hasilCache.subtes || {})[kode] || { benar: 0, total: 0, skor: 0 };
+    const soal = (hasilCache.soal || []).filter(function (s) { return s.subtes === kode; });
+    const kosong = soal.filter(function (s) { return !s.dijawab; }).length;
+    const waktu = soal.reduce(function (a, s) { return a + (s.waktu || 0); }, 0);
+    const salah = soal.filter(function (s) { return s.skor < 1; });
+    const salahDijawab = salah.filter(function (s) { return s.dijawab; });
+    const hitung = {};
+    salahDijawab.forEach(function (s) { const t = s.topic || 'umum'; hitung[t] = (hitung[t] || 0) + 1; });
+    const topikTop = Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; })[0];
+    const pool = salahDijawab.length ? salahDijawab : salah;
+    const saran = pool.length
+      ? 'Coba ulang ' + Math.min(2, pool.length) + ' soal ini: ' + pool.slice(0, 2).map(function (s) { return s.id; }).join(', ') +
+        (topikTop ? '. Topik yang paling sering salah: ' + topikTop + '.' : '.')
+      : 'Tidak ada soal salah di subtes ini.';
+    const daftar = salah.map(function (s) {
+      const st = statusSoal(s);
+      return '<details class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
+        '<summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">' +
+        '<span class="text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span>' +
+        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + st[1] + '">' + st[0] + '</span></summary>' +
+        '<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">' +
+        '<div class="rounded-xl px-3 py-2 border border-[#E2D5C3] dark:border-[#2F523C]"><strong>Jawabanmu:</strong> ' + fmtJawab(s.tipe, s.jawaban) + '</div>' +
+        '<div class="rounded-xl px-3 py-2 border border-[#E2D5C3] dark:border-[#2F523C]"><strong>Kunci:</strong> ' + fmtJawab(s.tipe, s.kunci) + '</div></div>' +
+        '<p class="text-xs opacity-75 mt-2">Waktu: ' + mmss(s.waktu || 0) + '</p>' +
+        '<div class="mt-3 text-sm whitespace-pre-line leading-relaxed"><strong>Pembahasan:</strong>\n' + fm(s.pembahasan || 'Belum ada pembahasan.') + '</div></details>';
+    }).join('');
+    return '<div class="space-y-3">' +
+      (salah.length ? '<button type="button" data-ulang="' + esc(kode) + '" class="' + tabClass(false) + ' self-start">Kerjakan ulang soal salah ' + esc(kode) + ' (' + salah.length + ')</button>' : '') +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
+      statBox('Benar', (sub.benar || 0) + ' / ' + (sub.total || 0)) +
+      statBox('Kosong', kosong) +
+      statBox('Waktu', mmss(waktu)) +
+      statBox('Skor', Math.round((sub.skor || 0) * 100) / 100) + '</div>' +
+      '<div class="p-4 rounded-2xl bg-[#F4ECE1] dark:bg-[#16291E] border border-[#E2D5C3] dark:border-[#2F523C]">' +
+      '<p class="text-xs font-bold opacity-75">Saran</p><p class="text-sm font-semibold">' + esc(saran) + '</p></div>' +
+      (daftar || '<p class="text-sm opacity-75">Semua soal di subtes ini benar.</p>') +
+      '</div>';
+  }
+  function pilihTabHasil(kode) {
+    if (!hasilCache) return;
+    document.getElementById('hasil-isi').innerHTML = renderHasilTab(kode);
+    document.querySelectorAll('#hasil-tabs button').forEach(function (b) {
+      b.className = tabClass(b.getAttribute('data-kode') === kode);
+    });
+  }
+  function bukaHasil(tid) {
+    hasilTid = tid;
+    document.getElementById('beranda-screen').classList.add('hidden');
+    document.getElementById('hasil-screen').classList.remove('hidden');
+    const info = document.getElementById('hasil-info');
+    info.textContent = 'Memuat hasil...';
+    document.getElementById('hasil-tabs').innerHTML = '';
+    document.getElementById('hasil-isi').innerHTML = '';
+    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: tid }).then(function (j) {
+      hasilCache = j.hasil || { soal: [], subtes: {} };
+      info.textContent = 'Hasil ' + tid + '. Pilih subtes untuk melihat ringkasan dan pembahasan.';
+      document.getElementById('hasil-tabs').innerHTML = ['PU', 'PK', 'PM'].map(function (k) {
+        return '<button type="button" data-kode="' + k + '">' + k + ' · ' + NAMA_SUBTES[k] + '</button>';
+      }).join('');
+      pilihTabHasil('PU');
+    }).catch(function (e) {
+      info.textContent = 'Hasil belum bisa dimuat (' + esc((e && e.code) || 'gagal') + ').';
+    });
+  }
+  function kembaliDaftar() {
+    document.getElementById('hasil-screen').classList.add('hidden');
+    document.getElementById('beranda-screen').classList.remove('hidden');
+  }
+
+  // ---- Kerjakan ulang soal yang salah (tanpa timer, tidak mengubah skor) ----
+  function pilihSel(b) {
+    Array.prototype.forEach.call(b.parentNode.children, function (c) {
+      if (c.hasAttribute('data-idx')) c.className = tabClass(c === b) + ' block w-full text-left';
+      else c.className = tabClass(c === b);
+    });
+  }
+  function tampilSalahIsi(pesan) {
+    const info = document.getElementById('hasil-info');
+    if (info) info.textContent = pesan;
+  }
+  function mulaiUlang(kode) {
+    ulangKode = kode; ulangIdx = 0; ulangJawab = null; ulangBs = []; ulangHasil = null; ulangIsianVal = '';
+    document.getElementById('hasil-isi').innerHTML = '<p class="text-sm opacity-75">Memuat soal...</p>';
+    panggilFungsi({ aksi: 'siswa_ulang_daftar', tryout_id: hasilTid }).then(function (j) {
+      ulangQueue = (j.soal || []).filter(function (s) { return s.subtes === kode; });
+      if (!ulangQueue.length) {
+        document.getElementById('hasil-isi').innerHTML = '<p class="text-sm">Tidak ada soal salah di subtes ini.</p>';
+        return;
+      }
+      renderUlang();
+    }).catch(function () { tampilSalahIsi('Soal kerjakan ulang belum bisa dimuat.'); });
+  }
+  function renderUlang() {
+    const s = ulangQueue[ulangIdx];
+    const k = s.konten || {};
+    const kepala = '<div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-extrabold">Kerjakan ulang ' + esc(ulangKode) + ' · soal ' + (ulangIdx + 1) + ' dari ' + ulangQueue.length + '</p><button type="button" id="ulang-kembali" class="text-sm font-bold underline cursor-pointer">Kembali ke ringkasan</button></div>';
+    const passage = k.passage ? '<div class="text-sm whitespace-pre-line leading-relaxed p-3 rounded-xl bg-[#F4ECE1] dark:bg-[#16291E]">' + (k.passageTitle ? '<strong>' + esc(k.passageTitle) + '</strong>\n' : '') + fm(k.passage) + '</div>' : '';
+    const teks = '<div class="text-sm sm:text-base whitespace-pre-line leading-relaxed">' + fm(k.text) + '</div>';
+    let pilihan = '';
+    if (s.tipe === 'bs') {
+      pilihan = (k.statements || []).map(function (st, i) {
+        const v = ulangBs[i];
+        return '<div class="flex flex-wrap items-center justify-between gap-2 text-sm"><span>' + (i + 1) + '. ' + fm(st.text) + '</span><span class="flex gap-1">' +
+          '<button type="button" data-bs="' + i + '" data-v="true" class="' + tabClass(v === true) + '">Benar</button>' +
+          '<button type="button" data-bs="' + i + '" data-v="false" class="' + tabClass(v === false) + '">Salah</button></span></div>';
+      }).join('');
+    } else if (s.tipe === 'isian') {
+      pilihan = '<input id="ulang-isian" type="text" inputmode="decimal" placeholder="Tulis angka saja" value="' + esc(ulangIsianVal) + '" class="w-full rounded-xl border border-[#E2D5C3] dark:border-[#2F523C] px-3 py-2 text-sm bg-[#FAF6F0] dark:bg-[#16291E]">';
+    } else {
+      pilihan = (k.options || []).map(function (o, i) {
+        return '<button type="button" data-idx="' + i + '" class="' + tabClass(ulangJawab === i) + ' block w-full text-left">' + String.fromCharCode(65 + i) + '. ' + fm(o) + '</button>';
+      }).join('');
+    }
+    let aksi;
+    if (ulangHasil) {
+      aksi = '<div class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#F4ECE1] dark:bg-[#16291E] space-y-2">' +
+        '<p class="text-sm font-extrabold">' + (ulangHasil.benar ? 'Benar' : 'Belum tepat') + '</p>' +
+        '<p class="text-sm"><strong>Kunci:</strong> ' + fmtJawab(s.tipe, ulangHasil.kunci) + '</p>' +
+        '<div class="text-sm whitespace-pre-line leading-relaxed"><strong>Pembahasan:</strong>\n' + fm(ulangHasil.pembahasan || 'Belum ada pembahasan.') + '</div></div>' +
+        '<button type="button" id="ulang-lanjut" class="' + tabClass(true) + ' self-start">' + (ulangIdx + 1 < ulangQueue.length ? 'Soal berikutnya' : 'Selesai') + '</button>';
+    } else {
+      aksi = '<button type="button" id="ulang-cek" class="' + tabClass(true) + ' self-start">Cek jawaban</button>';
+    }
+    document.getElementById('hasil-isi').innerHTML = '<div class="space-y-3">' + kepala + passage + teks + '<div class="space-y-2">' + pilihan + '</div>' + aksi + '</div>';
+  }
+  function cekUlang() {
+    const s = ulangQueue[ulangIdx];
+    const n = (s.konten && s.konten.statements) ? s.konten.statements.length : 0;
+    let jawab = null, err = '';
+    if (s.tipe === 'bs') {
+      for (let i = 0; i < n; i++) if (typeof ulangBs[i] !== 'boolean') err = 'Isi Benar atau Salah untuk setiap pernyataan.';
+      jawab = ulangBs.slice(0, n);
+    } else if (s.tipe === 'isian') {
+      const el = document.getElementById('ulang-isian');
+      ulangIsianVal = el ? el.value : '';
+      jawab = ulangIsianVal.trim();
+      if (!jawab) err = 'Tulis jawabanmu dulu.';
+    } else {
+      jawab = ulangJawab;
+      if (jawab === null) err = 'Pilih jawaban dulu.';
+    }
+    if (err) { tampilSalahIsi(err); return; }
+    panggilFungsi({ aksi: 'siswa_ulang_cek', tryout_id: hasilTid, soal_id: s.id, jawaban: jawab }).then(function (j) {
+      ulangHasil = j;
+      renderUlang();
+    }).catch(function () { tampilSalahIsi('Jawaban belum bisa diperiksa. Coba lagi.'); });
+  }
+  function selesaiUlang() {
+    document.getElementById('hasil-isi').innerHTML = '<div class="space-y-3"><p class="text-sm font-extrabold">Selesai mengerjakan ulang ' + esc(ulangKode) + '.</p>' +
+      '<p class="text-sm opacity-80">Skor TO tidak berubah. Latihan ini hanya untuk memperdalam materi.</p>' +
+      '<button type="button" id="ulang-kembali" class="' + tabClass(true) + ' self-start">Kembali ke ringkasan</button></div>';
+  }
+  function hasilKlik(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-ulang')) { mulaiUlang(b.getAttribute('data-ulang')); return; }
+    if (b.hasAttribute('data-idx')) { ulangJawab = Number(b.getAttribute('data-idx')); pilihSel(b); return; }
+    if (b.hasAttribute('data-bs')) { ulangBs[Number(b.getAttribute('data-bs'))] = b.getAttribute('data-v') === 'true'; pilihSel(b); return; }
+    if (b.id === 'ulang-cek') { cekUlang(); return; }
+    if (b.id === 'ulang-lanjut') {
+      ulangIdx++; ulangJawab = null; ulangBs = []; ulangHasil = null; ulangIsianVal = '';
+      if (ulangIdx < ulangQueue.length) renderUlang(); else selesaiUlang();
+      return;
+    }
+    if (b.id === 'ulang-kembali') pilihTabHasil(ulangKode);
+  }
+
+  // ---- Daftar TO ----
+  function muatDaftarTO() {
+    const info = document.getElementById('beranda-info');
+    const daftar = document.getElementById('beranda-daftar');
+    panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
+      const list = j.tryouts || [];
+      const idt = document.getElementById('beranda-identitas');
+      if (idt && j.nomor_peserta) idt.textContent += '  ·  Nomor peserta: ' + j.nomor_peserta;
+      if (!list.length) { info.textContent = 'Belum ada TO yang dibuka. Tunggu pengumuman dari admin.'; daftar.innerHTML = ''; return; }
+      info.textContent = 'Pilih TO. Setiap TO bisa dikerjakan ulang selama masih dibuka.';
+      daftar.innerHTML = list.map(kartuTO).join('');
+    }).catch(function (e) {
+      info.textContent = (e && e.code === 'tidak_aktif')
+        ? 'Akun Anda belum aktif. Hubungi admin.'
+        : 'Daftar TO gagal dimuat. Muat ulang halaman.';
+    });
+  }
+
+  // Logout otomatis setelah 30 menit tanpa aktivitas, khusus menu siswa.
+  function pasangIdle() {
+    function reset() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(keluar, 30 * 60 * 1000);
+    }
+    ['click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+      document.addEventListener(ev, reset, { passive: true });
+    });
+    reset();
+  }
+
+  function tampilMenu() {
+    if (!menuSiap) {
+      menuSiap = true;
+      document.getElementById('beranda-daftar').addEventListener('click', function (e) {
+        const h = e.target.closest('button[data-hasil]');
+        if (h) { bukaHasil(h.getAttribute('data-hasil')); return; }
+        const b = e.target.closest('button[data-to]');
+        if (b) location.href = SIMULASI + '?to=' + encodeURIComponent(b.getAttribute('data-to'));
+      });
+      document.getElementById('hasil-isi').addEventListener('click', hasilKlik);
+      document.getElementById('btn-kembali-daftar').addEventListener('click', kembaliDaftar);
+      document.getElementById('btn-keluar-top').addEventListener('click', keluar);
+      pasangIdle();
+    }
+    document.getElementById('login-card').classList.add('hidden');
+    document.getElementById('menu-screen').classList.remove('hidden');
+    document.getElementById('btn-keluar-top').classList.remove('hidden');
+    sb.auth.getSession().then(function (r) {
+      const u = r.data && r.data.session && r.data.session.user;
+      const idt = document.getElementById('beranda-identitas');
+      if (idt && u) idt.textContent = 'Email: ' + (u.email || '-');
+    });
+    muatDaftarTO();
+  }
+
+  // ---- Awal halaman ----
   // Tambahan ?keluar=1 menghapus sesi lama, supaya bisa mengetes alur login dari awal.
   const minta_keluar = new URLSearchParams(location.search).has('keluar');
   (minta_keluar ? sb.auth.signOut() : Promise.resolve())
     .then(function () { return sb.auth.getSession(); })
     .then(function (res) {
-    const session = res.data.session;
-    if (session) {
-      document.getElementById('done-email').textContent = session.user.email;
-      showStep('step-done');
-      lanjut();
-    }
-  });
+      const session = res.data.session;
+      if (!session) return;
+      if (NEXT_URL) { location.replace(NEXT_URL); return; }
+      tampilMenu();
+    });
 </script>
 </body>
 </html>
