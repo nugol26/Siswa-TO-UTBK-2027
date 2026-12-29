@@ -140,7 +140,6 @@
       <button id="btn-verify" type="submit">Verifikasi</button>
     </form>
     <button id="btn-resend" class="link" type="button" disabled>Kirim ulang kode</button>
-    <button id="btn-back" class="link" type="button">Ganti email</button>
   </div>
 
   <div id="step-done" class="hidden">
@@ -371,14 +370,6 @@
       setMsg('Kode baru sudah dikirim.', 'ok');
       startCooldown();
     }
-  });
-
-  document.getElementById('btn-back').addEventListener('click', function () {
-    clearInterval(cooldownTimer);
-    otpInput.value = '';
-    renderOtp();
-    showStep('step-email');
-    setMsg('');
   });
 
   // ---- Setelah masuk ----
@@ -651,7 +642,6 @@
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
       const list = j.tryouts || [];
       const idt = document.getElementById('beranda-identitas');
-      if (idt && j.nomor_peserta) idt.textContent += '  ·  Nomor peserta: ' + j.nomor_peserta;
       if (!list.length) { info.textContent = 'Belum ada TO yang dibuka. Tunggu pengumuman dari admin.'; daftar.innerHTML = ''; return; }
       info.textContent = 'Pilih TO. Setiap TO bisa dikerjakan ulang selama masih dibuka.';
       daftar.innerHTML = list.map(kartuTO).join('');
