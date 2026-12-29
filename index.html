@@ -168,6 +168,7 @@
       <button type="button" id="btn-kembali-daftar" class="link" style="margin:0; width:auto;">&larr; Daftar TO</button>
     </div>
     <p id="hasil-info" class="muted" style="font-size:14px;font-weight:500;"></p>
+    <div id="hasil-mode" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
     <div id="hasil-tabs" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
     <div id="hasil-isi" style="display:grid; gap:12px;"></div>
   </section>
@@ -516,25 +517,39 @@
   };
   let hasilMode = 'rangkuman';
   let hasilKodeAktif = 'PU';
+  function chipSoal(s) {
+    return '<span class="px-3 py-1.5 rounded-lg text-sm font-bold ' + (s.dijawab ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + esc(s.id) + '</span>';
+  }
+  function kartuRemedial(judul, list, saran) {
+    return '<div class="p-4 rounded-2xl bg-[#F4ECE1] dark:bg-[#16291E] border border-[#E2D5C3] dark:border-[#2F523C] space-y-2">' +
+      '<p class="text-sm font-extrabold">' + esc(judul) + ' · ' + list.length + ' soal</p>' +
+      '<div class="flex flex-wrap gap-2">' + list.map(chipSoal).join('') + '</div>' +
+      '<p class="text-sm">' + esc(saran) + '</p></div>';
+  }
+  // Remedial: hanya nomor soal dan penyebab. Tanpa pembahasan.
   function renderRemedial(kode) {
     const soal = (hasilCache.soal || []).filter(function (s) { return s.subtes === kode; });
     const perlu = soal.filter(function (s) { return s.skor < 1; });
+    if (!perlu.length) return '<p class="text-sm">Semua soal di subtes ini sudah benar.</p>';
     const tagMap = hasilCache.mikrocek || {};
-    const hitung = {};
-    perlu.forEach(function (s) { if (s.dijawab && tagMap[s.id]) hitung[tagMap[s.id]] = (hitung[tagMap[s.id]] || 0) + 1; });
-    const kosong = perlu.filter(function (s) { return !s.dijawab; }).length;
-    const chips = perlu.map(function (s) {
-      return '<span class="px-3 py-1.5 rounded-lg text-sm font-bold ' + (s.dijawab ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + esc(s.id) + '</span>';
+    const salah = perlu.filter(function (s) { return s.dijawab; });
+    const kosong = perlu.filter(function (s) { return !s.dijawab; });
+    const grup = {};
+    const tanpaTag = [];
+    salah.forEach(function (s) {
+      const t = tagMap[s.id];
+      if (t) { (grup[t] = grup[t] || []).push(s); } else { tanpaTag.push(s); }
+    });
+    const kartuTag = Object.keys(grup).map(function (t) {
+      return kartuRemedial(t, grup[t], SARAN_TAG[t] || '');
     }).join('');
-    const baris = Object.keys(hitung).map(function (t) {
-      return '<li><strong>' + esc(t) + ' (' + hitung[t] + ' soal)</strong>: ' + esc(SARAN_TAG[t] || '') + '</li>';
-    }).join('');
-    const barisKosong = kosong ? '<li><strong>Belum dijawab (' + kosong + ' soal)</strong>: Soal yang tidak dijawab tidak bisa dinilai. Biasakan tetap menjawab dengan tebakan terbaik.</li>' : '';
+    const kartuTanpaTag = tanpaTag.length ? kartuRemedial('Penyebab belum dipilih', tanpaTag, 'Di halaman simulasi, pilih penyebab untuk tiap soal salah agar bagian ini lebih jelas.') : '';
+    const kartuKosong = kosong.length ? kartuRemedial('Belum dijawab', kosong, 'Soal yang tidak dijawab tidak bisa dinilai. Biasakan tetap menjawab dengan tebakan terbaik.') : '';
     return '<div class="space-y-4">' +
-      '<p class="text-sm font-extrabold">Remedial ' + esc(kode) + ' · ' + perlu.length + ' soal perlu diulang</p>' +
-      (perlu.length ? '<div class="flex flex-wrap gap-2">' + chips + '</div>' : '<p class="text-sm">Semua soal di subtes ini sudah benar.</p>') +
-      (perlu.length ? '<div class="p-4 rounded-2xl bg-[#F4ECE1] dark:bg-[#16291E] border border-[#E2D5C3] dark:border-[#2F523C]"><p class="text-xs font-bold opacity-75">Bagian yang perlu diulang</p><ul class="text-sm space-y-2 mt-2 list-disc pl-5">' + barisKosong + baris + '</ul></div>' : '') +
-      '<p class="text-xs opacity-75">Untuk mengulang, tekan Mulai Kembali di kartu TO.</p></div>';
+      '<p class="text-sm font-extrabold">Remedial ' + esc(kode) + ' · ' + perlu.length + ' soal perlu diulang (' + salah.length + ' salah, ' + kosong.length + ' kosong)</p>' +
+      '<div class="flex flex-wrap gap-2">' + perlu.map(chipSoal).join('') + '</div>' +
+      kartuTag + kartuTanpaTag + kartuKosong +
+      '<p class="text-xs opacity-75">Pembahasan ada di Rangkuman. Untuk mengulang, tekan Mulai Kembali di kartu TO.</p></div>';
   }
   function pilihTabHasil(kode) {
     if (!hasilCache) return;
@@ -542,7 +557,7 @@
     document.querySelectorAll('#hasil-tabs button[data-kode]').forEach(function (b) {
       b.className = tabClass(b.getAttribute('data-kode') === kode);
     });
-    document.querySelectorAll('#hasil-tabs button[data-mode]').forEach(function (b) {
+    document.querySelectorAll('#hasil-mode button[data-mode]').forEach(function (b) {
       b.className = tabClass(b.getAttribute('data-mode') === hasilMode);
     });
     hasilKodeAktif = kode;
@@ -559,17 +574,19 @@
     document.getElementById('hasil-screen').classList.remove('hidden');
     const info = document.getElementById('hasil-info');
     info.textContent = 'Memuat hasil...';
+    document.getElementById('hasil-mode').innerHTML = '';
     document.getElementById('hasil-tabs').innerHTML = '';
     document.getElementById('hasil-isi').innerHTML = '';
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: tid }).then(function (j) {
       hasilCache = j.hasil || { soal: [], subtes: {} };
       info.textContent = 'Hasil ' + tid + '. Pilih subtes untuk melihat ringkasan dan pembahasan.';
       hasilMode = 'rangkuman';
+      document.getElementById('hasil-mode').innerHTML =
+        '<button type="button" data-mode="rangkuman">Rangkuman</button>' +
+        '<button type="button" data-mode="remedial">Remedial</button>';
       document.getElementById('hasil-tabs').innerHTML = ['PU', 'PK', 'PM'].map(function (k) {
         return '<button type="button" data-kode="' + k + '">' + k + ' · ' + NAMA_SUBTES[k] + '</button>';
-      }).join('') +
-        '<button type="button" data-mode="rangkuman" style="margin-left:auto;">Rangkuman</button>' +
-        '<button type="button" data-mode="remedial">Remedial</button>';
+      }).join('');
       pilihTabHasil('PU');
     }).catch(function (e) {
       info.textContent = 'Hasil belum bisa dimuat (' + esc((e && e.code) || 'gagal') + ').';
@@ -718,6 +735,7 @@
       });
       document.getElementById('hasil-isi').addEventListener('click', hasilKlik);
       document.getElementById('hasil-tabs').addEventListener('click', hasilTabKlik);
+      document.getElementById('hasil-mode').addEventListener('click', hasilTabKlik);
       document.getElementById('btn-kembali-daftar').addEventListener('click', kembaliDaftar);
       document.getElementById('btn-keluar-top').addEventListener('click', keluar);
       pasangIdle();
