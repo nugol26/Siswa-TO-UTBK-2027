@@ -478,10 +478,13 @@
     salahDijawab.forEach(function (s) { const t = s.topic || 'umum'; hitung[t] = (hitung[t] || 0) + 1; });
     const topikTop = Object.keys(hitung).sort(function (a, b) { return hitung[b] - hitung[a]; })[0];
     const pool = salahDijawab.length ? salahDijawab : salah;
-    const saran = pool.length
-      ? 'Coba ulang ' + Math.min(2, pool.length) + ' soal ini: ' + pool.slice(0, 2).map(function (s) { return s.id; }).join(', ') +
-        (topikTop ? '. Topik yang paling sering salah: ' + topikTop + '.' : '.')
-      : 'Tidak ada soal salah di subtes ini.';
+    const tagKrit = hasilCache.mikrocek || {};
+    const hitungTag = {};
+    salah.forEach(function (s) { const t = tagKrit[s.id]; if (t) hitungTag[t] = (hitungTag[t] || 0) + 1; });
+    const ringkasTag = Object.keys(hitungTag).map(function (t) { return t + ' ' + hitungTag[t]; }).join(' · ');
+    const saran = ringkasTag
+      ? 'Penyebab kesalahan (mikrocek): ' + ringkasTag + '.'
+      : 'Belum ada penyebab kesalahan yang dipilih di mikrocek.';
     const daftar = soal.map(function (s) {
       const st = statusSoal(s);
       return '<details class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
@@ -495,7 +498,6 @@
         '<div class="mt-3 text-sm whitespace-pre-line leading-relaxed"><strong>Pembahasan:</strong>\n' + fm(s.pembahasan || 'Belum ada pembahasan.') + '</div></details>';
     }).join('');
     return '<div class="space-y-3">' +
-      (salah.length ? '<button type="button" data-ulang="' + esc(kode) + '" class="' + tabClass(false) + ' self-start">Kerjakan ulang soal salah ' + esc(kode) + ' (' + salah.length + ')</button>' : '') +
       '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
       statBox('Benar', (sub.benar || 0) + ' / ' + (sub.total || 0)) +
       statBox('Kosong', kosong) +
@@ -506,12 +508,50 @@
       (daftar || '<p class="text-sm opacity-75">Semua soal di subtes ini benar.</p>') +
       '</div>';
   }
+  const SARAN_TAG = {
+    'Tidak Tahu Konsep': 'Pelajari lagi definisi dan rumus dasar topiknya, lalu kerjakan 3 sampai 5 soal sejenis.',
+    'Salah Hitung': 'Tulis langkah perhitungan dengan rapi, dan perhatikan tanda negatif serta satuan.',
+    'Kurang Teliti': 'Periksa lagi pertanyaan akhir soal sebelum memilih jawaban.',
+    'Kehabisan Waktu': 'Latih pengerjaan dengan batas waktu, dan lewati soal yang terlalu lama.'
+  };
+  let hasilMode = 'rangkuman';
+  let hasilKodeAktif = 'PU';
+  function renderRemedial(kode) {
+    const soal = (hasilCache.soal || []).filter(function (s) { return s.subtes === kode; });
+    const perlu = soal.filter(function (s) { return s.skor < 1; });
+    const tagMap = hasilCache.mikrocek || {};
+    const hitung = {};
+    perlu.forEach(function (s) { if (s.dijawab && tagMap[s.id]) hitung[tagMap[s.id]] = (hitung[tagMap[s.id]] || 0) + 1; });
+    const kosong = perlu.filter(function (s) { return !s.dijawab; }).length;
+    const chips = perlu.map(function (s) {
+      return '<span class="px-3 py-1.5 rounded-lg text-sm font-bold ' + (s.dijawab ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + esc(s.id) + '</span>';
+    }).join('');
+    const baris = Object.keys(hitung).map(function (t) {
+      return '<li><strong>' + esc(t) + ' (' + hitung[t] + ' soal)</strong>: ' + esc(SARAN_TAG[t] || '') + '</li>';
+    }).join('');
+    const barisKosong = kosong ? '<li><strong>Belum dijawab (' + kosong + ' soal)</strong>: Soal yang tidak dijawab tidak bisa dinilai. Biasakan tetap menjawab dengan tebakan terbaik.</li>' : '';
+    return '<div class="space-y-4">' +
+      '<p class="text-sm font-extrabold">Remedial ' + esc(kode) + ' · ' + perlu.length + ' soal perlu diulang</p>' +
+      (perlu.length ? '<div class="flex flex-wrap gap-2">' + chips + '</div>' : '<p class="text-sm">Semua soal di subtes ini sudah benar.</p>') +
+      (perlu.length ? '<div class="p-4 rounded-2xl bg-[#F4ECE1] dark:bg-[#16291E] border border-[#E2D5C3] dark:border-[#2F523C]"><p class="text-xs font-bold opacity-75">Bagian yang perlu diulang</p><ul class="text-sm space-y-2 mt-2 list-disc pl-5">' + barisKosong + baris + '</ul></div>' : '') +
+      '<p class="text-xs opacity-75">Untuk mengulang, tekan Mulai Kembali di kartu TO.</p></div>';
+  }
   function pilihTabHasil(kode) {
     if (!hasilCache) return;
-    document.getElementById('hasil-isi').innerHTML = renderHasilTab(kode);
-    document.querySelectorAll('#hasil-tabs button').forEach(function (b) {
+    document.getElementById('hasil-isi').innerHTML = hasilMode === 'remedial' ? renderRemedial(kode) : renderHasilTab(kode);
+    document.querySelectorAll('#hasil-tabs button[data-kode]').forEach(function (b) {
       b.className = tabClass(b.getAttribute('data-kode') === kode);
     });
+    document.querySelectorAll('#hasil-tabs button[data-mode]').forEach(function (b) {
+      b.className = tabClass(b.getAttribute('data-mode') === hasilMode);
+    });
+    hasilKodeAktif = kode;
+  }
+  function hasilTabKlik(e) {
+    const b = e.target.closest('button');
+    if (!b || !hasilCache) return;
+    if (b.hasAttribute('data-kode')) { pilihTabHasil(b.getAttribute('data-kode')); return; }
+    if (b.hasAttribute('data-mode')) { hasilMode = b.getAttribute('data-mode'); pilihTabHasil(hasilKodeAktif); }
   }
   function bukaHasil(tid) {
     hasilTid = tid;
@@ -524,9 +564,12 @@
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: tid }).then(function (j) {
       hasilCache = j.hasil || { soal: [], subtes: {} };
       info.textContent = 'Hasil ' + tid + '. Pilih subtes untuk melihat ringkasan dan pembahasan.';
+      hasilMode = 'rangkuman';
       document.getElementById('hasil-tabs').innerHTML = ['PU', 'PK', 'PM'].map(function (k) {
         return '<button type="button" data-kode="' + k + '">' + k + ' · ' + NAMA_SUBTES[k] + '</button>';
-      }).join('');
+      }).join('') +
+        '<button type="button" data-mode="rangkuman" style="margin-left:auto;">Rangkuman</button>' +
+        '<button type="button" data-mode="remedial">Remedial</button>';
       pilihTabHasil('PU');
     }).catch(function (e) {
       info.textContent = 'Hasil belum bisa dimuat (' + esc((e && e.code) || 'gagal') + ').';
@@ -674,6 +717,7 @@
         if (b) location.href = SIMULASI + '?to=' + encodeURIComponent(b.getAttribute('data-to'));
       });
       document.getElementById('hasil-isi').addEventListener('click', hasilKlik);
+      document.getElementById('hasil-tabs').addEventListener('click', hasilTabKlik);
       document.getElementById('btn-kembali-daftar').addEventListener('click', kembaliDaftar);
       document.getElementById('btn-keluar-top').addEventListener('click', keluar);
       pasangIdle();
