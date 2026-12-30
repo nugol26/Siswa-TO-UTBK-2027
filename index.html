@@ -90,7 +90,12 @@
   .logo-kotak { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #C8A27A; color: #1F3D2B; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
   .logo-judul { margin: 0; font-size: 15px; font-weight: 800; color: #F4ECE1; line-height: 1.25; }
   .logo-sub { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--side-aktif); }
-  .profil { display: flex; align-items: center; gap: 12px; padding: 14px 8px; border-top: 1px solid rgba(244, 236, 225, 0.15); }
+  .profil { display: flex; align-items: center; gap: 12px; padding: 4px 8px 16px; }
+  .logo-main { padding: 0 0 22px; margin-bottom: 4px; }
+  .logo-main .logo-judul { color: var(--text); }
+  .logo-main .logo-sub { color: #B88F63; }
+  html.dark .logo-main .logo-judul { color: #F4ECE1; }
+  html.dark .logo-main .logo-sub { color: #C8A27A; }
   .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--side-aktif); color: #1F3D2B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
   .profil-nama { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .edit-link { display: inline; width: auto; margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--side-aktif); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }
@@ -239,8 +244,7 @@
 <div class="shell hidden" id="app-shell">
 
   <aside class="sidebar">
-    <div class="logo"><span class="logo-kotak">N</span><div><p class="logo-judul">Nugol - Nugas Online</p><p class="logo-sub">Panel Siswa</p></div></div>
-
+    
     <div class="profil">
       <div class="avatar" id="sb-avatar">R</div>
       <div style="min-width:0;">
@@ -262,6 +266,7 @@
   </aside>
 
   <main class="main">
+    <div class="logo logo-main"><span class="logo-kotak">N</span><div><p class="logo-judul">Nugol - Nugas Online</p><p class="logo-sub">Panel Siswa</p></div></div>
     <div class="sapaan">
       <h1>Welcome Back, <span id="welcome-nama"></span></h1>
       <p class="muted" id="welcome-email"></p>
