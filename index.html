@@ -148,6 +148,30 @@
   .tombol-utama { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin: 0; padding: 10px 18px; border: 0; border-radius: 16px; background: var(--btn); color: var(--btn-text); font-size: 15px; font-weight: 800; cursor: pointer; }
   .tombol-utama:disabled { opacity: .45; cursor: default; }
   .tombol-kedua { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin: 0; padding: 8px 16px; border-radius: 16px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 800; cursor: pointer; }
+  .kt-card { display: grid; gap: 22px; padding: 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 4px 16px var(--shadow); }
+  @media (min-width: 900px) { .kt-card { grid-template-columns: 7fr 5fr; align-items: center; padding: 28px; } }
+  .kt-brand { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 16px; background: var(--bg); border: 1px solid rgba(200, 162, 122, 0.7); }
+  .kt-brand svg { width: 36px; height: 36px; flex-shrink: 0; }
+  .kt-brand .kt-b1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); line-height: 1.25; }
+  .kt-brand .kt-b2 { margin: 0; font-size: 11px; font-weight: 600; color: #B88F63; }
+  html.dark .kt-brand .kt-b2 { color: var(--accent); }
+  .kt-title { margin: 0; font-size: clamp(1.55rem, 4.2vw, 2.4rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+  .kt-desc { margin: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .kt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kt-chip { padding: 7px 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
+  .kt-panel { padding: 18px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
+  .kt-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .kt-row:last-of-type { border-bottom: 0; }
+  .kt-row span { font-weight: 600; color: var(--muted); }
+  .kt-row strong { font-weight: 800; text-align: right; }
+  .kt-btn { width: 100%; min-height: 50px; margin-top: 14px; padding: 12px 18px; border: 0; border-radius: 16px; background: var(--btn); color: var(--btn-text); font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px var(--shadow); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .kt-btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+  .kt-sekunder { width: 100%; min-height: 42px; margin-top: 10px; padding: 10px 18px; border-radius: 16px; background: transparent; color: var(--text); border: 1px solid var(--accent); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .kt-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .kt-status.buka { background: var(--btn); color: var(--btn-text); }
+  .kt-status.tutup { background: var(--track); color: var(--muted); }
+  .sim-blok { margin-bottom: 18px; }
+  .sim-frame { display: block; width: 100%; border: 0; border-radius: 20px; background: transparent; }
   .catatan-tutup { font-size: 12px; color: var(--muted); margin-top: 10px; }
   @media (min-width: 900px) {
     .kartu-to2 { grid-template-columns: 1fr 300px; }
@@ -656,41 +680,25 @@
     });
   }
 
+  // Tinggi iframe menyesuaikan isi halaman simulasi.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://nugol26.github.io' || !e.data || !e.data.tinggiSimulasi) return;
+    document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
+      if (f.getAttribute('data-frame-to') === String(e.data.to)) {
+        f.style.height = Math.min(2000, Math.max(200, e.data.tinggiSimulasi + 4)) + 'px';
+      }
+    });
+  });
+
   // ---- Daftar TO: kartu langsung tampil, disusun ke bawah ----
   function kartuTO(t) {
-    const subtes = t.subtes || [];
-    const total = subtes.reduce(function (a, x) { return a + (x.durasi_detik || 0); }, 0);
-    const urutan = subtes.map(function (x) { return esc(x.kode); }).join(' → ');
-    const chips = subtes.map(function (x) {
-      return '<span class="chip-sub">' + esc(x.kode) + ' • ' + (x.jumlah_soal || 0) + ' Soal (' + mmss(x.durasi_detik) + ')</span>';
-    }).join('');
-    const dibuka = t.status === 'dibuka';
-    const badge = dibuka ? '<span class="badge badge-buka">Dibuka</span>' : '<span class="badge badge-tutup">Ditutup</span>';
-    let label = 'Mulai Simulasi';
-    if (t.percobaan === 'berjalan') label = 'Lanjutkan';
-    else if (t.percobaan === 'selesai') label = 'Mulai Kembali';
-    const aksiMulai = dibuka
-      ? '<button type="button" class="tombol-utama" data-to="' + esc(t.id) + '">' + label + ' →</button>'
-      : '<button type="button" class="tombol-utama" disabled>TO ditutup</button>';
+    // Kartu diambil langsung dari halaman simulasi (mode embed), jadi desainnya tidak diulang di menu.
     const lihat = t.percobaan === 'selesai'
-      ? '<button type="button" class="tombol-kedua" data-lihat-hasil="' + esc(t.id) + '">Lihat Rangkuman</button>'
+      ? '<button type="button" class="tombol-kedua" data-lihat-hasil="' + esc(t.id) + '" style="margin-top:10px;">Lihat Rangkuman</button>'
       : '';
-    const batas = t.kadaluarsa_at ? tglWaktu(t.kadaluarsa_at) : 'Tanpa batas';
-    const catatan = dibuka ? '' : '<p class="catatan-tutup">TO ini sudah ditutup. Hasil yang sudah ada tetap bisa dilihat.</p>';
-    return '<div class="kartu-to2">' +
-      '<div class="kartu-kiri">' +
-        '<div class="kartu-atas"><div><p class="to-judul-besar">' + esc(t.nama) + '</p><p class="sub">' + esc(t.id) + '</p></div>' + badge + '</div>' +
-        '<p class="muted-kecil">Subtes berurutan ' + urutan + '.</p>' +
-        '<div class="chips">' + chips + '</div>' +
-      '</div>' +
-      '<div><div class="kartu-kanan">' +
-        '<div class="baris-info"><span>Total Waktu</span><strong>' + menitDetik(total) + '</strong></div>' +
-        '<div class="baris-info"><span>Subtes</span><strong>' + urutan + '</strong></div>' +
-        '<div class="baris-info"><span>Batas</span><strong>' + esc(batas) + '</strong></div>' +
-        '<div class="baris-info"><span>Evaluasi</span><strong>Sistem &amp; AI (opsional)</strong></div>' +
-        '<div class="aksi-to" style="flex-direction:column;">' + aksiMulai + lihat + '</div>' +
-      '</div>' + catatan + '</div>' +
-    '</div>';
+    return '<div class="sim-blok">' +
+      '<iframe class="sim-frame" data-frame-to="' + esc(t.id) + '" src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
+      lihat + '</div>';
   }
   function renderDaftar() {
     const list = document.getElementById('daftar-list');
