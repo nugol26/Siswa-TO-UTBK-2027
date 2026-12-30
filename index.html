@@ -67,12 +67,12 @@
 
   /* Pojok kanan atas: tema dan keluar (sama di login dan di menu siswa) */
   .theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 40; display: inline-flex; align-items: center; justify-content: space-between; width: 68px; height: 36px; margin: 0; padding: 4px; box-sizing: border-box; border-radius: 999px; background: var(--track); border: 1px solid rgba(200, 162, 122, 0.6); box-shadow: 0 1px 3px var(--shadow); cursor: pointer; transition: background-color .3s; }
-  .theme-toggle.tema-app { position: static; top: auto; right: auto; display: none; }
+  .theme-toggle.tema-app { position: fixed; top: 12px; right: 12px; z-index: 40; display: none; }
   body.app-mode .theme-toggle.tema-login { display: none; }
   body.app-mode .theme-toggle.tema-app { display: inline-flex; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 24px; }
   .topbar-aksi { display: flex; align-items: center; gap: 10px; }
-  .theme-toggle:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .theme-toggle .thumb { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--thumb); box-shadow: 0 2px 6px var(--shadow); transition: transform .3s ease-out, background-color .3s; z-index: 0; }
   html.dark .theme-toggle .thumb { transform: translateX(30px); }
   .theme-toggle .ico { position: relative; z-index: 1; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; transition: color .3s, opacity .3s; }
@@ -81,7 +81,7 @@
   .theme-toggle .ico-moon { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-sun { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-moon { color: #16291E; opacity: 1; }
-  .keluar-top { position: static; width: auto; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px var(--shadow); }
+  .keluar-top { position: fixed; top: 12px; right: 96px; z-index: 40; width: auto; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px var(--shadow); }
   .keluar-top:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ===== Tampilan siswa: sidebar + konten ===== */
