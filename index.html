@@ -269,7 +269,7 @@
 
   <main class="main">
     <div class="topbar">
-      <div class="logo logo-main"><span class="logo-kotak">N</span><div><p class="logo-judul">Nugol - Nugas Online</p><p class="logo-sub">Panel Siswa</p></div></div>
+      <div class="logo logo-main"><svg viewBox="0 0 100 100" width="44" height="44" style="flex-shrink:0" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="24" fill="#FAF6F0" stroke="#1F3D2B" stroke-width="5"/><rect x="13" y="13" width="74" height="74" rx="18" fill="#1F3D2B"/><path d="M35 70V30H43.5L60.5 55.5V30H68V70H59.8L42.5 44V70H35Z" fill="#FAF6F0"/></svg><div><p class="logo-judul">Nugol - Nugas Online</p><p class="logo-sub">Panel Siswa</p></div></div>
       <div class="topbar-aksi">
         <button id="btn-keluar" class="keluar-top hidden" type="button">Keluar</button>
         <button id="btn-theme-app" class="theme-toggle tema-app" type="button" role="switch" aria-checked="false" aria-label="Ganti tema" onclick="toggleTheme()">
@@ -296,6 +296,10 @@
     <!-- Daftar TO: selalu tampil -->
     <section class="sec" id="sec-daftar">
       <p class="sec-judul">Daftar TO</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 22px 0;">
+        <p class="muted-kecil" style="margin:0;">Status TO bisa berubah kapan saja. Tekan Muat ulang untuk melihat TO yang baru dibuka atau ditutup.</p>
+        <button type="button" class="tombol-kedua" data-muat-ulang="1">Muat ulang</button>
+      </div>
       <div class="daftar-list" id="daftar-list">
         <div class="muted-kecil"><span class="spinner spinner-besar"></span>Memuat daftar TO...</div>
       </div>
