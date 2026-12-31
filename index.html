@@ -735,7 +735,7 @@
     // Kartu diambil langsung dari halaman simulasi (mode embed), jadi desainnya tidak diulang di menu.
     // Tombol "Lihat Rangkuman" dihapus (keputusan 136).
     return '<div class="sim-blok">' +
-      '<iframe class="sim-frame" data-frame-to="' + esc(t.id) + '" src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1' + infoTO(t) + '" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
+      '<iframe class="sim-frame" loading="lazy" data-frame-to="' + esc(t.id) + '" data-src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1' + infoTO(t) + '" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
       '</div>';
   }
   function renderDaftar() {
@@ -748,6 +748,29 @@
     const sedangBerjalan = daftarTO.filter(function (t) { return t.percobaan === 'berjalan'; });
     const tampil = sedangBerjalan.length ? sedangBerjalan.slice(0, 1) : daftarTO;
     list.innerHTML = tampil.map(kartuTO).join('');
+    pasangIframeMalas(list);
+  }
+
+  // Satu kartu TO memuat seluruh halaman simulasi, jadi iframe baru diisi saat kartunya mendekati layar.
+  // Tanpa ini, sepuluh TO berarti sepuluh salinan halaman simulasi dimuat sekaligus di satu tab (keputusan 64).
+  function pasangIframeMalas(wadah) {
+    const frames = wadah.querySelectorAll('iframe[data-src]');
+    if (!frames.length) return;
+    function isi(f) {
+      const src = f.getAttribute('data-src');
+      if (!src) return;
+      f.removeAttribute('data-src');
+      f.src = src;
+    }
+    if (!('IntersectionObserver' in window)) { frames.forEach(isi); return; }
+    const pengamat = new IntersectionObserver(function (entri) {
+      entri.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        isi(x.target);
+        pengamat.unobserve(x.target);
+      });
+    }, { rootMargin: '300px' });
+    frames.forEach(function (f) { pengamat.observe(f); });
   }
   function renderDaftarGagal(pesan) {
     document.getElementById('daftar-list').innerHTML =
@@ -765,7 +788,7 @@
       renderListHasil('hasil');
       renderListHasil('remedial');
       renderNavSub();
-      daftarTO.filter(function (x) { return x.percobaan === 'selesai'; }).forEach(cekMikrocekTerbuka);
+      cekStatusTO();
     }).catch(function (e) {
       renderDaftarGagal(e && e.code === 'tidak_aktif'
         ? 'Akun Anda belum aktif. Hubungi admin.'
@@ -970,8 +993,24 @@
     const list = daftarTO.filter(function (t) { return t.percobaan === 'selesai'; });
     return list.length ? list[list.length - 1] : null;
   }
-  // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan (server menjawab siswa_hasil tanpa error).
+  // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan.
   const mikrocekTerbuka = {};
+  // Satu panggilan ringan untuk semua TO, supaya menu tidak menarik seluruh soal dan pembahasan
+  // hanya untuk mengecek status (keputusan 64). Kalau server belum punya aksi ini, dipakai cara lama.
+  function cekStatusTO() {
+    const selesai = daftarTO.filter(function (x) { return x.percobaan === 'selesai'; });
+    if (!selesai.length) { renderNavSub(); renderListHasil('remedial'); return; }
+    panggilFungsi({ aksi: 'siswa_status_to' }).then(function (j) {
+      (j.status || []).forEach(function (s) {
+        mikrocekTerbuka[s.tryout_id] = !!s.dirilis;
+        mikrocekInfo[s.tryout_id] = { perlu: !!s.mikrocek_perlu, sudah: !!s.mikrocek_sudah };
+      });
+      renderNavSub(); renderListHasil('remedial');
+    }).catch(function (e) {
+      if (e && e.code === 'aksi_tidak_dikenal') { selesai.forEach(cekMikrocekTerbuka); return; }
+      renderNavSub(); renderListHasil('remedial');
+    });
+  }
   function cekMikrocekTerbuka(t) {
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
       mikrocekTerbuka[t.id] = true;
