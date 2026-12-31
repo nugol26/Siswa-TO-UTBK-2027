@@ -626,7 +626,6 @@
     });
   }
   function mmss(d) { const m = Math.floor((d || 0) / 60), s = (d || 0) % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
-  function menitDetik(d) { return Math.floor((d || 0) / 60) + ' Menit ' + ((d || 0) % 60) + ' Detik'; }
   function tglWaktu(iso) {
     return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
   }
