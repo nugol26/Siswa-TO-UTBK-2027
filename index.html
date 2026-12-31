@@ -581,6 +581,7 @@
   // ==================== TAMPILAN SISWA ====================
   let menuSiap = false;
   let idleTimer = null;
+  let resetIdle = null;   // dipanggil saat ada aktivitas di dalam simulasi (iframe), supaya sesi tidak dianggap diam
   let emailUser = '';
   let namaPeserta = null;   // nama dari database (tabel peserta), null jika belum pernah diisi
   let daftarTO = [];
@@ -682,7 +683,10 @@
 
   // Tinggi iframe menyesuaikan isi halaman simulasi.
   window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://nugol26.github.io' || !e.data || !e.data.tinggiSimulasi) return;
+    if (e.origin !== 'https://nugol26.github.io' || !e.data) return;
+    // Aktivitas siswa di dalam simulasi (iframe) dihitung sebagai aktivitas di menu.
+    if (e.data.aktivitas && resetIdle) resetIdle();
+    if (!e.data.tinggiSimulasi) return;
     document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
       if (f.getAttribute('data-frame-to') === String(e.data.to)) {
         f.style.height = Math.min(2000, Math.max(200, e.data.tinggiSimulasi + 4)) + 'px';
@@ -900,7 +904,8 @@
       clearTimeout(idleTimer);
       idleTimer = setTimeout(keluar, 30 * 60 * 1000);
     }
-    ['click', 'keydown', 'touchstart', 'mousemove'].forEach(function (ev) {
+    resetIdle = reset;
+    ['click', 'keydown', 'touchstart', 'mousemove', 'wheel', 'scroll'].forEach(function (ev) {
       document.addEventListener(ev, reset, { passive: true });
     });
     reset();
