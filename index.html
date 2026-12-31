@@ -755,8 +755,7 @@
       renderListHasil('hasil');
       renderListHasil('remedial');
       renderNavSub();
-      const tTerakhir = toTerakhirSelesai();
-      if (tTerakhir) cekMikrocekTerbuka(tTerakhir);
+      daftarTO.filter(function (x) { return x.percobaan === 'selesai'; }).forEach(cekMikrocekTerbuka);
     }).catch(function (e) {
       renderDaftarGagal(e && e.code === 'tidak_aktif'
         ? 'Akun Anda belum aktif. Hubungi admin.'
@@ -773,7 +772,9 @@
   }
   function renderListHasil(mode) {
     const id = mode === 'hasil' ? 'hasil-list' : 'remedial-list';
-    const list = daftarTO.filter(function (t) { return t.percobaan === 'selesai'; });
+    const list = daftarTO.filter(function (t) {
+      return t.percobaan === 'selesai' && (mode === 'hasil' || remedialTerbuka(t));
+    });
     document.getElementById(id).innerHTML = list.length
       ? list.map(function (t) { return itemHasil(t, mode); }).join('')
       : '<p class="muted-kecil">Belum ada hasil TO. Selesaikan satu TO dulu.</p>';
@@ -951,11 +952,20 @@
   // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan (server menjawab siswa_hasil tanpa error).
   const mikrocekTerbuka = {};
   function cekMikrocekTerbuka(t) {
-    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function () {
-      mikrocekTerbuka[t.id] = true; renderNavSub();
+    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
+      mikrocekTerbuka[t.id] = true;
+      mikrocekInfo[t.id] = { perlu: !!j.mikrocek_perlu, sudah: !!j.mikrocek_sudah };
+      renderNavSub(); renderListHasil('remedial');
     }).catch(function () {
-      mikrocekTerbuka[t.id] = false; renderNavSub();
+      mikrocekTerbuka[t.id] = false;
+      renderNavSub(); renderListHasil('remedial');
     });
+  }
+  // Remedial muncul setelah Mikrocek TO itu selesai (atau tidak diperlukan).
+  function remedialTerbuka(t) {
+    if (!mikrocekTerbuka[t.id]) return false;
+    const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
+    return info.sudah || !info.perlu;
   }
   function renderNavSub() {
     const t = toTerakhirSelesai();
