@@ -186,6 +186,20 @@
   .tab-btn { width: auto; min-height: 40px; margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
   .tab-btn.aktif { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
   .muted-kecil { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .hasil-kartu { padding: 4px 0; }
+  .tabel-hasil { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tabel-hasil th, .tabel-hasil td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--border); }
+  .tabel-hasil th { font-size: 12px; font-weight: 800; }
+  .tabel-hasil .angka { text-align: right; white-space: nowrap; }
+  .nama-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .lbl { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .lbl-sb { background: #1F3D2B; color: #F4ECE1; }
+  .lbl-b { background: #4F7A5C; color: #F4ECE1; }
+  .lbl-c { background: #C8A27A; color: #16291E; }
+  .lbl-pl { background: #A94438; color: #FAF6F0; }
+  .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .judul-rincian { margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
+  .judul-rincian:first-child { margin-top: 0; }
   .blok-eval { margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
   .judul-eval { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
   .kotak-saran { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
@@ -625,7 +639,6 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function mmss(d) { const m = Math.floor((d || 0) / 60), s = (d || 0) % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   function tglWaktu(iso) {
     return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
   }
@@ -644,10 +657,6 @@
     if (s.skor >= 1) return ['Benar', 'bg-[#1F3D2B] text-[#F4ECE1]'];
     if (s.skor > 0) return ['Sebagian', 'bg-amber-200 text-amber-900'];
     return ['Salah', 'bg-rose-600 text-white'];
-  }
-  function statBox(label, nilai) {
-    return '<div class="p-3 rounded-xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#F4ECE1] dark:bg-[#16291E]">' +
-      '<p class="text-[11px] font-bold opacity-75">' + label + '</p><p class="text-lg font-extrabold">' + nilai + '</p></div>';
   }
   function fm(t) { return window.formatMathHtml ? window.formatMathHtml(t || '', true) : esc(t || ''); }
   function chipSoal(s) {
@@ -854,48 +863,6 @@
     return passage + teks + '<div class="pilihan-wrap">' + pilihan + '</div>';
   }
 
-  // ---- Rangkuman per subtes (isi bagian Hasil TO): teks soal, jawaban, kunci, pembahasan ----
-  function renderRangkuman(h, kode) {
-    const sub = (h.subtes || {})[kode] || { benar: 0, total: 0, skor: 0 };
-    const soal = (h.soal || []).filter(function (s) { return s.subtes === kode; });
-    const kosong = soal.filter(function (s) { return !s.dijawab; }).length;
-    const waktu = soal.reduce(function (a, s) { return a + (s.waktu || 0); }, 0);
-    const salah = soal.filter(function (s) { return s.skor < 1; });
-    const tagKrit = h.mikrocek || {};
-    const hitungTag = {};
-    salah.forEach(function (s) { const t = tagKrit[s.id]; if (t) hitungTag[t] = (hitungTag[t] || 0) + 1; });
-    const ringkasTag = Object.keys(hitungTag).map(function (t) { return t + ' ' + hitungTag[t]; }).join(' · ');
-    const saran = ringkasTag
-      ? 'Penyebab kesalahan (mikrocek): ' + ringkasTag + '.'
-      : 'Belum ada penyebab kesalahan yang dipilih di mikrocek.';
-    const sumber = h.saran_sumber === 'ai' ? 'AI' : h.saran_sumber === 'sistem' ? 'sistem' : null;
-    const catatanSaran = sumber
-      ? 'Saran terakhir dari ' + sumber + '. Teks saran tidak disimpan, hanya penyebab di atas.'
-      : '';
-    const daftar = soal.map(function (s) {
-      const st = statusSoal(s);
-      return '<details class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
-        '<summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">' +
-        '<span class="text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span>' +
-        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + st[1] + '">' + st[0] + '</span></summary>' +
-        '<div class="mt-3">' + blokSoal(s) + '</div>' +
-        '<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">' +
-        '<div class="rounded-xl px-3 py-2 border border-[#E2D5C3] dark:border-[#2F523C]"><strong>Jawabanmu:</strong> ' + fmtJawab(s.tipe, s.jawaban) + '</div>' +
-        '<div class="rounded-xl px-3 py-2 border border-[#E2D5C3] dark:border-[#2F523C]"><strong>Kunci:</strong> ' + fmtJawab(s.tipe, s.kunci) + '</div></div>' +
-        '<p class="text-xs opacity-75 mt-2">Waktu: ' + mmss(s.waktu || 0) + '</p></details>';
-    }).join('');
-    return '<div class="space-y-3">' +
-      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
-      statBox('Benar', (sub.benar || 0) + ' / ' + (sub.total || 0)) +
-      statBox('Kosong', kosong) +
-      statBox('Waktu', mmss(waktu)) +
-      statBox('Skor', Math.round((sub.skor || 0) * 100) / 100) + '</div>' +
-      '<div class="p-4 rounded-2xl bg-[#F4ECE1] dark:bg-[#16291E] border border-[#E2D5C3] dark:border-[#2F523C]">' +
-      '<p class="text-xs font-bold opacity-75">Saran</p><p class="text-sm font-semibold">' + esc(saran) + '</p>' +
-      (catatanSaran ? '<p class="text-xs opacity-75 mt-1">' + esc(catatanSaran) + '</p>' : '') + '</div>' +
-      (daftar || '<p class="text-sm opacity-75">Semua soal di subtes ini benar.</p>') +
-      '</div>';
-  }
 
   // ---- Remedial per subtes (isi bagian Remedial). Hanya soal salah, dengan pembahasan (keputusan 45). ----
   function kartuRemedial(judul, list, saran) {
@@ -936,6 +903,77 @@
       '<p class="text-xs opacity-75">Untuk mengulang, tekan Mulai Kembali di Daftar TO.</p></div>';
   }
 
+  // ---- Hasil TO sesuai mockup (keputusan 57, 98, 99, 114, 119, 136) ----
+  // Hanya skor. Tidak ada kunci jawaban dan tidak ada pembahasan di sini (keputusan 46).
+  const SUBTES_LAIN = 'Tidak diujikan di TO ini: PPU, PBM, Literasi Bahasa Indonesia, Literasi Bahasa Inggris.';
+  function indikatorSkor(p) {
+    if (p >= 90) return ['Luar biasa', 'lbl-sb'];
+    if (p >= 80) return ['Baik', 'lbl-b'];
+    if (p >= 70) return ['Cukup', 'lbl-c'];
+    return ['Kurang', 'lbl-pl'];
+  }
+  function hitungSubtes(h) {
+    return ['PU', 'PK', 'PM'].map(function (kode) {
+      const sub = (h.subtes || {})[kode];
+      if (!sub) return null;
+      const soal = (h.soal || []).filter(function (s) { return s.subtes === kode; });
+      const kosong = soal.filter(function (s) { return !s.dijawab; }).length;
+      const salah = soal.filter(function (s) { return s.skor < 1 && s.dijawab; }).length;
+      const akhir = Math.round(Number(sub.skor_akhir) || 0);
+      return {
+        kode: kode, nama: NAMA_SUBTES[kode], total: sub.total || soal.length,
+        benar: sub.benar || 0, salah: salah, kosong: kosong, akhir: akhir,
+        tingkat: sub.per_tingkat || {},
+      };
+    }).filter(Boolean);
+  }
+  function tabelRingkas(baris) {
+    const isi = baris.map(function (s) {
+      const ind = indikatorSkor(s.akhir);
+      return '<tr><td>' + esc(s.kode) + '<span class="nama-sub">' + esc(s.nama) + '</span></td>' +
+        '<td class="angka">' + s.akhir + '%</td>' +
+        '<td class="angka"><span class="lbl ' + ind[1] + '">' + ind[0] + '</span></td></tr>';
+    }).join('');
+    return '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Skor Akhir</th>' +
+      '<th class="angka">Indikator</th></tr></thead><tbody>' + isi + '</tbody></table>';
+  }
+  function tabelRincian(baris) {
+    const a = baris.map(function (s) {
+      const ind = indikatorSkor(s.akhir);
+      return '<tr><td>' + esc(s.kode) + '</td><td class="angka">' + s.benar + '</td>' +
+        '<td class="angka">' + s.salah + '</td><td class="angka">' + s.kosong + '</td>' +
+        '<td class="angka">' + s.akhir + '%</td>' +
+        '<td class="angka"><span class="lbl ' + ind[1] + '">' + ind[0] + '</span></td></tr>';
+    }).join('');
+    const b = baris.map(function (s) {
+      function sel(nama) {
+        const x = s.tingkat[nama] || { benar: 0, total: 0 };
+        return x.total ? x.benar + ' dari ' + x.total : '—';
+      }
+      return '<tr><td>' + esc(s.kode) + '</td><td class="angka">' + sel('mudah') + '</td>' +
+        '<td class="angka">' + sel('sedang') + '</td><td class="angka">' + sel('sulit') + '</td></tr>';
+    }).join('');
+    return '<h4 class="judul-rincian">Per subtes</h4>' +
+      '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Benar</th><th class="angka">Salah</th>' +
+      '<th class="angka">Kosong</th><th class="angka">Skor Akhir</th><th class="angka">Indikator</th></tr></thead>' +
+      '<tbody>' + a + '</tbody></table>' +
+      '<h4 class="judul-rincian">Per tingkat kesulitan (benar dari soal yang dikerjakan)</h4>' +
+      '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Mudah</th><th class="angka">Sedang</th>' +
+      '<th class="angka">Sulit</th></tr></thead><tbody>' + b + '</tbody></table>';
+  }
+  function renderHasilTO(h, tid) {
+    const baris = hitungSubtes(h);
+    if (!baris.length) return '<p class="muted-kecil">Rincian skor belum tersedia.</p>';
+    const tgl = h.dinilai_at ? tglWaktu(h.dinilai_at) : '';
+    return '<div class="hasil-kartu">' +
+      (tgl ? '<p class="muted-kecil" style="margin-bottom:10px;">Dikerjakan ' + esc(tgl) + ' WIB</p>' : '') +
+      tabelRingkas(baris) +
+      '<p class="muted-kecil" style="margin-top:12px;font-size:12px;">' + esc(SUBTES_LAIN) + '</p>' +
+      '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:12px;">Lihat Rincian Nilai</button>' +
+      '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) + '</div>' +
+      '</div>';
+  }
+
   // ---- Isi panel dengan tab PU, PK, PM ----
   function muatHasil(tid) {
     return panggilFungsi({ aksi: 'siswa_hasil', tryout_id: tid }).then(function (j) {
@@ -962,7 +1000,18 @@
     const tabs = '<div class="tab-row">' + ['PU', 'PK', 'PM'].map(function (k) {
       return '<button type="button" class="tab-btn' + (k === kode ? ' aktif' : '') + '" data-ptab="' + k + '">' + k + ' · ' + NAMA_SUBTES[k] + '</button>';
     }).join('') + '</div>';
-    el.innerHTML = tabs + (mode === 'remedial' ? renderRemedial(h, kode) : renderRangkuman(h, kode));
+    if (mode === 'hasil') {
+      el.innerHTML = renderHasilTO(h, tid);
+      const tombol = el.querySelector('[data-rincian]');
+      if (tombol) tombol.addEventListener('click', function () {
+        const kotak = el.querySelector('#rincian-' + CSS.escape(tid));
+        if (!kotak) return;
+        const buka = kotak.classList.toggle('hidden');
+        tombol.textContent = buka ? 'Lihat Rincian Nilai' : 'Tutup Rincian Nilai';
+      });
+      return;
+    }
+    el.innerHTML = tabs + renderRemedial(h, kode);
     const tombolSelesai = el.querySelector('[data-selesai-remedial]');
     if (tombolSelesai) tombolSelesai.addEventListener('click', function () {
       tombolSelesai.disabled = true;
