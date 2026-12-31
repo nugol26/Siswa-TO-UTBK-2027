@@ -231,7 +231,7 @@
 <div class="card" id="login-card">
 
   <div id="step-email">
-    <h1>Masuk ke Simulasi TO</h1>
+    <h1>Masuk ke Halaman Siswa</h1>
     <p>Masukkan email dan nomor peserta Anda. Kode OTP akan dikirim ke email tersebut.</p>
     <form id="form-email">
       <label for="email">Email</label>
@@ -713,7 +713,10 @@
       list.innerHTML = '<p class="muted-kecil">Belum ada TO yang dibuka. Tunggu pengumuman dari admin.</p>';
       return;
     }
-    list.innerHTML = daftarTO.map(kartuTO).join('');
+    // Selama ada TO yang sedang dikerjakan, hanya TO itu yang tampil sampai lembar kerjanya selesai.
+    const sedangBerjalan = daftarTO.filter(function (t) { return t.percobaan === 'berjalan'; });
+    const tampil = sedangBerjalan.length ? sedangBerjalan.slice(0, 1) : daftarTO;
+    list.innerHTML = tampil.map(kartuTO).join('');
   }
   function renderDaftarGagal(pesan) {
     document.getElementById('daftar-list').innerHTML =
