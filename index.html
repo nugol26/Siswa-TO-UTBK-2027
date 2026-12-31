@@ -861,8 +861,8 @@
   }
   function renderRemedial(h, kode) {
     const soal = (h.soal || []).filter(function (s) { return s.subtes === kode; });
-    const salah = soal.filter(function (s) { return s.skor < 1 && s.dijawab; });
-    if (!salah.length) return '<p class="text-sm">Tidak ada soal salah di subtes ini.</p>';
+    const salah = soal.filter(function (s) { return s.skor < 1; });
+    if (!salah.length) return '<p class="text-sm">Tidak ada soal salah atau kosong di subtes ini.</p>';
     const tagMap = h.mikrocek || {};
     const grup = {};
     const tanpaTag = [];
@@ -884,9 +884,10 @@
         '<div class="mt-3 text-sm whitespace-pre-line leading-relaxed"><strong>Pembahasan:</strong>\n' + fm(s.pembahasan || 'Belum ada pembahasan.') + '</div></details>';
     }).join('');
     return '<div class="space-y-4">' +
-      '<p class="text-sm font-extrabold">' + salah.length + ' soal salah perlu diulang</p>' +
+      '<p class="text-sm font-extrabold">' + salah.length + ' soal salah atau kosong perlu diulang</p>' +
       kartuTag + kartuTanpaTag +
       '<div class="space-y-3">' + daftar + '</div>' +
+      '<button type="button" class="tombol-kedua" data-selesai-remedial="' + esc(h.tryout_id || '') + '">Tandai remedial selesai</button>' +
       '<p class="text-xs opacity-75">Untuk mengulang, tekan Mulai Kembali di Daftar TO.</p></div>';
   }
 
@@ -917,6 +918,17 @@
       return '<button type="button" class="tab-btn' + (k === kode ? ' aktif' : '') + '" data-ptab="' + k + '">' + k + ' · ' + NAMA_SUBTES[k] + '</button>';
     }).join('') + '</div>';
     el.innerHTML = tabs + (mode === 'remedial' ? renderRemedial(h, kode) : renderRangkuman(h, kode));
+    const tombolSelesai = el.querySelector('[data-selesai-remedial]');
+    if (tombolSelesai) tombolSelesai.addEventListener('click', function () {
+      tombolSelesai.disabled = true;
+      panggilFungsi({ aksi: 'siswa_selesai_remedial', tryout_id: tid }).then(function () {
+        delete hasilPerTO[tid];
+        renderPanel(el);
+      }).catch(function () {
+        tombolSelesai.disabled = false;
+        showToast('Remedial belum bisa ditandai selesai. Coba lagi.');
+      });
+    });
   }
   function bukaItemHasil(tid) {
     bukaBagian('hasil', true);
