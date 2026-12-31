@@ -186,6 +186,18 @@
   .tab-btn { width: auto; min-height: 40px; margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
   .tab-btn.aktif { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
   .muted-kecil { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .blok-eval { margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
+  .judul-eval { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+  .kotak-saran { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
+  .kotak-saran-judul { font-size: 13px; font-weight: 800; }
+  .kotak-saran-isi { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+  .pil-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pil-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+  .eval-dua { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .label-eval { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+  .isian-eval { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--input); color: inherit; font: inherit; font-size: 14px; }
+  .isi-ai { margin-top: 8px; font-size: 14px; line-height: 1.7; }
+  @media (min-width: 640px) { .eval-dua { grid-template-columns: 1fr 1fr; } }
   .sub { font-size: 12px; font-weight: 600; opacity: .75; }
   .pesan-kosong { padding: 0 22px 22px; }
 
@@ -352,9 +364,7 @@
     <!-- Evaluasi Diri: induk sub-menu mikrocek -->
     <section class="sec hidden" id="sec-evaluasi">
       <button type="button" class="sec-head" data-sec="evaluasi"><span>Evaluasi Diri</span><span class="chev">▾</span></button>
-      <div class="sec-body hidden" id="body-evaluasi">
-        <p class="muted-kecil" style="margin-bottom:4px;">Pilih Mikrocek di bawah menu ini untuk TO terakhir yang sudah selesai.</p>
-      </div>
+      <div class="sec-body hidden" id="body-evaluasi"></div>
     </section>
 
     <!-- Mikrocek TO terakhir: form sekali isi -->
@@ -691,6 +701,7 @@
     tandaNav(nama);
     if (nama !== 'daftar') bukaBagian(nama, true);
     if (nama === 'mikrocek') muatMikrocek();
+    if (nama === 'evaluasi') muatEvaluasi();
   }
   function tandaNav(nama) {
     document.querySelectorAll('.nav-btn').forEach(function (b) {
@@ -984,6 +995,184 @@
       ? '<button type="button" class="nav-btn nav-sub" data-nav="mikrocek">Mikrocek · ' + esc(t.nama) + '</button>'
       : '';
   }
+  // ---- Evaluasi Diri: ringkasan mikrocek, saran sistem, dan analisis AI (keputusan 60, 61, 62) ----
+  // Saran sistem dihitung server saat Submit Mikrocek. Key AI tetap milik siswa dan tidak pernah dikirim ke server.
+  const AI_KEY_STORAGE = 'nugol_ai_api_key';
+  const AI_PROVIDER_STORAGE = 'nugol_ai_provider';
+  const AI_TIMEOUT_MS = 60000;
+  const saranPerTO = {};      // tid -> { sistem, ai }
+  const KELOMPOK_POLA = [
+    ['Strongest', 'Topik terkuat'],
+    ['Weakness', 'Perlu penguatan konsep'],
+    ['Careless', 'Teliti dan hitung'],
+    ['Potential', 'Berpotensi, rapikan tempo'],
+    ['Audit', 'Belum mikrocek'],
+  ];
+
+  function muatEvaluasi() {
+    const t = toTerakhirSelesai();
+    const el = document.getElementById('body-evaluasi');
+    if (!t) { el.innerHTML = '<p class="muted-kecil">Belum ada TO yang selesai.</p>'; return; }
+    el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat evaluasi...</p>';
+    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
+      hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
+      mikrocekInfo[t.id] = { perlu: !!j.mikrocek_perlu, sudah: !!j.mikrocek_sudah };
+      saranPerTO[t.id] = { sistem: j.saran_sistem || null, ai: j.saran_ai || null };
+      renderEvaluasi(t);
+    }).catch(function (e) {
+      if (e && e.code === 'belum_dirilis') {
+        const waktu = e.rilis_at ? tglWaktu(e.rilis_at) : '';
+        el.innerHTML = '<p class="muted-kecil">Hasil TO ini belum diumumkan.' + (waktu ? ' Evaluasi Diri tersedia pada ' + esc(waktu) + ' WIB.' : '') + '</p>';
+      } else {
+        el.innerHTML = '<p class="muted-kecil">Evaluasi belum bisa dimuat. Coba lagi beberapa saat lagi.</p>' +
+          '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>';
+      }
+    });
+  }
+
+  function kartuSaranSistem(sis) {
+    if (!sis) return '';
+    const r = sis.ringkasan || {};
+    const tag = r.tag || {};
+    const pilTag = TAG_MIKROCEK.concat(['Perlu Audit']).filter(function (k) { return (tag[k] || 0) > 0; })
+      .map(function (k) { return '<span class="pil-tag">' + esc(k) + ': ' + tag[k] + '</span>'; }).join('');
+    const bagian = (sis.bagian || []).map(function (b) {
+      return '<div class="kotak-saran"><div class="kotak-saran-judul">' + esc(b.judul) + '</div>' +
+        '<p class="kotak-saran-isi">' + esc(b.saran) + '</p></div>';
+    }).join('');
+    const pola = KELOMPOK_POLA.map(function (pair) {
+      const isi = ((sis.pola || {})[pair[0]] || []);
+      if (!isi.length) return '';
+      return '<div class="kotak-saran"><div class="kotak-saran-judul">' + esc(pair[1]) + '</div>' +
+        isi.map(function (x) {
+          return '<p class="kotak-saran-isi">' + esc(x.subtes) + ' &middot; ' + esc(x.topic) + ' — ' +
+            x.benar + '/' + x.total + ' benar (' + x.akurasi + '%)' + (x.catatan ? ' &middot; ' + esc(x.catatan) : '') + '</p>';
+        }).join('') + '</div>';
+    }).join('');
+    return '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
+      '<p class="muted-kecil">Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal' +
+      ((r.kosong || 0) > 0 ? ', ' + r.kosong + ' soal kosong' : '') + '.</p>' +
+      (pilTag ? '<div class="pil-wrap">' + pilTag + '</div>' : '') + '</div>' +
+      '<div class="blok-eval"><h3 class="judul-eval">Saran sistem</h3>' + bagian + '</div>' +
+      (pola ? '<div class="blok-eval"><h3 class="judul-eval">Pola belajar</h3>' + pola + '</div>' : '');
+  }
+
+  function kartuSaranAI(t) {
+    const data = saranPerTO[t.id] || {};
+    let simpan = '';
+    try { simpan = sessionStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
+    let penyedia = 'gemini';
+    try { penyedia = localStorage.getItem(AI_PROVIDER_STORAGE) || 'gemini'; } catch (e) {}
+    const hasilAI = data.ai
+      ? '<div class="kotak-saran"><div class="kotak-saran-judul">Hasil analisis AI &middot; ' + esc(tglWaktu(data.ai.dibuat_at)) + ' WIB</div>' +
+        '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div></div>'
+      : '';
+    return '<div class="blok-eval"><h3 class="judul-eval">Analisis AI</h3>' +
+      '<div class="eval-dua">' +
+      '<div><label class="label-eval" for="catatan-ai">Yang ingin kamu sampaikan ke AI (opsional)</label>' +
+      '<textarea id="catatan-ai" class="isian-eval" rows="3" maxlength="500" placeholder="Contoh: saya sering terburu-buru di PK."></textarea></div>' +
+      '<div><label class="label-eval" for="key-ai">API key AI milik kamu</label>' +
+      '<input id="key-ai" class="isian-eval" type="password" autocomplete="off" placeholder="Tempel API key" value="' + esc(simpan) + '">' +
+      '<select id="penyedia-ai" class="isian-eval" style="margin-top:8px;">' +
+      '<option value="gemini"' + (penyedia === 'openai' ? '' : ' selected') + '>Gemini</option>' +
+      '<option value="openai"' + (penyedia === 'openai' ? ' selected' : '') + '>OpenAI</option>' +
+      '</select>' +
+      '<p class="muted-kecil" style="margin-top:6px;font-size:12px;">Key disimpan di perangkatmu saja dan tidak dikirim ke server kami.</p></div>' +
+      '</div>' +
+      '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:12px;">' +
+      (data.ai ? 'Analisis Ulang' : 'Mulai Analisis') + '</button>' +
+      '<p class="msg" id="msg-ai"></p>' + hasilAI + '</div>';
+  }
+
+  function renderEvaluasi(t) {
+    const el = document.getElementById('body-evaluasi');
+    const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
+    const sis = (saranPerTO[t.id] || {}).sistem;
+    if (info.perlu && !info.sudah) {
+      el.innerHTML = '<p class="muted-kecil">Isi Mikrocek ' + esc(t.nama) + ' dulu. Saran sistem dan analisis AI muncul di sini setelah Mikrocek dikirim.</p>' +
+        '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:10px;">Buka Mikrocek</button>';
+      return;
+    }
+    el.innerHTML = '<p class="muted-kecil" style="margin-bottom:10px;">Evaluasi untuk ' + esc(t.nama) + '.</p>' +
+      (sis ? kartuSaranSistem(sis) : '<div class="blok-eval"><p class="muted-kecil">Saran sistem belum tersedia untuk percobaan ini.</p></div>') +
+      kartuSaranAI(t);
+    const bukaMk = el.querySelector('[data-buka-mikrocek]');
+    if (bukaMk) bukaMk.addEventListener('click', function () { tampilBagian('mikrocek'); });
+    const btnAI = el.querySelector('[data-analisis-ai]');
+    if (btnAI) btnAI.addEventListener('click', function () { mintaSaranAI(btnAI.getAttribute('data-analisis-ai')); });
+  }
+
+  // Analisis AI dijalankan dari browser siswa dengan key miliknya sendiri, dan boleh diulang (keputusan 62).
+  function mintaSaranAI(tid) {
+    const t = daftarTO.filter(function (x) { return x.id === tid; })[0];
+    const msg = document.getElementById('msg-ai');
+    const btn = document.getElementById('btn-analisis-ai');
+    const key = (document.getElementById('key-ai').value || '').trim();
+    const penyedia = document.getElementById('penyedia-ai').value === 'openai' ? 'openai' : 'gemini';
+    const catatan = (document.getElementById('catatan-ai').value || '').trim();
+    if (!t) return;
+    if (!key) { msg.textContent = 'Isi API key milikmu dulu.'; return; }
+    try { sessionStorage.setItem(AI_KEY_STORAGE, key); localStorage.setItem(AI_PROVIDER_STORAGE, penyedia); } catch (e) {}
+
+    const h = hasilPerTO[t.id] || { soal: [] };
+    const sis = (saranPerTO[t.id] || {}).sistem || {};
+    const r = sis.ringkasan || {};
+    const baris = [
+      'Kamu adalah tutor UTBK berpengalaman. Analisis hasil simulasi siswa berikut dan buat saran belajar yang spesifik, praktis, dan memotivasi, dalam Bahasa Indonesia.',
+      'Susun jawaban dalam Markdown dengan urutan: (1) Diagnosis singkat 3 sampai 5 kalimat berisi kekuatan utama dan pola kesalahan dominan. (2) Tiga topik prioritas beserta alasannya berdasarkan data. (3) Rencana belajar 7 hari, Hari 1 sampai Hari 7.',
+      'Gunakan hanya data di bawah. Jangan mengarang soal atau angka baru. Jika menulis rumus, gunakan LaTeX di antara tanda dolar.',
+      'Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal. Soal kosong: ' + (r.kosong || 0) + '.',
+    ];
+    if (catatan) baris.push('Catatan dari siswa: ' + catatan);
+    (h.soal || []).forEach(function (s, i) {
+      const status = s.skor >= 1 ? 'BENAR' : (s.dijawab === false ? 'KOSONG' : 'SALAH');
+      baris.push((i + 1) + '. [' + (s.subtes || '') + ' | ' + (s.topic || '') + '] ' + status +
+        ' · waktu ' + (s.waktu || 0) + ' dtk');
+    });
+
+    btn.disabled = true;
+    msg.textContent = 'Menganalisis... ini bisa sampai satu menit.';
+    const kontrol = new AbortController();
+    const batas = setTimeout(function () { kontrol.abort(); }, AI_TIMEOUT_MS);
+    const tugas = penyedia === 'openai'
+      ? fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST', signal: kontrol.signal,
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ model: 'gpt-4o-mini', temperature: 0.6, messages: [{ role: 'user', content: baris.join('\n') }] })
+        }).then(function (x) { return x.json(); }).then(function (d) {
+          const teks = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if (!teks) throw new Error((d.error && d.error.message) || 'Respons OpenAI kosong.');
+          return teks;
+        })
+      : fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
+          method: 'POST', signal: kontrol.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: baris.join('\n') }] }], generationConfig: { temperature: 0.6, maxOutputTokens: 4096 } })
+        }).then(function (x) { return x.json(); }).then(function (d) {
+          const teks = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts
+            ? d.candidates[0].content.parts.map(function (b) { return b.text || ''; }).join('') : '';
+          if (!teks) throw new Error((d.error && d.error.message) || 'Respons Gemini kosong.');
+          return teks;
+        });
+
+    tugas.then(function (teks) {
+      clearTimeout(batas);
+      msg.textContent = 'Menyimpan hasil analisis...';
+      return panggilFungsi({ aksi: 'siswa_simpan_saran_ai', tryout_id: t.id, isi: teks.slice(0, 20000) })
+        .then(function () { return teks; });
+    }).then(function (teks) {
+      saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { ai: { isi: teks, dibuat_at: new Date().toISOString() } });
+      renderEvaluasi(t);
+      showToast('Analisis AI selesai.');
+    }).catch(function (err) {
+      clearTimeout(batas);
+      btn.disabled = false;
+      msg.textContent = (err && err.name === 'AbortError')
+        ? 'Waktu tunggu AI habis (60 detik). Coba lagi.'
+        : ((err && (err.message || err.code)) ? String(err.message || err.code) : 'Analisis AI gagal. Coba lagi.');
+    });
+  }
+
   function muatMikrocek() {
     const t = toTerakhirSelesai();
     const el = document.getElementById('body-mikrocek');
@@ -1046,8 +1235,11 @@
     if (!adaSalah) { el.innerHTML = '<p class="muted-kecil">Semua soal di TO ini benar, jadi mikrocek tidak perlu diisi.</p>'; return; }
     if (!info.perlu) {
       el.innerHTML = info.sudah
-        ? '<p class="muted-kecil">Mikrocek TO ini sudah diisi dan tidak bisa diubah.</p>'
+        ? '<p class="muted-kecil">Mikrocek TO ini sudah diisi dan tidak bisa diubah. Saran sistem dan analisis AI ada di Evaluasi Diri.</p>' +
+          '<button type="button" class="tombol-kedua" data-buka-evaluasi="1" style="margin-top:10px;">Buka Evaluasi Diri</button>'
         : '<p class="muted-kecil">Mikrocek TO ini tidak tersedia untuk percobaan ini.</p>';
+      const keEval = el.querySelector('[data-buka-evaluasi]');
+      if (keEval) keEval.addEventListener('click', function () { tampilBagian('evaluasi'); });
       return;
     }
     const wajib = soal.filter(function (s) { return s.skor < 1; });
@@ -1078,7 +1270,7 @@
       '</div>' +
       '<p class="muted-kecil" style="margin-top:8px;">Mikrocek hanya bisa dikirim sekali. Pilih penyebab untuk setiap soal yang salah atau kosong.</p>' +
       kelompok +
-      '<div class="mt-4"><button type="submit" id="btn-kirim-mikrocek">Kirim Mikrocek</button></div>' +
+      '<div class="mt-4"><button type="submit" class="tombol-utama" id="btn-kirim-mikrocek">Submit Mikrocek</button></div>' +
       '<p id="msg-mikrocek" class="muted-kecil"></p></form>';
     el.querySelectorAll('[data-tag-soal]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1115,9 +1307,12 @@
       }
       btn.disabled = true;
       msg.textContent = 'Mengirim...';
-      panggilFungsi({ aksi: 'siswa_simpan_hasil', tryout_id: t.id, mikrocek: Object.assign({}, p) }).then(function () {
+      panggilFungsi({ aksi: 'siswa_simpan_hasil', tryout_id: t.id, mikrocek: Object.assign({}, p) }).then(function (j) {
         mikrocekInfo[t.id] = { perlu: false, sudah: true };
+        // Saran sistem dibuat server saat submit, langsung dipakai di Evaluasi Diri (keputusan 61).
+        saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { sistem: (j && j.saran_sistem) || null });
         renderMikrocek(t);
+        showToast('Mikrocek tersimpan. Saran sistem sudah ada di Evaluasi Diri.');
       }).catch(function (err) {
         if (err && err.code === 'mikrocek_sudah_diisi') {
           mikrocekInfo[t.id] = { perlu: false, sudah: true };
