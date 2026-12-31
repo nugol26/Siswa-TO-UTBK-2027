@@ -775,9 +775,20 @@
     const list = daftarTO.filter(function (t) {
       return t.percobaan === 'selesai' && (mode === 'hasil' || remedialTerbuka(t));
     });
+    const adaSelesai = daftarTO.some(function (t) { return t.percobaan === 'selesai'; });
+    const kosongHtml = mode === 'remedial' && adaSelesai
+      ? '<p class="muted-kecil">Remedial muncul setelah Mikrocek TO ini selesai.</p>' +
+        '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:8px;">Buka Mikrocek</button>'
+      : '<p class="muted-kecil">Belum ada hasil TO. Selesaikan satu TO dulu.</p>';
     document.getElementById(id).innerHTML = list.length
       ? list.map(function (t) { return itemHasil(t, mode); }).join('')
-      : '<p class="muted-kecil">Belum ada hasil TO. Selesaikan satu TO dulu.</p>';
+      : kosongHtml;
+    const tombolMikrocek = document.querySelector('#' + id + ' [data-buka-mikrocek]');
+    if (tombolMikrocek) tombolMikrocek.addEventListener('click', function () {
+      const navMk = document.querySelector('[data-nav="mikrocek"]');
+      if (navMk) navMk.click();
+      else showToast('Mikrocek belum tersedia. Tunggu hasil TO keluar.');
+    });
   }
 
   // ---- Blok soal: teks, pilihan, dan tanda jawabanmu serta kunci ----
@@ -990,6 +1001,14 @@
         el.innerHTML = '<p class="muted-kecil">Mikrocek belum bisa dimuat sekarang. Coba lagi beberapa saat lagi.</p>';
       }
     });
+  }
+  // Pesan singkat di bawah layar. Dipakai tombol remedial dan mikrocek.
+  function showToast(pesan) {
+    const el = document.createElement('div');
+    el.textContent = pesan;
+    el.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1F3D2B;color:#F4ECE1;padding:10px 14px;border-radius:12px;font-size:13px;z-index:50;max-width:90vw';
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 3000);
   }
   // Pilihan penyebab per soal, disimpan per TO (tid -> { idSoal: tag }). Dipakai di kotak-kotak mikrocek.
   const pilihMikrocek = {};
