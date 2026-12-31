@@ -102,7 +102,7 @@
   html.dark .logo-main .logo-judul { color: #F4ECE1; }
   html.dark .logo-main .logo-sub { color: #C8A27A; }
   .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--side-aktif); color: #1F3D2B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
-  .profil-nama { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .profil-nama { color: #F4ECE1; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .edit-link { display: inline; width: auto; margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--side-aktif); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }
   .form-nama { margin: 6px 8px 12px; display: grid; gap: 8px; }
   .form-nama input { padding: 9px 10px; font-size: 14px; border-radius: 10px; }
@@ -691,14 +691,21 @@
   });
 
   // ---- Daftar TO: kartu langsung tampil, disusun ke bawah ----
+  // Info TO dikirim lewat URL juga, karena siswa tidak bisa membaca tabel TO yang sedang ditutup (RLS).
+  function infoTO(t) {
+    const subs = t.subtes || [];
+    const total = subs.reduce(function (a, x) { return a + (Number(x.durasi_detik) || 0); }, 0);
+    return '&judul=' + encodeURIComponent(t.nama || '') +
+      '&st=' + encodeURIComponent(t.status || '') +
+      '&total=' + total +
+      '&urutan=' + encodeURIComponent(subs.map(function (x) { return x.kode; }).join(','));
+  }
   function kartuTO(t) {
     // Kartu diambil langsung dari halaman simulasi (mode embed), jadi desainnya tidak diulang di menu.
-    const lihat = t.percobaan === 'selesai'
-      ? '<button type="button" class="tombol-kedua" data-lihat-hasil="' + esc(t.id) + '" style="margin-top:10px;">Lihat Rangkuman</button>'
-      : '';
+    // Tombol "Lihat Rangkuman" dihapus (keputusan 136).
     return '<div class="sim-blok">' +
-      '<iframe class="sim-frame" data-frame-to="' + esc(t.id) + '" src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
-      lihat + '</div>';
+      '<iframe class="sim-frame" data-frame-to="' + esc(t.id) + '" src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1' + infoTO(t) + '" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
+      '</div>';
   }
   function renderDaftar() {
     const list = document.getElementById('daftar-list');
