@@ -572,7 +572,7 @@
       });
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (j) {
-        if (!res.ok) throw { code: j.error || 'gagal', status: res.status };
+        if (!res.ok) throw { code: j.error || 'gagal', status: res.status, rilis_at: j.rilis_at };
         return j;
       });
     });
@@ -878,7 +878,12 @@
     if (!hasilPerTO[tid]) {
       el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat hasil...</p>';
       muatHasil(tid).then(function () { renderPanel(el); }).catch(function (e) {
-        el.innerHTML = '<p class="muted-kecil">Hasil belum bisa dimuat (' + esc((e && e.code) || 'gagal') + ').</p>';
+        if (e && e.code === 'belum_dirilis') {
+          const waktu = e.rilis_at ? tglWaktu(e.rilis_at) : '';
+          el.innerHTML = '<p class="muted-kecil">Hasil TO ini belum diumumkan.' + (waktu ? ' Hasil akan tersedia pada ' + esc(waktu) + ' WIB.' : '') + '</p>';
+        } else {
+          el.innerHTML = '<p class="muted-kecil">Hasil belum bisa dimuat sekarang. Coba lagi beberapa saat lagi.</p>';
+        }
       });
       return;
     }
@@ -944,8 +949,6 @@
         if (lihat) { bukaItemHasil(lihat.getAttribute('data-lihat-hasil')); return; }
         const ulang = e.target.closest('[data-muat-ulang]');
         if (ulang) { muatDaftarTO(); return; }
-        const mulai = e.target.closest('[data-to]');
-        if (mulai && !mulai.disabled) { location.href = SIMULASI + '?to=' + encodeURIComponent(mulai.getAttribute('data-to')); }
       });
       document.getElementById('btn-keluar').addEventListener('click', keluar);
       document.getElementById('btn-edit-data').addEventListener('click', function () {
@@ -979,9 +982,7 @@
   }
 
   // ---- Awal halaman ----
-  // Tambahan ?keluar=1 menghapus sesi lama, supaya bisa mengetes alur login dari awal.
-  const minta_keluar = new URLSearchParams(location.search).has('keluar');
-  (minta_keluar ? sb.auth.signOut() : Promise.resolve())
+  (Promise.resolve())
     .then(function () { return sb.auth.getSession(); })
     .then(function (res) {
       const session = res.data.session;
