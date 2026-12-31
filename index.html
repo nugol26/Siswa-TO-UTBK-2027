@@ -345,7 +345,7 @@
     <section class="sec hidden" id="sec-remedial">
       <button type="button" class="sec-head" data-sec="remedial"><span>Remedial</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-remedial">
-        <p class="muted-kecil" style="margin-bottom:4px;">Soal yang masih salah per subtes, lengkap dengan pembahasan. Untuk mengulang, tekan Mulai Kembali di Daftar TO.</p>
+        <p class="muted-kecil" style="margin-bottom:4px;">Remedial muncul setelah Mikrocek TO ini selesai.</p>
         <div id="remedial-list"></div>
       </div>
     </section>
@@ -1016,10 +1016,13 @@
   function itemMikrocek(s, tid) {
     const st = statusSoal(s);
     const perlu = s.skor < 1;
+    const judul = '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span>' +
+      '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + st[1] + '">' + st[0] + '</span></div>';
+    const soalDanPembahasan = '<div class="mt-3">' + blokSoal(s) + '</div>' +
+      '<div class="mt-3 text-sm whitespace-pre-line leading-relaxed"><strong>Pembahasan:</strong>\n' + fm(s.pembahasan || 'Belum ada pembahasan.') + '</div>';
     if (!perlu) {
-      return '<div class="p-4 mt-3 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
-        '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span>' +
-        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + st[1] + '">' + st[0] + '</span></div></div>';
+      return '<div class="p-4 mt-3 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E] space-y-2">' +
+        judul + soalDanPembahasan + '</div>';
     }
     const dipilih = pilihanTO(tid)[s.id] || '';
     const tombol = TAG_MIKROCEK.map(function (tg) {
@@ -1029,8 +1032,7 @@
         '">' + esc(tg) + '</button>';
     }).join('');
     return '<div id="mk-' + esc(s.id) + '" class="p-4 mt-3 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E] space-y-3">' +
-      '<div class="flex flex-wrap items-center justify-between gap-2"><span class="text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</span>' +
-      '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + st[1] + '">' + st[0] + '</span></div>' +
+      judul + soalDanPembahasan +
       '<div class="text-xs font-bold opacity-75">Apa penyebab kesalahanmu?</div>' +
       '<div class="flex flex-wrap gap-2">' + tombol + '</div>' +
       (dipilih ? '<p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">&#10003; Tercatat: ' + esc(dipilih) + '</p>' : '<p class="text-[11px] font-semibold text-[#B88F63] dark:text-[#C8A27A]">Belum dipilih</p>') +
@@ -1053,13 +1055,20 @@
     const belum = wajib.filter(function (s) { return !pilihanTO(t.id)[s.id]; });
     const kelompok = ['PU', 'PK', 'PM'].map(function (kode) {
       const daftar = soal.filter(function (s) { return s.subtes === kode; });
-      return daftar.length
-        ? '<h3 class="text-sm font-extrabold mt-5">' + kode + ' · ' + NAMA_SUBTES[kode] + '</h3>' + daftar.map(function (s) { return itemMikrocek(s, t.id); }).join('')
+      if (!daftar.length) return '';
+      const kosongSub = daftar.filter(function (s) { return s.skor < 1 && !s.dijawab; });
+      const bulk = kosongSub.length
+        ? '<div class="mt-3 p-3 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-white dark:bg-[#1F3D2B] space-y-2">' +
+          '<div class="text-xs font-bold">Terapkan ke semua ' + kosongSub.length + ' soal kosong di ' + kode + ' sekaligus:</div>' +
+          '<div class="flex flex-wrap gap-2">' + TAG_MIKROCEK.map(function (tg) {
+            return '<button type="button" data-tag-kosong="' + kode + '" data-tag="' + esc(tg) + '" class="min-h-[36px] px-3 py-1.5 rounded-lg text-[11px] font-bold border border-[#E2D5C3] dark:border-[#2F523C] bg-white dark:bg-[#1F3D2B] text-[#1F3D2B] dark:text-[#F4ECE1] cursor-pointer">' + esc(tg) + '</button>';
+          }).join('') + '</div></div>'
         : '';
+      return '<h3 class="text-sm font-extrabold mt-5">' + kode + ' · ' + NAMA_SUBTES[kode] + '</h3>' + bulk + daftar.map(function (s) { return itemMikrocek(s, t.id); }).join('');
     }).join('');
     const daftarBelum = belum.length
       ? '<div class="flex flex-wrap gap-2 mt-2">' + belum.map(function (s) {
-          return '<button type="button" data-lompat-soal="' + esc(s.id) + '" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold border border-[#C8A27A] bg-[#C8A27A]/15 cursor-pointer">' + esc(s.id) + '</button>';
+          return '<button type="button" data-lompat-soal="' + esc(s.id) + '" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-bold border border-[#C8A27A] bg-[#C8A27A]/15 text-[#1F3D2B] dark:text-[#F4ECE1] cursor-pointer">' + esc(s.id) + '</button>';
         }).join('') + '</div>'
       : '';
     el.innerHTML = '<form id="form-mikrocek">' +
@@ -1077,6 +1086,15 @@
         const idSoal = b.getAttribute('data-tag-soal');
         const tag = b.getAttribute('data-tag');
         if (p[idSoal] === tag) delete p[idSoal]; else p[idSoal] = tag;
+        renderMikrocek(t);
+      });
+    });
+    el.querySelectorAll('[data-tag-kosong]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const kode = b.getAttribute('data-tag-kosong');
+        const tag = b.getAttribute('data-tag');
+        const p = pilihanTO(t.id);
+        soal.forEach(function (s) { if (s.subtes === kode && s.skor < 1 && !s.dijawab) p[s.id] = tag; });
         renderMikrocek(t);
       });
     });
