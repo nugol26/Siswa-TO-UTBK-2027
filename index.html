@@ -244,7 +244,10 @@
   .ev-isi { padding: 0 0 16px; }
   body .ev-topik { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .ev-topik + .ev-topik { border-top: 1px dashed var(--border); }
   .ev-topik b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; } .ev-topik small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--muted); }
-  .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; font-size: 15.5px; line-height: 1.55; }
+  .ev .isi-ai h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; } .ev .isi-ai h4:first-child { margin-top: 2px; } .ev .isi-ai p { margin: 0 0 8px; } .ev .isi-ai ul { margin: 0 0 8px; padding: 0; list-style: none; } .ev .isi-ai li { padding: 7px 0; border-top: 1px dashed var(--border); } .ev .isi-ai li:first-child { border-top: 0; }
+  .ev .isi-ai p.nomor { display: flex; gap: 9px; } .ev .isi-ai p.nomor > span { min-width: 0; } .ev .isi-ai .geser { margin: 8px 0 12px; } .ev .isi-ai .katex { font-size: 1.05em; }
+  .ev .ev-ulang { margin-top: 10px; } .ev details.ev-ulang:last-of-type { border-bottom: 0; } .ev .ev-ulang summary { min-height: 48px; font-size: 15px; } .ev-isi a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   body .ev-lagi { width: auto; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .ev-isi.semua .ev-lagi { display: none; }
   @media (max-width: 699px) { .ev-isi:has(.ev-lagi):not(.semua) .ev-topik:nth-child(n+6) { display: none; } }
@@ -717,7 +720,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config = { darkMode: 'class' };</script>
 <script src="https://nugol26.github.io/Simulasi-TO-UTBK-2027/katex/katex.min.js?v=13"></script>
-<script src="https://nugol26.github.io/Simulasi-TO-UTBK-2027/math-render.js?v=14"></script>
+<script src="https://nugol26.github.io/Simulasi-TO-UTBK-2027/math-render.js?v=15"></script>
 
 <script>
   // Nilai ini adalah publishable key, memang aman dipakai di browser.
@@ -1678,7 +1681,6 @@
   // ---- Evaluasi Diri: ringkasan mikrocek, saran sistem, dan analisis AI (keputusan 60, 61, 62) ----
   // Saran sistem dihitung server saat Submit Mikrocek. Key AI tetap milik siswa dan tidak pernah dikirim ke server.
   const AI_KEY_STORAGE = 'nugol_ai_api_key';
-  const AI_PROVIDER_STORAGE = 'nugol_ai_provider';
   const AI_TIMEOUT_MS = 60000;
   let aiTerbuka = false;      // tetap terbuka setelah analisis selesai
   const saranPerTO = {};      // tid -> { sistem, ai }
@@ -1755,17 +1757,13 @@
     const data = saranPerTO[t.id] || {};
     let simpan = '';
     try { simpan = sessionStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
-    let penyedia = 'gemini';
-    try { penyedia = localStorage.getItem(AI_PROVIDER_STORAGE) || 'gemini'; } catch (e) {}
+    const form = '<label class="label-eval" for="key-ai">API key Gemini atau OpenAI</label><input id="key-ai" class="isian-eval" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key" value="' + esc(simpan).replace(/"/g, '&quot;') + '">' +
+      '<p class="ev-kecil" style="margin-top:6px;">Belum punya? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil di Google AI Studio</a>. Key tidak dikirim ke server kami.</p>' +
+      '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Saya sering terburu-buru di PK."></textarea>' +
+      '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">Mulai analisis</button><p class="msg" id="msg-ai"></p>';
     return '<details class="ev-ai"' + (aiTerbuka ? ' open' : '') + '><summary><span>Analisis AI</span><em>' + (data.ai ? esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) : 'opsional') + '</em></summary><div class="ev-isi">' +
-      (data.ai ? '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div>' : '<p>AI membaca hasilmu lalu menyusun rencana belajar 7 hari. Perlu API key milikmu sendiri.</p>') +
-      '<label class="label-eval" for="key-ai">API key</label><input id="key-ai" class="isian-eval" type="password" autocomplete="off" placeholder="Tempel API key" value="' + esc(simpan) + '">' +
-      '<label class="label-eval" for="penyedia-ai">Penyedia</label><select id="penyedia-ai" class="isian-eval">' +
-      '<option value="gemini"' + (penyedia === 'openai' ? '' : ' selected') + '>Gemini</option>' +
-      '<option value="openai"' + (penyedia === 'openai' ? ' selected' : '') + '>OpenAI</option></select>' +
-      '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Contoh: saya sering terburu-buru di PK."></textarea>' +
-      '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">' + (data.ai ? 'Analisis ulang' : 'Mulai analisis') + '</button>' +
-      '<p class="msg" id="msg-ai"></p><p class="ev-kecil">Key hanya disimpan di perangkatmu, tidak dikirim ke server kami.</p></div></details>';
+      (data.ai ? '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div><details class="ev-ulang"><summary><span>Analisis ulang</span></summary>' + form + '</details>'
+        : '<p>AI membaca hasilmu, lalu menyusun tiga topik prioritas dan rencana belajar 7 hari.</p>' + form) + '</div></details>';
   }
 
   const WARNA_SUBTES = { PU: '#1F3D2B', PK: '#C8A27A', PM: '#4F7A5C' };
@@ -1842,18 +1840,18 @@
     const msg = document.getElementById('msg-ai');
     const btn = document.getElementById('btn-analisis-ai');
     const key = (document.getElementById('key-ai').value || '').trim();
-    const penyedia = document.getElementById('penyedia-ai').value === 'openai' ? 'openai' : 'gemini';
+    const penyedia = /^sk-/.test((document.getElementById('key-ai').value || '').trim()) ? 'openai' : 'gemini'; // key OpenAI selalu diawali sk-
     const catatan = (document.getElementById('catatan-ai').value || '').trim();
     if (!t) return;
     if (!key) { msg.textContent = 'Isi API key milikmu dulu.'; return; }
-    try { sessionStorage.setItem(AI_KEY_STORAGE, key); localStorage.setItem(AI_PROVIDER_STORAGE, penyedia); } catch (e) {}
+    try { sessionStorage.setItem(AI_KEY_STORAGE, key); } catch (e) {}
 
     const h = hasilPerTO[t.id] || { soal: [] };
     const sis = (saranPerTO[t.id] || {}).sistem || {};
     const r = sis.ringkasan || {};
     const baris = [
       'Kamu adalah tutor UTBK berpengalaman. Analisis hasil simulasi siswa berikut dan buat saran belajar yang spesifik, praktis, dan memotivasi, dalam Bahasa Indonesia.',
-      'Susun jawaban dalam Markdown dengan urutan: (1) Diagnosis singkat 3 sampai 5 kalimat berisi kekuatan utama dan pola kesalahan dominan. (2) Tiga topik prioritas beserta alasannya berdasarkan data. (3) Rencana belajar 7 hari, Hari 1 sampai Hari 7.',
+      'Jawaban dibaca di layar HP, jadi tulis ringkas, paling banyak 250 kata, dalam Markdown sederhana tanpa tabel. Pakai tiga judul ini: "## Diagnosis" berisi 2 sampai 3 kalimat tentang kekuatan utama dan pola kesalahan dominan. "## Tiga prioritas" berisi daftar bernomor, satu topik dan satu kalimat alasan per baris. "## Rencana 7 hari" berisi 7 butir, diawali "**Hari 1:**" dan seterusnya, satu kalimat per hari. Siswa harus mengerjakan sendiri, jadi jangan menuliskan jawaban soalnya.',
       'Gunakan hanya data di bawah. Jangan mengarang soal atau angka baru. Jika menulis rumus, gunakan LaTeX di antara tanda dolar.',
       'Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal. Soal kosong: ' + (r.kosong || 0) + '.',
     ];
