@@ -198,6 +198,24 @@
   .lbl-c { background: #C8A27A; color: #16291E; }
   .lbl-pl { background: #A94438; color: #FAF6F0; }
   .catatan-hasil { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; background: rgba(200,162,122,.16); border: 1px solid rgba(200,162,122,.5); }
+  /* Varian 1: batang skor mendatar, dipilih pemilik 1 Jan 2027 */
+  .skor-baris { padding: 13px 0; border-top: 1px solid var(--border); }
+  .skor-baris:first-child { border-top: 0; }
+  .skor-atas { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 7px; }
+  .skor-nama { font-size: 15px; font-weight: 700; }
+  .skor-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .skor-kanan { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .skor-delta { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .skor-naik { color: #2F6B46; } .skor-turun { color: #A94438; }
+  .skor-angka { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.8px; }
+  .skor-jalur { position: relative; height: 10px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skor-isi { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px 0 0 2px; }
+  .skor-ambang { position: absolute; left: 70%; top: 0; bottom: 0; width: 2px; background: var(--bg); }
+  .isi-sb { background: #1F3D2B; } .isi-b { background: #4F7A5C; }
+  .isi-c { background: #C8A27A; } .isi-pl { background: #A94438; }
+  .temuan { font-size: 14px; line-height: 1.55; margin: 14px 0 0; }
+  .rinci-baris { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; border-top: 1px solid var(--border); }
+  .rinci-baris span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
   .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: var(--muted); }
   .legenda-item { display: inline-flex; align-items: center; gap: 6px; }
   .titik { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
@@ -999,30 +1017,89 @@
       return '<tr><td>' + esc(s.kode) + '</td><td class="angka">' + sel('mudah') + '</td>' +
         '<td class="angka">' + sel('sedang') + '</td><td class="angka">' + sel('sulit') + '</td></tr>';
     }).join('');
+    // Tabel per tingkat hanya berarti kalau soalnya memang bertingkat lebih dari satu.
+    const tingkatDipakai = {};
+    baris.forEach(function (s) {
+      ['mudah', 'sedang', 'sulit'].forEach(function (n) {
+        if ((s.tingkat[n] || {}).total) tingkatDipakai[n] = true;
+      });
+    });
+    const tabelTingkat = Object.keys(tingkatDipakai).length > 1
+      ? '<h4 class="judul-rincian">Per tingkat kesulitan (benar dari soal yang dikerjakan)</h4>' +
+        '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Mudah</th><th class="angka">Sedang</th>' +
+        '<th class="angka">Sulit</th></tr></thead><tbody>' + b + '</tbody></table>'
+      : '';
     return '<h4 class="judul-rincian">Per subtes</h4>' +
       '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Benar</th><th class="angka">Salah</th>' +
       '<th class="angka">Kosong</th><th class="angka">Skor Akhir</th><th class="angka">Indikator</th></tr></thead>' +
-      '<tbody>' + a + '</tbody></table>' +
-      '<h4 class="judul-rincian">Per tingkat kesulitan (benar dari soal yang dikerjakan)</h4>' +
-      '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Mudah</th><th class="angka">Sedang</th>' +
-      '<th class="angka">Sulit</th></tr></thead><tbody>' + b + '</tbody></table>';
+      '<tbody>' + a + '</tbody></table>' + tabelTingkat;
+  }
+  function kelasIsi(p) {
+    if (p >= 90) return 'isi-sb';
+    if (p >= 80) return 'isi-b';
+    if (p >= 70) return 'isi-c';
+    return 'isi-pl';
+  }
+  // Satu kalimat temuan: sebut yang terkuat dan yang paling perlu dibenahi, dengan namanya.
+  function kalimatTemuan(baris) {
+    if (baris.length < 2) return '';
+    const urut = baris.slice().sort(function (a, b) { return b.akhir - a.akhir; });
+    const kuat = urut[0], lemah = urut[urut.length - 1];
+    if (kuat.akhir === lemah.akhir) return '';
+    const selisih = kuat.akhir - lemah.akhir;
+    return esc(kuat.nama) + ' jadi kekuatanmu. Yang paling perlu dibenahi adalah <strong>' +
+      esc(lemah.nama) + '</strong>, tertinggal ' + selisih + ' poin dari subtes terkuatmu.';
+  }
+  function barisSkor(baris, pertama) {
+    return baris.map(function (s) {
+      const ind = indikatorSkor(s.akhir);
+      const lama = Number((pertama || {})[s.kode]);
+      let delta = '';
+      if (pertama && isFinite(lama) && lama > 0) {
+        const d = s.akhir - Math.round(lama);
+        if (d !== 0) {
+          delta = '<span class="skor-delta ' + (d > 0 ? 'skor-naik' : 'skor-turun') + '">' +
+            (d > 0 ? '+' + d : '\u2212' + Math.abs(d)) + '</span>';
+        }
+      }
+      return '<div class="skor-baris">' +
+        '<div class="skor-atas">' +
+          '<div><div class="skor-nama">' + esc(s.nama) + '</div>' +
+          '<div class="skor-sub">' + s.benar + ' dari ' + s.total + ' benar \u00b7 ' + ind[0] + '</div></div>' +
+          '<div class="skor-kanan">' + delta + '<span class="skor-angka">' + s.akhir + '%</span></div>' +
+        '</div>' +
+        '<div class="skor-jalur"><div class="skor-isi ' + kelasIsi(s.akhir) + '" style="width:' + Math.max(0, Math.min(100, s.akhir)) + '%"></div>' +
+        '<div class="skor-ambang"></div></div>' +
+      '</div>';
+    }).join('');
+  }
+  function rincianRingkas(baris) {
+    const benar = baris.reduce(function (a, s) { return a + s.benar; }, 0);
+    const salah = baris.reduce(function (a, s) { return a + s.salah; }, 0);
+    const kosong = baris.reduce(function (a, s) { return a + s.kosong; }, 0);
+    const total = baris.reduce(function (a, s) { return a + s.total; }, 0);
+    return [['Benar', benar + ' dari ' + total], ['Salah', String(salah)], ['Kosong', String(kosong)]]
+      .map(function (x) { return '<div class="rinci-baris"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; })
+      .join('');
   }
   function renderHasilTO(h, tid) {
     const baris = hitungSubtes(h);
     if (!baris.length) return '<p class="muted-kecil">Rincian skor belum tersedia.</p>';
     const tgl = h.dinilai_at ? tglWaktu(h.dinilai_at) : '';
-    const legenda = '<div class="legenda">' +
-      [['lbl-sb', '90% ke atas: Luar biasa'], ['lbl-b', '80% sampai 89%: Baik'],
-       ['lbl-c', '70% sampai 79%: Cukup'], ['lbl-pl', 'Di bawah 70%: Kurang']]
-      .map(function (x) { return '<span class="legenda-item"><span class="titik ' + x[0] + '"></span>' + x[1] + '</span>'; })
-      .join('') + '</div>';
+    const st = statusTO[tid] || {};
+    const pertama = (st.percobaan > 1) ? st.skor_pertama : null;
+    const temuan = kalimatTemuan(baris);
     return '<div class="hasil-kartu">' +
-      (tgl ? '<p class="muted-kecil" style="margin-bottom:10px;">Dikerjakan ' + esc(tgl) + ' WIB</p>' : '') +
-      '<p class="catatan-hasil">Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK. Hanya subtes yang diujikan yang dihitung.</p>' +
-      tabelRingkas(baris) + legenda +
+      (tgl ? '<p class="muted-kecil" style="margin-bottom:12px;">Dikerjakan ' + esc(tgl) + ' WIB</p>' : '') +
+      barisSkor(baris, pertama) +
+      '<p class="muted-kecil" style="margin-top:10px;font-size:12px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' +
+      (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + '</p>' +
+      (temuan ? '<p class="temuan">' + temuan + '</p>' : '') +
+      '<div style="margin-top:14px;">' + rincianRingkas(baris) + '</div>' +
       '<p class="muted-kecil" style="margin-top:12px;font-size:12px;">' + esc(SUBTES_LAIN) + '</p>' +
       '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:12px;">Lihat Rincian Nilai</button>' +
       '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) + '</div>' +
+      '<p class="muted-kecil" style="margin-top:14px;font-size:11.5px;line-height:1.5;">Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p>' +
       '</div>';
   }
 
