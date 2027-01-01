@@ -1211,7 +1211,9 @@
   // iframe, yang tidak tahu status percobaan, jadi menu yang mengirimkannya lewat postMessage.
   function tombolKartu(t) {
     if (t.percobaan === 'berjalan') return { mode: 'lanjut', teks: 'Lanjutkan Simulasi' };
-    if (t.percobaan !== 'selesai') return null;
+    // TO yang belum pernah dikerjakan tapi syaratnya belum terpenuhi: katakan sejak awal,
+    // jangan biarkan siswa menekan tombol lalu baru ditolak.
+    if (t.percobaan !== 'selesai') return t.terkunci ? { mode: 'kunci', teks: t.terkunci } : null;
     if (!mikrocekTerbuka[t.id]) return { mode: 'tunggu', teks: 'Tunggu Hasil Keluar' };
     const info = mikrocekInfo[t.id] || {};
     if (info.perlu && !info.sudah) return { mode: 'kunci', teks: 'Isi Mikrocek dulu' };
