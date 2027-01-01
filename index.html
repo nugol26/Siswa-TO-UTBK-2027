@@ -218,6 +218,12 @@
   .chip-sub { font-weight: 800; font-size: 11px; opacity: .7; }
   .chip-nilai { font-variant-numeric: tabular-nums; font-weight: 800; }
   .chip-lain { opacity: .7; font-weight: 500; }
+  .tren-svg { width: 100%; height: auto; max-width: 560px; display: block; }
+  .tren-garis { stroke: var(--border); stroke-width: 1; }
+  .tren-sumbu { fill: var(--muted); font-size: 11px; font-weight: 600; }
+  .tren-kabur { height: 140px; border-radius: 16px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(135deg, var(--card), var(--card) 10px, transparent 10px, transparent 20px); }
+  .tren-kabur span { font-size: 14px; font-weight: 800; color: var(--muted); }
   .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
   .judul-rincian { margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
   .judul-rincian:first-child { margin-top: 0; }
@@ -1248,6 +1254,60 @@
       '<p class="msg" id="msg-ai"></p>' + hasilAI + '</div>';
   }
 
+  const WARNA_SUBTES = { PU: '#1F3D2B', PK: '#C8A27A', PM: '#4F7A5C' };
+  function kartuTren() {
+    // Hanya percobaan pertama tiap TO, urut sesuai daftar TO.
+    const titik = daftarTO
+      .filter(function (x) { return statusTO[x.id] && statusTO[x.id].skor_pertama; })
+      .map(function (x) { return { nama: x.nama, id: x.id, skor: statusTO[x.id].skor_pertama }; })
+      .filter(function (x) { return Object.keys(x.skor).length > 0; });
+
+    if (titik.length < 2) {
+      return '<div class="blok-eval"><h3 class="judul-eval">Tren skor</h3>' +
+        '<div class="tren-kabur"><span>Data Belum Cukup</span></div>' +
+        '<p class="muted-kecil" style="margin-top:8px;font-size:12px;">Tren muncul setelah kamu menyelesaikan 2 TO atau lebih. ' +
+        'Yang dihitung hanya percobaan pertama tiap TO.</p></div>';
+    }
+
+    const L = 44, A = 12, T = 12, B = 28, W = 560, H = 200;
+    const lebar = W - L - A, tinggi = H - T - B;
+    const x = function (i) { return L + (titik.length === 1 ? lebar / 2 : (lebar * i) / (titik.length - 1)); };
+    const y = function (v) { return T + tinggi - (tinggi * Math.max(0, Math.min(100, v))) / 100; };
+
+    let svg = '';
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - A) + '" y2="' + y(v) + '" class="tren-garis"></line>' +
+        '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" class="tren-sumbu" text-anchor="end">' + v + '</text>';
+    });
+    ['PU', 'PK', 'PM'].forEach(function (kode) {
+      const ada = titik.filter(function (p) { return typeof p.skor[kode] === 'number'; });
+      if (ada.length < 2) return;
+      const d = titik.map(function (p, i) {
+        if (typeof p.skor[kode] !== 'number') return null;
+        return (i === 0 ? 'M' : 'L') + x(i) + ' ' + y(p.skor[kode]);
+      }).filter(Boolean).join(' ');
+      svg += '<path d="' + d + '" fill="none" stroke="' + WARNA_SUBTES[kode] + '" stroke-width="2.5" stroke-linejoin="round"></path>';
+      titik.forEach(function (p, i) {
+        if (typeof p.skor[kode] !== 'number') return;
+        svg += '<circle cx="' + x(i) + '" cy="' + y(p.skor[kode]) + '" r="4" fill="' + WARNA_SUBTES[kode] + '"></circle>';
+      });
+    });
+    titik.forEach(function (p, i) {
+      svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" class="tren-sumbu" text-anchor="middle">' + esc(p.id) + '</text>';
+    });
+
+    const legenda = ['PU', 'PK', 'PM'].map(function (kode) {
+      return '<span class="legenda-item"><span class="titik" style="background:' + WARNA_SUBTES[kode] + '"></span>' +
+        esc(NAMA_SUBTES[kode]) + '</span>';
+    }).join('');
+
+    return '<div class="blok-eval"><h3 class="judul-eval">Tren skor</h3>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tren-svg" role="img" aria-label="Tren Skor Akhir per subtes">' + svg + '</svg>' +
+      '<div class="legenda">' + legenda + '</div>' +
+      '<p class="muted-kecil" style="margin-top:6px;font-size:12px;">Hanya percobaan pertama tiap TO yang dihitung, ' +
+      'karena soal pengulangan sama persis.</p></div>';
+  }
+
   function renderEvaluasi(t) {
     const el = document.getElementById('body-evaluasi');
     const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
@@ -1258,6 +1318,7 @@
       return;
     }
     el.innerHTML = '<p class="muted-kecil" style="margin-bottom:10px;">Evaluasi untuk ' + esc(t.nama) + '.</p>' +
+      kartuTren() +
       (sis ? kartuSaranSistem(sis) : '<div class="blok-eval"><p class="muted-kecil">Saran sistem belum tersedia untuk percobaan ini.</p></div>') +
       kartuSaranAI(t);
     const bukaMk = el.querySelector('[data-buka-mikrocek]');
