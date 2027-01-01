@@ -657,7 +657,19 @@
   }
 
   // Panggil Edge Function submit-tryout dengan sesi login pengguna.
-  function panggilFungsi(body) {
+  // Permintaan yang hanya membaca dicoba lagi otomatis kalau jaringan putus sesaat atau server sibuk.
+  // Yang menyimpan data tidak diulang di sini, supaya tidak tersimpan dua kali.
+  const AKSI_BACA = ['siswa_daftar_to', 'siswa_status_to', 'siswa_hasil'];
+  const JEDA_ULANG = [1000, 3000];
+  function panggilFungsi(body, ke) {
+    ke = ke || 0;
+    return panggilSekali(body).catch(function (e) {
+      const sementara = !e || !e.code || e.status >= 500;
+      if (!sementara || AKSI_BACA.indexOf(body.aksi) === -1 || ke >= JEDA_ULANG.length) throw e;
+      return new Promise(function (r) { setTimeout(r, JEDA_ULANG[ke]); }).then(function () { return panggilFungsi(body, ke + 1); });
+    });
+  }
+  function panggilSekali(body) {
     return sb.auth.getSession().then(function (r) {
       const token = r.data && r.data.session && r.data.session.access_token;
       if (!token) throw { code: 'belum_login' };
@@ -681,6 +693,7 @@
   let emailUser = '';
   let namaPeserta = null;   // nama dari database (tabel peserta), null jika belum pernah diisi
   let daftarTO = [];
+  let statusDaftar = 'memuat';   // 'memuat', 'siap', atau 'gagal'. Dipakai supaya panel lain tidak menulis "belum ada TO" saat daftar gagal dimuat
   const hasilPerTO = {};
   const NAMA_SUBTES = { PU: 'Penalaran Umum', PK: 'Pengetahuan Kuantitatif', PM: 'Penalaran Matematika' };
   const SARAN_TAG = {
@@ -858,20 +871,40 @@
       '<p class="muted-kecil">' + esc(pesan) + '</p>' +
       '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>';
   }
+  // Isi panel saat daftar TO belum ada. Hanya menyebut "belum ada" kalau daftarnya memang sudah termuat.
+  function htmlDaftarBelumAda(teksKosong) {
+    if (statusDaftar === 'memuat') return '<p class="muted-kecil"><span class="spinner"></span>Memuat...</p>';
+    if (statusDaftar === 'gagal') {
+      return '<p class="muted-kecil">Data TO belum bisa dimuat. Periksa koneksi internetmu, lalu muat ulang. Hasilmu tetap tersimpan.</p>' +
+        '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>';
+    }
+    return '<p class="muted-kecil">' + esc(teksKosong) + '</p>';
+  }
+  // Panel yang sedang terbuka ikut diperbarui setelah daftar selesai dimuat atau gagal.
+  function segarkanPanelTO() {
+    renderListHasil('hasil');
+    renderListHasil('remedial');
+    renderNavSub();
+    if (document.getElementById('body-evaluasi').offsetParent) muatEvaluasi();
+    if (document.getElementById('body-mikrocek').offsetParent) muatMikrocek();
+  }
   function muatDaftarTO() {
+    statusDaftar = 'memuat';
     document.getElementById('daftar-list').innerHTML =
       '<div class="muted-kecil"><span class="spinner spinner-besar"></span>Memuat daftar TO...</div>';
+    if (!daftarTO.length) segarkanPanelTO();
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
       daftarTO = j.tryouts || [];
       namaPeserta = j.nama_peserta || null;
       tampilPeserta(j.nomor_peserta, j.berlaku_sampai);
       tampilNama();
+      statusDaftar = 'siap';
       renderDaftar();
-      renderListHasil('hasil');
-      renderListHasil('remedial');
-      renderNavSub();
+      segarkanPanelTO();
       cekStatusTO();
     }).catch(function (e) {
+      statusDaftar = 'gagal';
+      segarkanPanelTO();
       renderDaftarGagal(e && e.code === 'tidak_aktif'
         ? 'Akunmu belum aktif. Hubungi admin.'
         : 'Daftar TO gagal dimuat.');
@@ -894,7 +927,7 @@
     const kosongHtml = mode === 'remedial' && adaSelesai
       ? '<p class="muted-kecil">Remedial muncul setelah Mikrocek TO ini selesai.</p>' +
         '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:8px;">Buka Mikrocek</button>'
-      : '<p class="muted-kecil">Belum ada hasil TO. Selesaikan satu TO dulu.</p>';
+      : htmlDaftarBelumAda('Belum ada hasil TO. Selesaikan satu TO dulu.');
     document.getElementById(id).innerHTML = list.length
       ? list.map(function (t) { return itemHasil(t, mode); }).join('')
       : kosongHtml;
@@ -1292,7 +1325,7 @@
   function muatEvaluasi() {
     const t = toTerakhirSelesai();
     const el = document.getElementById('body-evaluasi');
-    if (!t) { el.innerHTML = '<p class="muted-kecil">Belum ada TO yang selesai.</p>'; return; }
+    if (!t) { el.innerHTML = htmlDaftarBelumAda('Belum ada TO yang selesai.'); return; }
     el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat evaluasi...</p>';
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
       hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
@@ -1541,7 +1574,7 @@
   function muatMikrocek() {
     const t = toTerakhirSelesai();
     const el = document.getElementById('body-mikrocek');
-    if (!t) { el.innerHTML = '<p class="muted-kecil">Belum ada TO yang selesai.</p>'; return; }
+    if (!t) { el.innerHTML = htmlDaftarBelumAda('Belum ada TO yang selesai.'); return; }
     el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat mikrocek...</p>';
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
       hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
