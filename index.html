@@ -404,7 +404,7 @@
     .fk-maju { flex: 1 1 auto; flex-direction: row; align-items: center; gap: 14px; padding: 0; font-size: 14px; white-space: nowrap; }
     .fk-jalur { flex: 1 1 auto; height: 8px; border-radius: 4px; }
     .fk-maju { flex-direction: row-reverse; }
-    .fk-badan { display: grid; grid-template-columns: 264px minmax(0, 1fr) 340px; align-items: start; gap: 24px; overflow: auto; padding: 24px 28px 40px; width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+    .fk-badan { display: grid; grid-template-columns: 264px minmax(0, 1fr) 340px; align-items: start; gap: 24px; overflow: auto; padding: 24px max(28px, calc((100% - 1344px) / 2)) 40px; width: 100%; box-sizing: border-box; }
     .fk-peta, .fk.peta-buka .fk-peta { display: flex; flex-direction: column; gap: 18px; overflow: visible; padding: 0; }
     .fk.peta-buka .fk-soal { display: flex; } .fk.peta-buka .fk-panel { display: flex; }
     .fk-soal { overflow: visible; border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; gap: 18px; }
@@ -426,7 +426,7 @@
     .fk-nomor { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
     .fk-nomor.lebar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .fk .fk-no { min-height: 38px; } .fk .fk-nomor.lebar .fk-no { min-height: 32px; }
-    .fk-badan.fk-ringkas { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; max-width: 1160px; padding-top: 36px; }
+    .fk-badan.fk-ringkas { grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; padding: 36px max(28px, calc((100% - 1104px) / 2)) 40px; }
     .fk-akhir { overflow: visible; padding: 0; }
     .fk-akhir > p { font-size: 16px; }
     .fk-akhir h1 { font-size: 50px; line-height: 1.1; margin-bottom: 26px; }
