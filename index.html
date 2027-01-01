@@ -304,6 +304,13 @@
   #masukan .isi-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
   #masukan textarea, #masukan select, #masukan input[type=text] { width: 100%; box-sizing: border-box; margin: 0; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--input); color: var(--text); font-size: 16px; line-height: 1.5; }
   #masukan textarea { min-height: 132px; resize: vertical; }
+  #masukan .gambar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  #masukan .gambar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #masukan .tambah-gambar { display: inline-flex; align-items: center; min-height: 46px; margin: 0; padding: 0 16px; border: 1.5px dashed var(--border); border-radius: 10px; font-size: 14.5px; font-weight: 600; color: var(--text); cursor: pointer; }
+  #masukan .gambar input:focus-visible + .tambah-gambar { outline: 3px solid #C8A27A; outline-offset: 2px; }
+  #masukan .gambar small { flex: 1 1 150px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+  #masukan .foto { position: relative; width: 76px; height: 76px; } #masukan .foto img { width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--border); border-radius: 10px; background: #FFF; }
+  body #masukan .foto button { position: absolute; top: -10px; right: -10px; width: 32px; height: 32px; min-height: 0; margin: 0; padding: 0; border: 2px solid var(--card); border-radius: 50%; background: var(--btn); color: var(--btn-text); font-size: 17px; line-height: 1; font-weight: 700; cursor: pointer; }
   #masukan .aksi { display: flex; gap: 10px; margin-top: 16px; }
   body #masukan .aksi button { flex: 1 1 0; width: auto; margin: 0; min-height: 50px; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; }
   body #masukan .aksi .batal { flex: 0 0 auto; padding: 0 20px; border: 1.5px solid var(--border); background: transparent; color: var(--text); }
@@ -1106,7 +1113,7 @@
   }
   // ---- Kirim masukan: ditulis langsung ke tabel masukan. Pengirim dan waktunya diisi database. ----
   const LABEL_MASUKAN = { kendala: 'Apa yang terjadi? Tulis juga kamu sedang melakukan apa.', soal: 'Apa yang janggal dari soal itu?', saran: 'Apa yang sebaiknya ditambah atau diubah?' };
-  let dialogMasukan = null, asalMasukan = {};
+  let dialogMasukan = null, asalMasukan = {}, fotoMasukan = [];
   function buatDialogMasukan() {
     const d = document.createElement('dialog');
     d.id = 'masukan'; d.setAttribute('aria-labelledby', 'masukan-judul');
@@ -1114,7 +1121,50 @@
     d.addEventListener('change', function (e) { if (e.target.name === 'jenis') aturJenisMasukan(); });
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-tutup]')) tutupMasukan(); });
     d.addEventListener('submit', function (e) { e.preventDefault(); kirimMasukan(); });
+    d.addEventListener('change', function (e) { if (e.target.id === 'masukan-gambar') { tambahFoto(e.target.files); e.target.value = ''; } });
+    d.addEventListener('click', function (e) { const b = e.target.closest('[data-buang]'); if (b) { URL.revokeObjectURL(fotoMasukan[b.dataset.buang].url); fotoMasukan.splice(b.dataset.buang, 1); dialogMasukan.querySelector('.galat').textContent = ''; gambarFoto(); } });
+    d.addEventListener('paste', function (e) { const f = Array.from((e.clipboardData || {}).files || []); if (f.length) { e.preventDefault(); tambahFoto(f); } });
     return d;
+  }
+  // Gambar dikecilkan di perangkat siswa dulu (paling besar 1600 px, JPEG), supaya hemat kuota dan tidak membawa data lokasi foto.
+  async function kecilkanFoto(berkas) {
+    const url = URL.createObjectURL(berkas), im = new Image();
+    try { im.src = url; await im.decode(); } catch (e) { return null; } finally { setTimeout(function () { URL.revokeObjectURL(url); }, 0); }
+    const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(im.naturalWidth * k)); cv.height = Math.max(1, Math.round(im.naturalHeight * k));
+    const g = cv.getContext('2d'); g.fillStyle = '#FFF'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+    for (const m of [0.82, 0.6, 0.4]) { const b = await new Promise(function (r) { cv.toBlob(r, 'image/jpeg', m); }); if (b && b.size < 1900000) return b; }
+    return null;
+  }
+  async function tambahFoto(daftar) {
+    const galat = dialogMasukan.querySelector('.galat'); if (!galat) return;
+    galat.textContent = '';
+    for (const f of Array.from(daftar)) {
+      if (fotoMasukan.length >= 3) { galat.textContent = 'Paling banyak 3 gambar.'; break; }
+      const b = /^image\//.test(f.type) ? await kecilkanFoto(f) : null;
+      if (!b) { galat.textContent = 'Gambar itu tidak bisa dibuka. Coba pakai tangkapan layar.'; continue; }
+      if (fotoMasukan.length < 3) fotoMasukan.push({ blob: b, url: URL.createObjectURL(b), nama: null });
+    }
+    gambarFoto();
+  }
+  function gambarFoto() {
+    const w = dialogMasukan.querySelector('.gambar'); if (!w) return;
+    w.querySelectorAll('.foto').forEach(function (x) { x.remove(); });
+    w.insertAdjacentHTML('afterbegin', fotoMasukan.map(function (f, i) { return '<div class="foto"><img src="' + f.url + '" alt="Gambar ' + (i + 1) + '"><button type="button" data-buang="' + i + '" aria-label="Buang gambar ' + (i + 1) + '">×</button></div>'; }).join(''));
+    w.querySelector('.tambah-gambar').style.display = fotoMasukan.length >= 3 ? 'none' : ''; w.querySelector('small').style.display = fotoMasukan.length ? 'none' : '';
+  }
+  function idAcak() { const h = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20); }
+  // Yang sudah terunggah tidak diunggah ulang kalau pengiriman dicoba lagi.
+  async function unggahFoto() {
+    const s = (await sb.auth.getSession()).data.session; if (!s) return false;
+    for (const f of fotoMasukan) {
+      if (f.nama) continue;
+      const nama = s.user.id + '/' + idAcak() + '.jpg';
+      const r = await sb.storage.from('masukan').upload(nama, f.blob, { contentType: 'image/jpeg' }).then(function (x) { return x; }, function () { return { error: true }; });
+      if (r.error) return false;
+      f.nama = nama;
+    }
+    return true;
   }
   function tutupMasukan() { if (dialogMasukan.close) dialogMasukan.close(); else dialogMasukan.removeAttribute('open'); }
   function aturJenisMasukan() {
@@ -1125,6 +1175,7 @@
   }
   function bukaMasukan(jenis, to, soal) {
     dialogMasukan = dialogMasukan || buatDialogMasukan();
+    fotoMasukan.forEach(function (f) { URL.revokeObjectURL(f.url); }); fotoMasukan = [];
     const aktif = document.querySelector('.nav-bawah .aktif');
     asalMasukan = { halaman: document.getElementById('fokus') && !document.getElementById('fokus').classList.contains('hidden') && soal ? 'Pembahasan' : aktif ? aktif.textContent.trim() : '' };
     dialogMasukan.innerHTML = '<form><h2 id="masukan-judul">Kirim masukan</h2><p>Langsung terbaca oleh admin. Jangan tulis kata sandi atau kode OTP.</p>' +
@@ -1134,6 +1185,7 @@
       '<div class="baris"><div><label class="isi-label" for="masukan-to">TO</label><select id="masukan-to">' + daftarTO.map(function (t) { return '<option' + (t.id === to ? ' selected' : '') + '>' + esc(t.id) + '</option>'; }).join('') + '</select></div>' +
       '<div><label class="isi-label" for="masukan-soal">Nomor soal</label><input type="text" id="masukan-soal" maxlength="12" placeholder="Misalnya PK-7" value="' + esc(soal || '') + '"></div></div>' +
       '<label class="isi-label" for="masukan-isi" id="masukan-label"></label><textarea id="masukan-isi" maxlength="2000" required></textarea>' +
+      '<div class="gambar"><input type="file" id="masukan-gambar" accept="image/png,image/jpeg,image/webp" multiple><label class="tambah-gambar" for="masukan-gambar">Tambah gambar</label><small>Tangkapan layar atau foto, paling banyak 3. Boleh dikosongkan.</small></div>' +
       '<p class="galat" role="alert"></p><div class="aksi"><button type="button" class="batal" data-tutup>Batal</button><button type="submit" class="kirim">Kirim</button></div></form>';
     aturJenisMasukan();
     if (dialogMasukan.showModal) dialogMasukan.showModal(); else dialogMasukan.setAttribute('open', '');
@@ -1145,8 +1197,10 @@
     galat.textContent = '';
     if (isi.length < 5) { galat.textContent = 'Tulis sedikit lebih jelas dulu, ya.'; ambil('#masukan-isi').focus(); return; }
     tombol.disabled = true; tombol.textContent = 'Mengirim...';
+    if (fotoMasukan.length && !(await unggahFoto())) { tombol.disabled = false; tombol.textContent = 'Kirim'; galat.textContent = 'Gambarnya belum terkirim. Periksa koneksimu, lalu tekan Kirim lagi, atau buang gambarnya. Tulisanmu tidak hilang.'; return; }
     const r = await sb.from('masukan').insert({
       jenis: jenis, isi: isi, tryout_id: soal ? ambil('#masukan-to').value || null : null, soal_id: soal ? ambil('#masukan-soal').value.trim().toUpperCase() || null : null,
+      gambar: fotoMasukan.length ? fotoMasukan.map(function (f) { return f.nama; }) : null,
       halaman: asalMasukan.halaman || null, perangkat: (window.innerWidth + 'x' + window.innerHeight + ' ' + navigator.userAgent).slice(0, 300),
     }).then(function (x) { return x; }, function () { return { error: { message: 'jaringan' } }; });
     if (r.error) {
