@@ -1477,11 +1477,16 @@
     });
   }
 
-  // Logout otomatis setelah 30 menit tanpa aktivitas, khusus menu siswa.
+  // NILAI UJI SEMENTARA. Nilai produksi: 30 menit. Sekarang dinaikkan supaya pengujian tidak
+  // terputus dan tidak perlu minta OTP berulang. Kembalikan ke 30 sebelum dipakai peserta sungguhan.
+  // Dicatat di dokumen project NILAI-UJI-SEMENTARA.md.
+  const MENIT_DIAM = 480;            // produksi: 30
+
+  // Logout otomatis setelah tidak ada aktivitas, khusus menu siswa.
   function pasangIdle() {
     function reset() {
       clearTimeout(idleTimer);
-      idleTimer = setTimeout(keluar, 30 * 60 * 1000);
+      idleTimer = setTimeout(keluar, MENIT_DIAM * 60 * 1000);
     }
     resetIdle = reset;
     ['click', 'keydown', 'touchstart', 'mousemove', 'wheel', 'scroll'].forEach(function (ev) {
