@@ -286,6 +286,7 @@
   .huruf { font-weight: 800; margin-right: 4px; }
   .tanda { font-size: 12px; font-weight: 700; opacity: .8; margin-left: 8px; }
 
+  .kaki-masuk { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); } .kaki-masuk + .kaki-masuk { margin-top: 8px; } .kaki-masuk a, .ajak-masukan a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   /* Kirim masukan */
   .ajak-masukan { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; font-size: 14.5px; line-height: 1.45; color: var(--text); }
   body .ajak-masukan button { flex: 0 0 auto; width: auto; margin: 0; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-size: 14.5px; font-weight: 600; cursor: pointer; }
@@ -311,7 +312,8 @@
 
   /* Ponsel: menu di bawah layar, langkah sekarang di atas */
   .hp-kepala, .nav-bawah, .langkah, .akun-hp { display: none; }
-  @media (max-width: 768px) {
+  /* Sampai 999px: ponsel dan tablet tegak. Mulai 1000px: laptop dan tablet mendatar. Berganti sendiri saat diputar. */
+  @media (max-width: 999px) {
     .shell { display: block; }
     .shell .hidden { display: none; }
     .sidebar { display: none; width: auto; margin: 0 16px 14px; padding: 14px 16px 16px; border-radius: 16px; }
@@ -355,6 +357,27 @@
     .to-hp > span { flex: 1 1 auto; min-width: 0; } .to-hp b { display: block; font-size: 16px; font-weight: 700; } .to-hp small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--muted); } .to-hp.kunci b { color: var(--muted); }
     body .to-hp button { flex: 0 0 auto; width: auto; margin: 0; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--border); border-radius: 10px; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
     .hp-kepala button:focus-visible, .nav-bawah button:focus-visible, .langkah button:focus-visible, .akun-hp button:focus-visible, .to-hp button:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+  }
+
+  /* Tablet tegak: isi dua kolom, huruf dan tombol lebih besar */
+  @media (min-width: 700px) and (max-width: 999px) {
+    .hp-kepala { padding: calc(18px + env(safe-area-inset-top)) 32px 14px; gap: 14px; }
+    .hp-kepala > span:nth-child(2) { font-size: 19px; } .hp-kepala small { font-size: 14.5px; }
+    body .hp-kepala button { min-height: 48px; padding: 0 20px; font-size: 15.5px; }
+    .sidebar { margin: 0 32px 18px; padding: 20px 24px; }
+    .main { padding: 4px 32px calc(112px + env(safe-area-inset-bottom)); }
+    .langkah:not(:empty) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); grid-template-rows: auto auto 1fr; column-gap: 40px; margin-bottom: 28px; padding: 32px; border-radius: 20px; }
+    .langkah h2 { font-size: 34px; letter-spacing: -0.02em; } .langkah > p { font-size: 17px; margin: 12px 0 22px; }
+    body .langkah button { align-self: start; max-width: 320px; min-height: 56px; margin: 0; font-size: 17px; }
+    .langkah ol { grid-column: 2; grid-row: 1 / 4; align-self: center; padding: 0 0 0 32px; border-top: 0; border-left: 1px solid #4A6352; }
+    .langkah li { min-height: 50px; font-size: 16px; } .langkah li small { font-size: 14px; } .langkah li i { width: 30px; height: 30px; font-size: 14px; }
+    .langkah:not(:has(ol)) { display: block; }
+    #sec-daftar .sec-judul { font-size: 19px; }
+    #sec-daftar .daftar-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } #sec-daftar .daftar-list > :not(.to-hp) { grid-column: 1 / -1; }
+    .to-hp { padding: 20px 22px; border-radius: 16px; } .to-hp b { font-size: 18px; } .to-hp small { font-size: 15px; }
+    .ajak-masukan { padding: 18px 22px; font-size: 16px; } body .ajak-masukan button { min-height: 48px; font-size: 15.5px; }
+    .nav-bawah { justify-content: center; padding: 8px 24px calc(10px + env(safe-area-inset-bottom)); }
+    body .nav-bawah button { flex: 0 1 148px; min-height: 64px; font-size: 14px; gap: 4px; } .nav-bawah svg { width: 26px; height: 26px; }
   }
 
   .pelajari { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -496,6 +519,24 @@
     .fk-akhir > p { font-size: 16px; }
     .fk-akhir h1 { font-size: 50px; line-height: 1.1; margin-bottom: 26px; }
     .fk-kel-atas { font-size: 16px; }
+    .nav-btn { min-height: 46px; }
+  }
+  /* Tablet mendatar: daftar soal dibuka lewat tombol, supaya soalnya tidak terjepit */
+  @media (min-width: 1000px) and (max-width: 1179px) {
+    .main { padding: 22px 28px 32px; }
+    .fk .fk-daftar { display: inline-flex; align-items: center; min-height: 44px; }
+    .fk-badan { grid-template-columns: minmax(0, 1fr) 320px; padding: 20px 24px 32px; }
+    .fk-badan:not(.fk-ringkas) .fk-peta { display: none; }
+    .fk.peta-buka .fk-badan:not(.fk-ringkas) { grid-template-columns: 250px minmax(0, 1fr); } .fk.peta-buka .fk-badan:not(.fk-ringkas) .fk-peta { display: flex; } .fk.peta-buka .fk-panel { display: none; }
+    .fk .fk-no { min-height: 42px; } .fk .fk-nomor.lebar .fk-no { min-height: 40px; }
+  }
+  /* Tablet tegak: Mikrocek dan Remedial */
+  @media (min-width: 700px) and (max-width: 999px) {
+    .fk-kepala { padding-left: 32px; padding-right: 32px; } .fk .fk-judul { font-size: 21px; }
+    .fk-soal { padding: 24px 32px 28px; } .fk .teks-soal { font-size: 19px; line-height: 1.6; } .fk .fk-opsi, .fk-bs, .fk-bahas div { font-size: 17px; }
+    .fk-panel { padding: 22px 32px calc(18px + env(safe-area-inset-bottom)); } .fk-panel h2 { font-size: 21px; }
+    .fk-sebab { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .fk-sebab.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fk-sebab.tiga button:first-child { grid-column: auto; } .fk .fk-sebab button { min-height: 84px; }
+    .fk-nomor { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; } .fk-nomor.lebar { grid-template-columns: repeat(7, minmax(0, 1fr)); } .fk .fk-no { min-height: 48px; } .fk.peta-buka .fk-peta { padding: 8px 32px 28px; }
   }
 </style>
 </head>
@@ -553,6 +594,8 @@
   </div>
 
   <div id="msg" class="msg"></div>
+  <p class="kaki-masuk">Dengan masuk, kamu menyetujui <a href="./privasi.html">kebijakan privasi</a>. Kalau usiamu belum 18 tahun, baca dulu bersama orang tua atau wali.</p>
+  <p class="kaki-masuk">Tidak bisa masuk? Hubungi <a href="mailto:nugas.online2026@gmail.com">nugas.online2026@gmail.com</a></p>
 </div>
 
 <!-- ==================== TAMPILAN SISWA: SIDEBAR + KONTEN ==================== -->
@@ -659,7 +702,7 @@
       <button type="button" class="sec-head" data-sec="mikrocek"><span>Mikrocek</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-mikrocek"></div>
     </section>
-    <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran?</span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
+    <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran? <a href="./privasi.html">Kebijakan privasi</a></span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
   </main>
   <nav class="nav-bawah" aria-label="Menu siswa">
     <button type="button" data-nav="daftar" class="aktif" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"></rect><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Daftar TO</button>
@@ -790,7 +833,7 @@
       return false;
     }
     if (cek.data === 'nonaktif') {
-      setMsg('Aksesmu sudah tidak aktif. Silakan hubungi admin.', 'err');
+      setMsg('Aksesmu sudah tidak aktif. Hubungi nugas.online2026@gmail.com.', 'err');
       return false;
     }
     if (cek.data !== 'ok') {
@@ -1122,7 +1165,7 @@
   });
 
   // ---- Ponsel: satu kartu "langkah sekarang", lalu daftar TO yang ringkas (tanpa iframe, supaya ringan) ----
-  const layarHp = window.matchMedia('(max-width: 768px)');
+  const layarHp = window.matchMedia('(max-width: 999px)');
   function teksIsiTO(t) {
     const s = t.subtes || [], n = s.reduce(function (a, x) { return a + (Number(x.jumlah_soal) || 0); }, 0);
     const d = s.reduce(function (a, x) { return a + (Number(x.durasi_detik) || 0); }, 0), sisa = d % 60;
@@ -1258,7 +1301,7 @@
       statusDaftar = 'gagal';
       segarkanPanelTO();
       renderDaftarGagal(e && e.code === 'tidak_aktif'
-        ? 'Akunmu belum aktif. Hubungi admin.'
+        ? 'Akunmu belum aktif. Hubungi nugas.online2026@gmail.com.'
         : 'Daftar TO gagal dimuat.');
     });
   }
