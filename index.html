@@ -42,6 +42,9 @@
   body label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
   body input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; background: var(--input); color: var(--text); -webkit-appearance: none; appearance: none; }
   body input:focus { outline: 2px solid var(--accent); }
+  /* Isian otomatis Chrome memakai huruf dan warna bawaannya sendiri. Disamakan dengan isian biasa. */
+  body input:-webkit-autofill::first-line { font-family: Inter, sans-serif; font-size: 16px; }
+  body input:-webkit-autofill, body input:-webkit-autofill:hover, body input:-webkit-autofill:focus { -webkit-text-fill-color: var(--text); caret-color: var(--text); box-shadow: 0 0 0 100px var(--input) inset; }
   body button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-text); font-weight: 700; font-size: 15px; cursor: pointer; }
   body button:disabled { opacity: 0.5; cursor: default; }
   body button.link { background: none; color: var(--text); text-decoration: underline; font-weight: 600; font-size: 13px; margin-top: 10px; padding: 4px 0; width: auto; display: block; }
