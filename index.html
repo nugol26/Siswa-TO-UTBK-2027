@@ -252,6 +252,16 @@
   .kotak-saran-judul { font-size: 13px; font-weight: 800; }
   .kotak-saran-isi { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
   .pil-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  /* Evaluasi Diri, Varian 1: penyebab utama dibesarkan, sebaran jadi batang */
+  .sebab-intro { font-size: 13px; color: var(--muted); margin: 0; }
+  .sebab-utama { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin: 4px 0 0; }
+  .sebab-jumlah { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
+  .sebab-jumlah strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .sebab-baris { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .sebab-nama { width: 124px; flex: 0 0 auto; font-size: 12.5px; }
+  .sebab-jalur { flex: 1 1 auto; height: 14px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .sebab-isi { height: 100%; border-radius: 3px 0 0 3px; }
+  .sebab-nilai { width: 26px; flex: 0 0 auto; text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .pil-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
   .eval-dua { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .label-eval { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
@@ -1317,10 +1327,35 @@
         (isi.length + lainnya) + ' topik</span></div><div class="chip-wrap">' + chip +
         (lainnya ? '<span class="chip-topik chip-lain">dan ' + lainnya + ' lagi</span>' : '') + '</div></div>';
     }).join('');
-    return '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
+    // Penyebab terbanyak dibesarkan: itu pertanyaan pertama siswa setelah melihat nilainya.
+    const urutTag = TAG_MIKROCEK.concat(['Perlu Audit'])
+      .map(function (k) { return { nama: k, jml: tag[k] || 0 }; })
+      .filter(function (x) { return x.jml > 0; })
+      .sort(function (a, b) { return b.jml - a.jml; });
+    const totalTag = urutTag.reduce(function (a, x) { return a + x.jml; }, 0);
+    const WARNA_SEBAB = ['#A94438', '#C8A27A', '#C8A27A', '#7C8A7F', '#7C8A7F'];
+    let blokSebab = '';
+    if (urutTag.length && totalTag > 0) {
+      const puncak = urutTag[0];
+      const bagian = Math.round((puncak.jml / totalTag) * 100);
+      const batang = urutTag.map(function (x, i) {
+        const lebar = Math.max(4, Math.round((x.jml / urutTag[0].jml) * 100));
+        return '<div class="sebab-baris"><span class="sebab-nama">' + esc(x.nama) + '</span>' +
+          '<span class="sebab-jalur"><span class="sebab-isi" style="width:' + lebar + '%;background:' +
+          WARNA_SEBAB[Math.min(i, WARNA_SEBAB.length - 1)] + '"></span></span>' +
+          '<span class="sebab-nilai">' + x.jml + '</span></div>';
+      }).join('');
+      blokSebab = '<div class="blok-eval">' +
+        '<p class="sebab-intro">Dari ' + totalTag + ' soal yang kamu tandai, penyebab terbanyak</p>' +
+        '<p class="sebab-utama">' + esc(puncak.nama) + '</p>' +
+        '<p class="sebab-jumlah"><strong>' + puncak.jml + ' soal</strong> \u2014 ' + bagian + '% dari yang kamu tandai</p>' +
+        batang + '</div>';
+    }
+    return blokSebab +
+      '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
       '<p class="muted-kecil">Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal' +
       ((r.kosong || 0) > 0 ? ', ' + r.kosong + ' soal kosong' : '') + '.</p>' +
-      (pilTag ? '<div class="pil-wrap">' + pilTag + '</div>' : '') + '</div>' +
+      (blokSebab ? '' : (pilTag ? '<div class="pil-wrap">' + pilTag + '</div>' : '')) + '</div>' +
       '<div class="blok-eval"><h3 class="judul-eval">Saran sistem</h3>' + bagian + '</div>' +
       (pola ? '<div class="blok-eval"><h3 class="judul-eval">Pola belajar</h3>' + pola + '</div>' : '');
   }
