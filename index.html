@@ -1089,8 +1089,19 @@
     const st = statusTO[tid] || {};
     const pertama = (st.percobaan > 1) ? st.skor_pertama : null;
     const temuan = kalimatTemuan(baris);
+    const meta = metaHasil[tid] || {};
+    const ket = [];
+    if (tgl) ket.push('Dikerjakan ' + esc(tgl) + ' WIB');
+    if (meta.percobaan_ke && meta.percobaan_total > 1) {
+      ket.push('percobaan ke-' + meta.percobaan_ke + ' dari ' + meta.percobaan_total);
+    }
+    const menunggu = meta.menunggu_rilis_at
+      ? '<p class="catatan-hasil" style="margin-bottom:12px;">Percobaan terbarumu sudah tersimpan. Hasilnya keluar ' +
+        esc(tglWaktu(meta.menunggu_rilis_at)) + ' WIB. Sampai saat itu, yang tampil di bawah ini hasil percobaan sebelumnya.</p>'
+      : '';
     return '<div class="hasil-kartu">' +
-      (tgl ? '<p class="muted-kecil" style="margin-bottom:12px;">Dikerjakan ' + esc(tgl) + ' WIB</p>' : '') +
+      menunggu +
+      (ket.length ? '<p class="muted-kecil" style="margin-bottom:12px;">' + ket.join(' \u00b7 ') + '</p>' : '') +
       barisSkor(baris, pertama) +
       '<p class="muted-kecil" style="margin-top:10px;font-size:12px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' +
       (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + '</p>' +
@@ -1107,6 +1118,11 @@
   function muatHasil(tid) {
     return panggilFungsi({ aksi: 'siswa_hasil', tryout_id: tid }).then(function (j) {
       hasilPerTO[tid] = j.hasil || { soal: [], subtes: {} };
+      metaHasil[tid] = {
+        menunggu_rilis_at: j.menunggu_rilis_at || null,
+        percobaan_ke: j.percobaan_ke || null,
+        percobaan_total: j.percobaan_total || null
+      };
     });
   }
   function renderPanel(el) {
@@ -1177,6 +1193,7 @@
   // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan.
   const mikrocekTerbuka = {};
   const statusTO = {};   // tid -> status ringkas dari siswa_status_to
+  const metaHasil = {};  // tid -> keterangan percobaan yang ditampilkan di Hasil TO
 
   // Tombol di kartu TO mengikuti keadaan siswa (keputusan 4.1). Kartu itu halaman simulasi di dalam
   // iframe, yang tidak tahu status percobaan, jadi menu yang mengirimkannya lewat postMessage.
