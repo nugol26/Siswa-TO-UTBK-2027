@@ -197,10 +197,32 @@
   .lbl-b { background: #4F7A5C; color: #F4ECE1; }
   .lbl-c { background: #C8A27A; color: #16291E; }
   .lbl-pl { background: #A94438; color: #FAF6F0; }
+  .catatan-hasil { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; background: rgba(200,162,122,.16); border: 1px solid rgba(200,162,122,.5); }
+  .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .legenda-item { display: inline-flex; align-items: center; gap: 6px; }
+  .titik { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+  .saran-baris { margin-top: 10px; padding: 10px 12px 10px 14px; border-left: 4px solid var(--border); background: var(--card); border-radius: 0 12px 12px 0; }
+  .saran-konsep { border-left-color: #A94438; }
+  .saran-teliti { border-left-color: #C8A27A; }
+  .saran-tempo { border-left-color: #4F7A5C; }
+  .saran-kosong { border-left-color: #6B6358; }
+  .saran-stabil { border-left-color: #1F3D2B; }
+  .saran-judul { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+  .saran-no { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; font-size: 11px; background: var(--border); }
+  .saran-isi { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+  .grup-pola { margin-top: 12px; }
+  .grup-judul { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .grup-jumlah { font-weight: 600; font-size: 12px; color: var(--muted); }
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-topik { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+  .chip-sub { font-weight: 800; font-size: 11px; opacity: .7; }
+  .chip-nilai { font-variant-numeric: tabular-nums; font-weight: 800; }
+  .chip-lain { opacity: .7; font-weight: 500; }
   .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
   .judul-rincian { margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
   .judul-rincian:first-child { margin-top: 0; }
-  .blok-eval { margin-top: 14px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); }
+  .blok-eval { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .blok-eval:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
   .judul-eval { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
   .kotak-saran { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
   .kotak-saran-judul { font-size: 13px; font-weight: 800; }
@@ -966,9 +988,15 @@
     const baris = hitungSubtes(h);
     if (!baris.length) return '<p class="muted-kecil">Rincian skor belum tersedia.</p>';
     const tgl = h.dinilai_at ? tglWaktu(h.dinilai_at) : '';
+    const legenda = '<div class="legenda">' +
+      [['lbl-sb', '90% ke atas: Luar biasa'], ['lbl-b', '80% sampai 89%: Baik'],
+       ['lbl-c', '70% sampai 79%: Cukup'], ['lbl-pl', 'Di bawah 70%: Kurang']]
+      .map(function (x) { return '<span class="legenda-item"><span class="titik ' + x[0] + '"></span>' + x[1] + '</span>'; })
+      .join('') + '</div>';
     return '<div class="hasil-kartu">' +
       (tgl ? '<p class="muted-kecil" style="margin-bottom:10px;">Dikerjakan ' + esc(tgl) + ' WIB</p>' : '') +
-      tabelRingkas(baris) +
+      '<p class="catatan-hasil">Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK. Hanya subtes yang diujikan yang dihitung.</p>' +
+      tabelRingkas(baris) + legenda +
       '<p class="muted-kecil" style="margin-top:12px;font-size:12px;">' + esc(SUBTES_LAIN) + '</p>' +
       '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:12px;">Lihat Rincian Nilai</button>' +
       '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) + '</div>' +
@@ -1125,21 +1153,22 @@
     const tag = r.tag || {};
     const pilTag = TAG_MIKROCEK.concat(['Perlu Audit']).filter(function (k) { return (tag[k] || 0) > 0; })
       .map(function (k) { return '<span class="pil-tag">' + esc(k) + ': ' + tag[k] + '</span>'; }).join('');
-    const bagian = (sis.bagian || []).map(function (b) {
-      return '<div class="kotak-saran"><div class="kotak-saran-judul">' + esc(b.judul) + '</div>' +
-        '<p class="kotak-saran-isi">' + esc(b.saran) + '</p></div>';
+    const bagian = (sis.bagian || []).map(function (b, i) {
+      return '<div class="saran-baris saran-' + esc(b.jenis || 'stabil') + '">' +
+        '<div class="saran-judul"><span class="saran-no">' + (i + 1) + '</span>' + esc(b.judul) + '</div>' +
+        '<p class="saran-isi">' + esc(b.saran) + '</p></div>';
     }).join('');
     const pola = KELOMPOK_POLA.map(function (pair) {
       const isi = ((sis.pola || {})[pair[0]] || []);
       if (!isi.length) return '';
       const lainnya = (sis.pola || {})[pair[0] + '_lainnya'] || 0;
-      return '<div class="kotak-saran"><div class="kotak-saran-judul">' + esc(pair[1]) + '</div>' +
-        isi.map(function (x) {
-          return '<p class="kotak-saran-isi">' + esc(x.subtes) + ' &middot; ' + esc(x.topic) + ' — ' +
-            x.benar + '/' + x.total + ' benar (' + x.akurasi + '%)' + (x.catatan ? ' &middot; ' + esc(x.catatan) : '') + '</p>';
-        }).join('') +
-        (lainnya ? '<p class="kotak-saran-isi" style="opacity:.75;">dan ' + lainnya + ' topik lain di kelompok ini.</p>' : '') +
-        '</div>';
+      const chip = isi.map(function (x) {
+        return '<span class="chip-topik"><span class="chip-sub">' + esc(x.subtes) + '</span>' + esc(x.topic) +
+          '<span class="chip-nilai">' + x.benar + '/' + x.total + '</span></span>';
+      }).join('');
+      return '<div class="grup-pola"><div class="grup-judul">' + esc(pair[1]) + ' <span class="grup-jumlah">' +
+        (isi.length + lainnya) + ' topik</span></div><div class="chip-wrap">' + chip +
+        (lainnya ? '<span class="chip-topik chip-lain">dan ' + lainnya + ' lagi</span>' : '') + '</div></div>';
     }).join('');
     return '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
       '<p class="muted-kecil">Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal' +
