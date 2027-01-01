@@ -749,6 +749,7 @@
         f.style.height = Math.min(2000, Math.max(200, e.data.tinggiSimulasi + 4)) + 'px';
       }
     });
+    kirimTombolKe(e.source, String(e.data.to));
   });
 
   // ---- Daftar TO: kartu langsung tampil, disusun ke bawah ----
@@ -1074,6 +1075,31 @@
   }
   // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan.
   const mikrocekTerbuka = {};
+  const statusTO = {};   // tid -> status ringkas dari siswa_status_to
+
+  // Tombol di kartu TO mengikuti keadaan siswa (keputusan 4.1). Kartu itu halaman simulasi di dalam
+  // iframe, yang tidak tahu status percobaan, jadi menu yang mengirimkannya lewat postMessage.
+  function tombolKartu(t) {
+    if (t.percobaan === 'berjalan') return { mode: 'lanjut', teks: 'Lanjutkan Simulasi' };
+    if (t.percobaan !== 'selesai') return null;
+    if (!mikrocekTerbuka[t.id]) return { mode: 'tunggu', teks: 'Tunggu Hasil Keluar' };
+    const info = mikrocekInfo[t.id] || {};
+    if (info.perlu && !info.sudah) return { mode: 'kunci', teks: 'Isi Mikrocek dulu' };
+    const s = statusTO[t.id] || {};
+    if (s.remedial_perlu && !s.remedial_selesai) return { mode: 'kunci', teks: 'Selesaikan Remedial dulu' };
+    return { mode: 'ulang', teks: 'Mulai Kembali' };
+  }
+  function kirimTombolKe(jendela, tid) {
+    const t = daftarTO.filter(function (x) { return x.id === tid; })[0];
+    const s = t ? tombolKartu(t) : null;
+    if (!jendela || !s) return;
+    jendela.postMessage({ aturTombol: s, to: tid }, 'https://nugol26.github.io');
+  }
+  function segarkanTombolKartu() {
+    document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
+      if (f.contentWindow) kirimTombolKe(f.contentWindow, f.getAttribute('data-frame-to'));
+    });
+  }
   // Satu panggilan ringan untuk semua TO, supaya menu tidak menarik seluruh soal dan pembahasan
   // hanya untuk mengecek status (keputusan 64). Kalau server belum punya aksi ini, dipakai cara lama.
   function cekStatusTO() {
@@ -1083,8 +1109,9 @@
       (j.status || []).forEach(function (s) {
         mikrocekTerbuka[s.tryout_id] = !!s.dirilis;
         mikrocekInfo[s.tryout_id] = { perlu: !!s.mikrocek_perlu, sudah: !!s.mikrocek_sudah };
+        statusTO[s.tryout_id] = s;
       });
-      renderNavSub(); renderListHasil('remedial');
+      renderNavSub(); renderListHasil('remedial'); segarkanTombolKartu();
     }).catch(function (e) {
       if (e && e.code === 'aksi_tidak_dikenal') { selesai.forEach(cekMikrocekTerbuka); return; }
       renderNavSub(); renderListHasil('remedial');
