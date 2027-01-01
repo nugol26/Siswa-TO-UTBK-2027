@@ -1087,9 +1087,11 @@
     if (!baris.length) return '<p class="muted-kecil">Rincian skor belum tersedia.</p>';
     const tgl = h.dinilai_at ? tglWaktu(h.dinilai_at) : '';
     const st = statusTO[tid] || {};
-    const pertama = (st.percobaan > 1) ? st.skor_pertama : null;
+    const metaAwal = metaHasil[tid] || {};
+    // Percobaan pertama tidak dibandingkan dengan dirinya sendiri.
+    const pertama = (metaAwal.percobaan_ke > 1) ? st.skor_pertama : null;
     const temuan = kalimatTemuan(baris);
-    const meta = metaHasil[tid] || {};
+    const meta = metaAwal;
     const ket = [];
     if (tgl) ket.push('Dikerjakan ' + esc(tgl) + ' WIB');
     if (meta.percobaan_ke && meta.percobaan_total > 1) {
@@ -1103,9 +1105,9 @@
       menunggu +
       (ket.length ? '<p class="muted-kecil" style="margin-bottom:12px;">' + ket.join(' \u00b7 ') + '</p>' : '') +
       barisSkor(baris, pertama) +
+      (temuan ? '<p class="temuan">' + temuan + '</p>' : '') +
       '<p class="muted-kecil" style="margin-top:10px;font-size:12px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' +
       (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + '</p>' +
-      (temuan ? '<p class="temuan">' + temuan + '</p>' : '') +
       '<div style="margin-top:14px;">' + rincianRingkas(baris) + '</div>' +
       '<p class="muted-kecil" style="margin-top:12px;font-size:12px;">' + esc(SUBTES_LAIN) + '</p>' +
       '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:12px;">Lihat Rincian Nilai</button>' +
