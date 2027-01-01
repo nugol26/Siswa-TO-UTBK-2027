@@ -809,7 +809,8 @@
     return '&judul=' + encodeURIComponent(t.nama || '') +
       '&st=' + encodeURIComponent(t.status || '') +
       '&total=' + total +
-      '&urutan=' + encodeURIComponent(subs.map(function (x) { return x.kode; }).join(','));
+      '&urutan=' + encodeURIComponent(subs.map(function (x) { return x.kode; }).join(',')) +
+      '&jml=' + encodeURIComponent(subs.map(function (x) { return x.kode + ':' + (Number(x.jumlah_soal) || 0); }).join(','));
   }
   function kartuTO(t) {
     // Kartu diambil langsung dari halaman simulasi (mode embed), jadi desainnya tidak diulang di menu.
