@@ -144,7 +144,6 @@
   html.dark .badge-buka { background: #C8A27A; color: #16291E; }
   html.dark .badge-tutup { background: #2F523C; color: #D9CDBB; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip-sub { padding: 6px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
   .kartu-kanan { display: grid; gap: 0; align-content: start; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); padding: 4px 18px 18px; }
   .baris-info { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .baris-info:last-of-type { border-bottom: 0; }
@@ -224,55 +223,45 @@
   .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: var(--muted); }
   .legenda-item { display: inline-flex; align-items: center; gap: 6px; }
   .titik { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
-  .saran-baris { margin-top: 10px; padding: 10px 12px 10px 14px; border-left: 4px solid var(--border); background: var(--card); border-radius: 0 12px 12px 0; }
-  .saran-konsep { border-left-color: #A94438; }
-  .saran-teliti { border-left-color: #C8A27A; }
-  .saran-tempo { border-left-color: #4F7A5C; }
-  .saran-kosong { border-left-color: #6B6358; }
-  .saran-stabil { border-left-color: #1F3D2B; }
-  .saran-judul { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
-  .saran-no { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; font-size: 11px; background: var(--border); }
-  .saran-isi { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
-  .grup-pola { margin-top: 12px; }
-  .grup-judul { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
-  .grup-jumlah { font-weight: 600; font-size: 12px; color: var(--muted); }
-  .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-topik { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
-  .chip-sub { font-weight: 800; font-size: 11px; opacity: .7; }
-  .chip-nilai { font-variant-numeric: tabular-nums; font-weight: 800; }
-  .chip-lain { opacity: .7; font-weight: 500; }
   .tren-svg { width: 100%; height: auto; max-width: 560px; display: block; }
   .tren-garis { stroke: var(--border); stroke-width: 1; }
   .tren-sumbu { fill: var(--muted); font-size: 11px; font-weight: 600; }
-  .tren-kabur { height: 140px; border-radius: 16px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center;
-    background: repeating-linear-gradient(135deg, var(--card), var(--card) 10px, transparent 10px, transparent 20px); }
-  .tren-kabur span { font-size: 14px; font-weight: 800; color: var(--muted); }
   .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
   .judul-rincian { margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
   .judul-rincian:first-child { margin-top: 0; }
-  .blok-eval { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .blok-eval:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
-  .judul-eval { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
-  .kotak-saran { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
-  .kotak-saran-judul { font-size: 13px; font-weight: 800; }
-  .kotak-saran-isi { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
-  .pil-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  /* Evaluasi Diri, Varian 1: penyebab utama dibesarkan, sebaran jadi batang */
-  .sebab-intro { font-size: 13px; color: var(--muted); margin: 0; }
-  .sebab-utama { font-size: 30px; font-weight: 800; line-height: 1.12; letter-spacing: -0.5px; margin: 4px 0 0; }
-  .sebab-jumlah { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
-  .sebab-jumlah strong { color: var(--text); font-variant-numeric: tabular-nums; }
-  .sebab-baris { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
-  .sebab-nama { width: 124px; flex: 0 0 auto; font-size: 12.5px; }
-  .sebab-jalur { flex: 1 1 auto; height: 14px; background: var(--border); border-radius: 3px; overflow: hidden; }
-  .sebab-isi { display: block; height: 100%; border-radius: 3px 0 0 3px; }
-  .sebab-nilai { width: 26px; flex: 0 0 auto; text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .pil-tag { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
-  .eval-dua { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  /* Evaluasi Diri: satu hal untuk dikerjakan di atas, sisanya dilipat */
+  .ev { display: grid; gap: 22px; } .ev > div { min-width: 0; } .ev section + section, .ev section + details { margin-top: 22px; }
+  .ev h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; } .ev p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+  .ev .ev-atas { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); font-weight: 600; } .ev .ev-kecil { font-size: 14px; color: var(--muted); }
+  .ev-fokus h3 { margin: 2px 0 8px; font-size: 27px; line-height: 1.15; letter-spacing: -0.02em; }
+  .ev-batang { display: flex; gap: 2px; height: 10px; margin-top: 18px; border-radius: 5px; overflow: hidden; }
+  .ev-sebab { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; } .ev-sebab li { display: flex; align-items: center; gap: 7px; } .ev-sebab i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; } .ev-sebab b { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ev-belajar h3 { margin-bottom: 10px; } .ev details { border-top: 1px solid var(--border); } .ev details:last-of-type { border-bottom: 1px solid var(--border); }
+  .ev summary { display: flex; align-items: center; gap: 12px; min-height: 54px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; } .ev summary::-webkit-details-marker { display: none; }
+  .ev summary em { margin-left: auto; font-style: normal; font-size: 14.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .ev summary::after { content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .ev details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .ev summary:focus-visible, body .ev-topik:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; border-radius: 6px; }
+  .ev-isi { padding: 0 0 16px; }
+  body .ev-topik { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .ev-topik + .ev-topik { border-top: 1px dashed var(--border); }
+  .ev-topik b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; } .ev-topik small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--muted); }
+  .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  body .ev-lagi { width: auto; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .ev-isi.semua .ev-lagi { display: none; }
+  @media (max-width: 699px) { .ev-isi:has(.ev-lagi):not(.semua) .ev-topik:nth-child(n+6) { display: none; } }
+  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } .ev-lagi { display: none; } }
+  /* HP mendatar: menu bawah ditipiskan supaya isi halaman lebih banyak terlihat */
+  @media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
+    html body .nav-bawah { padding: 3px 12px calc(3px + env(safe-area-inset-bottom)); } html body .nav-bawah button { flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; } html body .nav-bawah svg { width: 20px; height: 20px; }
+    html body .nav-bawah .tanda::after { left: auto; right: 8px; }
+  }
+  /* Data lebar: digeser ke samping di layar sempit, tampil utuh saat diputar mendatar */
+  .geser { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; } .geser:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+  .geser.lebih::after { content: 'Geser ke samping untuk melihat semuanya'; display: block; position: sticky; left: 0; width: max-content; max-width: 100%; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  .geser.lebih .tabel-hasil th:first-child, .geser.lebih .tabel-hasil td:first-child { position: sticky; left: 0; z-index: 1; background: var(--geser-alas, var(--bg)); box-shadow: 1px 0 0 var(--border); }
+  @media (max-width: 699px) { .ev-tren .tren-svg { width: 540px; max-width: none; } #sec-hasil .pengantar { display: none; } }
   .label-eval { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
   .isian-eval { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--input); color: inherit; font: inherit; font-size: 14px; }
   .isi-ai { margin-top: 8px; font-size: 14px; line-height: 1.7; }
-  @media (min-width: 640px) { .eval-dua { grid-template-columns: 1fr 1fr; } }
   .sub { font-size: 12px; font-weight: 600; opacity: .75; }
   .pesan-kosong { padding: 0 22px 22px; }
 
@@ -685,7 +674,7 @@
     <section class="sec hidden" id="sec-hasil">
       <button type="button" class="sec-head" data-sec="hasil"><span>Hasil TO</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-hasil">
-        <p class="muted-kecil" style="margin-bottom:4px;">Skor per subtes dari TO yang sudah kamu kerjakan. Hasil keluar 2 hari setelah selesai.</p>
+        <p class="muted-kecil pengantar" style="margin-bottom:4px;">Skor per subtes dari TO yang sudah kamu kerjakan. Hasil keluar 2 hari setelah selesai.</p>
         <div id="hasil-list"></div>
       </div>
     </section>
@@ -1418,9 +1407,16 @@
         '<td class="angka">' + s.akhir + '%</td>' +
         '<td class="angka"><span class="lbl ' + ind[1] + '">' + ind[0] + '</span></td></tr>';
     }).join('');
-    return '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Skor Akhir</th>' +
-      '<th class="angka">Indikator</th></tr></thead><tbody>' + isi + '</tbody></table>';
+    return GESER + '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Skor Akhir</th>' +
+      '<th class="angka">Indikator</th></tr></thead><tbody>' + isi + '</tbody></table></div>';
   }
+  // Data yang lebih lebar dari layar digeser ke samping. Petunjuknya hanya muncul kalau memang ada yang belum terlihat.
+  const GESER = '<div class="geser" tabindex="0" role="region" aria-label="Tabel, bisa digeser ke samping">';
+  function cekGeser() {
+    document.querySelectorAll('.geser').forEach(function (g) { if (g.offsetParent) g.classList.toggle('lebih', g.scrollWidth > g.clientWidth + 2); });
+  }
+  window.addEventListener('resize', cekGeser);
+  document.addEventListener('click', function () { setTimeout(cekGeser, 60); });
   function tabelRincian(baris) {
     const a = baris.map(function (s) {
       const ind = indikatorSkor(s.akhir);
@@ -1446,13 +1442,13 @@
     });
     const tabelTingkat = Object.keys(tingkatDipakai).length > 1
       ? '<h4 class="judul-rincian">Per tingkat kesulitan (benar dari soal yang dikerjakan)</h4>' +
-        '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Mudah</th><th class="angka">Sedang</th>' +
-        '<th class="angka">Sulit</th></tr></thead><tbody>' + b + '</tbody></table>'
+        GESER + '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Mudah</th><th class="angka">Sedang</th>' +
+        '<th class="angka">Sulit</th></tr></thead><tbody>' + b + '</tbody></table></div>'
       : '';
     return '<h4 class="judul-rincian">Per subtes</h4>' +
-      '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Benar</th><th class="angka">Salah</th>' +
+      GESER + '<table class="tabel-hasil"><thead><tr><th>Subtes</th><th class="angka">Benar</th><th class="angka">Salah</th>' +
       '<th class="angka">Kosong</th><th class="angka">Skor Akhir</th><th class="angka">Indikator</th></tr></thead>' +
-      '<tbody>' + a + '</tbody></table>' + tabelTingkat;
+      '<tbody>' + a + '</tbody></table></div>' + tabelTingkat;
   }
   function kelasIsi(p) {
     if (p >= 90) return 'isi-sb';
@@ -1498,9 +1494,7 @@
     const salah = baris.reduce(function (a, s) { return a + s.salah; }, 0);
     const kosong = baris.reduce(function (a, s) { return a + s.kosong; }, 0);
     const total = baris.reduce(function (a, s) { return a + s.total; }, 0);
-    return [['Benar', benar + ' dari ' + total], ['Salah', String(salah)], ['Kosong', String(kosong)]]
-      .map(function (x) { return '<div class="rinci-baris"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>'; })
-      .join('');
+    return '<p class="muted-kecil">' + benar + ' benar, ' + salah + ' salah, ' + kosong + ' kosong dari ' + total + ' soal.</p>';
   }
   function renderHasilTO(h, tid) {
     const baris = hitungSubtes(h);
@@ -1526,13 +1520,10 @@
       (ket.length ? '<p class="muted-kecil" style="margin-bottom:12px;">' + ket.join(' \u00b7 ') + '</p>' : '') +
       barisSkor(baris, pertama) +
       (temuan ? '<p class="temuan">' + temuan + '</p>' : '') +
-      '<p class="muted-kecil" style="margin-top:10px;font-size:12px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' +
-      (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + '</p>' +
-      '<div style="margin-top:14px;">' + rincianRingkas(baris) + '</div>' +
-      '<p class="muted-kecil" style="margin-top:12px;font-size:12px;">' + esc(SUBTES_LAIN) + '</p>' +
-      '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:12px;">Lihat Rincian Nilai</button>' +
-      '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) + '</div>' +
-      '<p class="muted-kecil" style="margin-top:14px;font-size:11.5px;line-height:1.5;">Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p>' +
+      '<div style="margin-top:10px;">' + rincianRingkas(baris) + '</div>' +
+      '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:14px;">Lihat Rincian Nilai</button>' +
+      '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) +
+      '<p class="muted-kecil" style="margin-top:12px;font-size:13px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' + (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + ' ' + esc(SUBTES_LAIN) + ' Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p></div>' +
       '</div>';
   }
 
@@ -1689,15 +1680,8 @@
   const AI_KEY_STORAGE = 'nugol_ai_api_key';
   const AI_PROVIDER_STORAGE = 'nugol_ai_provider';
   const AI_TIMEOUT_MS = 60000;
+  let aiTerbuka = false;      // tetap terbuka setelah analisis selesai
   const saranPerTO = {};      // tid -> { sistem, ai }
-  const KELOMPOK_POLA = [
-    ['Strongest', 'Topik terkuat'],
-    ['Weakness', 'Perlu penguatan konsep'],
-    ['Careless', 'Teliti dan hitung'],
-    ['Potential', 'Berpotensi, rapikan tempo'],
-    ['Audit', 'Belum mikrocek'],
-  ];
-
   function muatEvaluasi() {
     const t = toTerakhirSelesai();
     const el = document.getElementById('body-evaluasi');
@@ -1719,61 +1703,52 @@
     });
   }
 
-  function kartuSaranSistem(sis) {
-    if (!sis) return '';
-    const r = sis.ringkasan || {};
-    const tag = r.tag || {};
-    const pilTag = TAG_MIKROCEK.concat(['Perlu Audit']).filter(function (k) { return (tag[k] || 0) > 0; })
-      .map(function (k) { return '<span class="pil-tag">' + esc(k) + ': ' + tag[k] + '</span>'; }).join('');
-    const bagian = (sis.bagian || []).map(function (b, i) {
-      return '<div class="saran-baris saran-' + esc(b.jenis || 'stabil') + '">' +
-        '<div class="saran-judul"><span class="saran-no">' + (i + 1) + '</span>' + esc(b.judul) + '</div>' +
-        '<p class="saran-isi">' + esc(b.saran) + '</p></div>';
+  // Satu saran yang bisa langsung dikerjakan untuk tiap penyebab.
+  const LAKUKAN = {
+    'Tidak Tahu Konsep': 'Pilih satu topik dari daftar yang perlu dipelajari. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
+    'Salah Hitung': 'Tulis setiap langkah di kertas, terutama tanda negatif dan satuan. Hitung ulang sekali sebelum pindah soal.',
+    'Kurang Teliti': 'Garis bawahi apa yang ditanyakan sebelum menghitung, lalu baca pertanyaannya lagi sebelum menjawab.',
+    'Kehabisan Waktu': 'Kalau buntu lebih dari satu menit, lewati dulu. Kerjakan soal yang kamu yakin, baru kembali.',
+  };
+  const WARNA_SEBAB = ['#A94438', '#C8A27A', '#4F7A5C', '#8B9488'];
+  function salahPerTO(h) { return fkUrutkan(h.soal || []).filter(function (s) { return !(s.skor >= 1); }); }
+  function kartuFokus(t) {
+    const h = hasilPerTO[t.id] || {}, soal = h.soal || [], salah = salahPerTO(h), tag = h.mikrocek || {};
+    const kosong = salah.filter(function (s) { return s.dijawab === false; }).length;
+    const urut = TAG_MIKROCEK.map(function (k) { return { nama: k, n: salah.filter(function (s) { return tag[s.id] === k; }).length }; })
+      .filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
+    const nilai = '<p class="ev-atas">' + esc(t.nama) + ': ' + (soal.length - salah.length) + ' dari ' + soal.length + ' benar</p>';
+    if (!salah.length) return '<section class="ev-fokus">' + nilai + '<h3>Semua jawabanmu benar</h3><p>Tidak ada yang perlu diperbaiki di TO ini. Lanjut ke TO berikutnya.</p></section>';
+    if (!urut.length) return '<section class="ev-fokus">' + nilai + '<h3>' + salah.length + ' soal masih salah</h3><p>Mulai dari subtes yang paling banyak salahnya.</p></section>';
+    return '<section class="ev-fokus">' + nilai +
+      '<p class="ev-kecil">Paling sering salah karena</p><h3>' + esc(urut[0].nama) + '</h3><p>' + LAKUKAN[urut[0].nama] + '</p>' +
+      (urut.length > 1 ? '<div class="ev-batang" aria-hidden="true">' + urut.map(function (x, i) { return '<span style="flex:' + x.n + ';background:' + WARNA_SEBAB[i] + '"></span>'; }).join('') + '</div>' : '') +
+      '<ul class="ev-sebab">' + urut.map(function (x, i) { return '<li><i style="background:' + WARNA_SEBAB[i] + '"></i>' + esc(x.nama) + ' <b>' + x.n + '</b></li>'; }).join('') + '</ul>' +
+      (kosong ? '<p class="ev-kecil" style="margin-top:12px;">' + kosong + ' soal kamu kosongkan. Lain kali isi dengan tebakan terbaikmu.</p>' : '') + '</section>';
+  }
+  function namaTopik(s) { return String(s.topic || 'Umum').replace(/^Teks \d+\s*•\s*/, '').replace(/\s*(&|dan)\s*Kuantitas P\/Q$|\s*\(Kuantitas P\/Q\)$/, ''); }
+  // Tiga baris subtes yang dilipat. Yang terbuka hanya satu, jadi halamannya tetap pendek.
+  function kartuBelajar(t) {
+    const h = hasilPerTO[t.id] || {}, salah = salahPerTO(h), tag = h.mikrocek || {}, c = h.remedial || {};
+    if (!salah.length) return '';
+    const lipat = function (judul, jumlah, isi, buka) { return '<details name="ev-belajar"' + (buka ? ' open' : '') + '><summary><span>' + judul + '</span><em>' + jumlah + ' soal</em></summary><div class="ev-isi">' + isi + '</div></details>'; };
+    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }) : [];
+    const perSubtes = URUT_SUBTES.map(function (k) {
+      const topik = [];
+      salah.filter(function (s) { return s.subtes === k; }).forEach(function (s) {
+        const n = namaTopik(s), ada = topik.filter(function (x) { return x.nama === n; })[0];
+        if (ada) ada.soal.push(s); else topik.push({ nama: n, soal: [s] });
+      });
+      if (!topik.length) return '';
+      topik.sort(function (a, b) { return b.soal.length - a.soal.length; });
+      return lipat(esc(NAMA_SUBTES[k]), topik.reduce(function (a, x) { return a + x.soal.length; }, 0), topik.map(function (x) {
+        const sebab = x.soal.map(function (s) { return tag[s.id]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+        return '<button type="button" class="ev-topik" data-pelajari="' + esc(x.soal[0].id) + '"><b>' + esc(x.nama) + '</b><small>' + x.soal.map(function (s) { return esc(s.id); }).join(', ') + (sebab.length ? '. ' + esc(sebab.join(', ')) : '') + '</small></button>';
+      }).join('') + (topik.length > 6 ? '<button type="button" class="ev-lagi">Lihat ' + (topik.length - 5) + ' topik lagi</button>' : ''));
     }).join('');
-    const pola = KELOMPOK_POLA.map(function (pair) {
-      const isi = ((sis.pola || {})[pair[0]] || []);
-      if (!isi.length) return '';
-      const lainnya = (sis.pola || {})[pair[0] + '_lainnya'] || 0;
-      const chip = isi.map(function (x) {
-        return '<span class="chip-topik"><span class="chip-sub">' + esc(x.subtes) + '</span>' + esc(x.topic) +
-          '<span class="chip-nilai">' + x.benar + '/' + x.total + '</span></span>';
-      }).join('');
-      return '<div class="grup-pola"><div class="grup-judul">' + esc(pair[1]) + ' <span class="grup-jumlah">' +
-        (isi.length + lainnya) + ' topik</span></div><div class="chip-wrap">' + chip +
-        (lainnya ? '<span class="chip-topik chip-lain">dan ' + lainnya + ' lagi</span>' : '') + '</div></div>';
-    }).join('');
-    // Penyebab terbanyak dibesarkan: itu pertanyaan pertama siswa setelah melihat nilainya.
-    const urutTag = TAG_MIKROCEK.concat(['Perlu Audit'])
-      .map(function (k) { return { nama: k, jml: tag[k] || 0 }; })
-      .filter(function (x) { return x.jml > 0; })
-      .sort(function (a, b) { return b.jml - a.jml; });
-    const totalTag = urutTag.reduce(function (a, x) { return a + x.jml; }, 0);
-    const WARNA_SEBAB = ['#A94438', '#C8A27A', '#C8A27A', '#7C8A7F', '#7C8A7F'];
-    let blokSebab = '';
-    if (urutTag.length && totalTag > 0) {
-      const puncak = urutTag[0];
-      const bagian = Math.round((puncak.jml / totalTag) * 100);
-      const batang = urutTag.map(function (x, i) {
-        const lebar = Math.max(4, Math.round((x.jml / urutTag[0].jml) * 100));
-        return '<div class="sebab-baris"><span class="sebab-nama">' + esc(x.nama) + '</span>' +
-          '<span class="sebab-jalur"><span class="sebab-isi" style="width:' + lebar + '%;background:' +
-          WARNA_SEBAB[Math.min(i, WARNA_SEBAB.length - 1)] + '"></span></span>' +
-          '<span class="sebab-nilai">' + x.jml + '</span></div>';
-      }).join('');
-      blokSebab = '<div class="blok-eval">' +
-        '<p class="sebab-intro">Dari ' + totalTag + ' soal yang kamu tandai, penyebab terbanyak</p>' +
-        '<p class="sebab-utama">' + esc(puncak.nama) + '</p>' +
-        '<p class="sebab-jumlah"><strong>' + puncak.jml + ' soal</strong>' +
-          (urutTag.length > 1 ? ' \u2014 ' + bagian + '% dari yang kamu tandai' : '') + '</p>' +
-        (urutTag.length > 1 ? '<div style="margin-top:12px;">' + batang + '</div>' : '') + '</div>';
-    }
-    return blokSebab +
-      '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
-      '<p class="muted-kecil">Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal' +
-      ((r.kosong || 0) > 0 ? ', ' + r.kosong + ' soal kosong' : '') + '.</p>' +
-      (blokSebab ? '' : (pilTag ? '<div class="pil-wrap">' + pilTag + '</div>' : '')) + '</div>' +
-      '<div class="blok-eval"><h3 class="judul-eval">Saran sistem</h3>' + bagian + '</div>' +
-      (pola ? '<div class="blok-eval"><h3 class="judul-eval">Pola belajar</h3>' + pola + '</div>' : '');
+    return '<section class="ev-belajar"><h3>Yang perlu dipelajari</h3>' +
+      (ulang.length ? lipat('Masih salah di Remedial', ulang.length, '<p>Dua kali dicoba dan belum benar. Dahulukan ini.</p><div class="pelajari">' + ulang.map(function (s) { return '<button type="button" data-pelajari="' + esc(s.id) + '" aria-label="' + esc(s.id + ', ' + namaTopik(s)) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>', true) : '') +
+      perSubtes + '</section>';
   }
 
   function kartuSaranAI(t) {
@@ -1782,25 +1757,15 @@
     try { simpan = sessionStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
     let penyedia = 'gemini';
     try { penyedia = localStorage.getItem(AI_PROVIDER_STORAGE) || 'gemini'; } catch (e) {}
-    const hasilAI = data.ai
-      ? '<div class="kotak-saran"><div class="kotak-saran-judul">Hasil analisis AI &middot; ' + esc(tglWaktu(data.ai.dibuat_at)) + ' WIB</div>' +
-        '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div></div>'
-      : '';
-    return '<div class="blok-eval"><h3 class="judul-eval">Analisis AI</h3>' +
-      '<div class="eval-dua">' +
-      '<div><label class="label-eval" for="catatan-ai">Yang ingin kamu sampaikan ke AI (opsional)</label>' +
-      '<textarea id="catatan-ai" class="isian-eval" rows="3" maxlength="500" placeholder="Contoh: saya sering terburu-buru di PK."></textarea></div>' +
-      '<div><label class="label-eval" for="key-ai">API key AI milik kamu</label>' +
-      '<input id="key-ai" class="isian-eval" type="password" autocomplete="off" placeholder="Tempel API key" value="' + esc(simpan) + '">' +
-      '<select id="penyedia-ai" class="isian-eval" style="margin-top:8px;">' +
+    return '<details class="ev-ai"' + (aiTerbuka ? ' open' : '') + '><summary><span>Analisis AI</span><em>' + (data.ai ? esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) : 'opsional') + '</em></summary><div class="ev-isi">' +
+      (data.ai ? '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div>' : '<p>AI membaca hasilmu lalu menyusun rencana belajar 7 hari. Perlu API key milikmu sendiri.</p>') +
+      '<label class="label-eval" for="key-ai">API key</label><input id="key-ai" class="isian-eval" type="password" autocomplete="off" placeholder="Tempel API key" value="' + esc(simpan) + '">' +
+      '<label class="label-eval" for="penyedia-ai">Penyedia</label><select id="penyedia-ai" class="isian-eval">' +
       '<option value="gemini"' + (penyedia === 'openai' ? '' : ' selected') + '>Gemini</option>' +
-      '<option value="openai"' + (penyedia === 'openai' ? ' selected' : '') + '>OpenAI</option>' +
-      '</select>' +
-      '<p class="muted-kecil" style="margin-top:6px;font-size:12px;">Key disimpan di perangkatmu saja dan tidak dikirim ke server kami.</p></div>' +
-      '</div>' +
-      '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:12px;">' +
-      (data.ai ? 'Analisis Ulang' : 'Mulai Analisis') + '</button>' +
-      '<p class="msg" id="msg-ai"></p>' + hasilAI + '</div>';
+      '<option value="openai"' + (penyedia === 'openai' ? ' selected' : '') + '>OpenAI</option></select>' +
+      '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Contoh: saya sering terburu-buru di PK."></textarea>' +
+      '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">' + (data.ai ? 'Analisis ulang' : 'Mulai analisis') + '</button>' +
+      '<p class="msg" id="msg-ai"></p><p class="ev-kecil">Key hanya disimpan di perangkatmu, tidak dikirim ke server kami.</p></div></details>';
   }
 
   const WARNA_SUBTES = { PU: '#1F3D2B', PK: '#C8A27A', PM: '#4F7A5C' };
@@ -1811,12 +1776,7 @@
       .map(function (x) { return { nama: x.nama, id: x.id, skor: statusTO[x.id].skor_pertama }; })
       .filter(function (x) { return Object.keys(x.skor).length > 0; });
 
-    if (titik.length < 2) {
-      return '<div class="blok-eval"><h3 class="judul-eval">Tren skor</h3>' +
-        '<div class="tren-kabur"><span>Data Belum Cukup</span></div>' +
-        '<p class="muted-kecil" style="margin-top:8px;font-size:12px;">Tren muncul setelah kamu menyelesaikan 2 TO atau lebih. ' +
-        'Yang dihitung hanya percobaan pertama tiap TO.</p></div>';
-    }
+    if (titik.length < 2) return '';
 
     const L = 44, A = 24, T = 12, B = 28, W = 560, H = 200;
     const lebar = W - L - A, tinggi = H - T - B;
@@ -1850,41 +1810,23 @@
         esc(NAMA_SUBTES[kode]) + '</span>';
     }).join('');
 
-    return '<div class="blok-eval"><h3 class="judul-eval">Tren skor</h3>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tren-svg" role="img" aria-label="Tren Skor Akhir per subtes">' + svg + '</svg>' +
-      '<div class="legenda">' + legenda + '</div>' +
-      '<p class="muted-kecil" style="margin-top:6px;font-size:12px;">Hanya percobaan pertama tiap TO yang dihitung, ' +
-      'karena soal pengulangan sama persis.</p></div>';
+    return '<section class="ev-tren"><h3>Tren skor</h3>' +
+      '<div class="geser" tabindex="0" role="region" aria-label="Grafik tren, bisa digeser ke samping"><svg viewBox="0 0 ' + W + ' ' + H + '" class="tren-svg" role="img" aria-label="Tren skor per subtes">' + svg + '</svg></div>' +
+      '<div class="legenda">' + legenda + '</div><p class="ev-kecil">Dihitung dari percobaan pertama tiap TO.</p></section>';
   }
 
-  // Soal yang masih salah dua kali di Remedial. Muncul setelah Remedial selesai.
-  function kartuPerluDipelajari(t) {
-    const h = hasilPerTO[t.id] || {}, c = h.remedial || {};
-    if (!h.remedial_selesai_at) return '';
-    const daftar = fkUrutkan(h.soal || []).filter(function (s) { return c[s.id] && !c[s.id].benar; });
-    if (!daftar.length) return '';
-    return '<div class="blok-eval"><h3 class="judul-eval">Masih perlu dipelajari</h3>' +
-      '<p class="muted-kecil">' + daftar.length + ' soal ini masih salah setelah dua kali dicoba di Remedial. Ketuk untuk membaca pembahasannya.</p>' +
-      '<div class="pelajari">' + daftar.map(function (s) {
-        return '<button type="button" data-pelajari="' + esc(s.id) + '"><b>' + esc(s.id) + '</b> ' + esc(s.topic || '') + '</button>';
-      }).join('') + '</div></div>';
-  }
   function renderEvaluasi(t) {
     const el = document.getElementById('body-evaluasi');
     const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
-    const sis = (saranPerTO[t.id] || {}).sistem;
-    const soalEval = (hasilPerTO[t.id] || {}).soal || [];
-    const tanpaSalah = soalEval.length > 0 && soalEval.every(function (s) { return s.skor >= 1; });
     if (info.perlu && !info.sudah) {
-      el.innerHTML = '<p class="muted-kecil">Isi Mikrocek ' + esc(t.nama) + ' dulu. Saran sistem dan analisis AI muncul di sini setelah Mikrocek dikirim.</p>' +
+      el.innerHTML = '<p class="muted-kecil">Isi Mikrocek ' + esc(t.nama) + ' dulu. Setelah itu, yang perlu kamu pelajari muncul di sini.</p>' +
         '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:10px;">Buka Mikrocek</button>';
       return;
     }
-    el.innerHTML = '<p class="muted-kecil" style="margin-bottom:10px;">Evaluasi untuk ' + esc(t.nama) + '.</p>' +
-      kartuTren() +
-      kartuPerluDipelajari(t) +
-      (sis ? kartuSaranSistem(sis) : '<div class="blok-eval"><p class="muted-kecil">' + (tanpaSalah ? 'Semua jawabanmu benar, jadi tidak ada saran perbaikan untuk TO ini.' : 'Saran sistem belum tersedia untuk percobaan ini.') + '</p></div>') +
-      kartuSaranAI(t);
+    el.innerHTML = '<div class="ev"><div>' + kartuFokus(t) + kartuTren() + '</div><div>' + kartuBelajar(t) + kartuSaranAI(t) + '</div></div>';
+    cekGeser();
+    const lagi = el.querySelectorAll('.ev-lagi');
+    lagi.forEach(function (b) { b.addEventListener('click', function () { b.parentElement.classList.add('semua'); }); });
     el.querySelectorAll('[data-pelajari]').forEach(function (b) {
       b.addEventListener('click', function () { bukaPembahasan(t, b.getAttribute('data-pelajari')); });
     });
@@ -1954,7 +1896,7 @@
         .then(function () { return teks; });
     }).then(function (teks) {
       saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { ai: { isi: teks, dibuat_at: new Date().toISOString() } });
-      renderEvaluasi(t);
+      aiTerbuka = true; renderEvaluasi(t); aiTerbuka = false;
       showToast('Analisis AI selesai.');
     }).catch(function (err) {
       clearTimeout(batas);
