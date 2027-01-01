@@ -24,7 +24,7 @@
   :root {
     --bg: #F4ECE1; --card: #FAF6F0; --text: #1F3D2B; --muted: rgba(31, 61, 43, 0.85);
     --border: #E2D5C3; --input: #FFFFFF; --btn: #1F3D2B; --btn-text: #F4ECE1;
-    --accent: #C8A27A; --err: #9F1239; --ok: #166534; --shadow: rgba(31, 61, 43, 0.08);
+    --accent: #C8A27A; --err: #A94438; --ok: #166534; --shadow: rgba(31, 61, 43, 0.08);
     --track: #E2D5C3; --thumb: #FAF6F0;
     --side: #1F3D2B; --side-text: #D9CDBB; --side-aktif: #C8A27A;
   }
@@ -277,7 +277,7 @@
   .pilihan-wrap { display: grid; gap: 6px; margin-top: 10px; }
   .opsi { font-size: 14px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); }
   .opsi-kunci { border: 2px solid #166534; background: rgba(22, 101, 52, 0.08); }
-  .opsi-salah { border: 2px solid #9F1239; background: rgba(159, 18, 57, 0.06); }
+  .opsi-salah { border: 2px solid #A94438; background: rgba(169, 68, 56, 0.08); }
   .huruf { font-weight: 800; margin-right: 4px; }
   .tanda { font-size: 12px; font-weight: 700; opacity: .8; margin-left: 8px; }
 
@@ -315,7 +315,7 @@
 
   <div id="step-email">
     <h1>Masuk ke Halaman Siswa</h1>
-    <p>Masukkan email dan nomor peserta Anda. Kode OTP akan dikirim ke email tersebut.</p>
+    <p>Masukkan email dan nomor pesertamu. Kode OTP akan dikirim ke email tersebut.</p>
     <form id="form-email">
       <label for="email">Email</label>
       <input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
@@ -343,7 +343,7 @@
 
   <div id="step-done" class="hidden">
     <h1>Berhasil masuk</h1>
-    <p>Anda masuk sebagai <strong id="done-email"></strong>.</p>
+    <p>Kamu masuk sebagai <strong id="done-email"></strong>.</p>
   </div>
 
   <div id="msg" class="msg"></div>
@@ -562,7 +562,7 @@
       return false;
     }
     if (cek.data === 'nonaktif') {
-      setMsg('Akses Anda sudah tidak aktif. Silakan hubungi admin.', 'err');
+      setMsg('Aksesmu sudah tidak aktif. Silakan hubungi admin.', 'err');
       return false;
     }
     if (cek.data !== 'ok') {
@@ -715,11 +715,11 @@
     if (!s.dijawab) return ['Kosong', 'bg-slate-200 text-slate-700'];
     if (s.skor >= 1) return ['Benar', 'bg-[#1F3D2B] text-[#F4ECE1]'];
     if (s.skor > 0) return ['Sebagian', 'bg-amber-200 text-amber-900'];
-    return ['Salah', 'bg-rose-600 text-white'];
+    return ['Salah', 'bg-[#A94438] text-white'];
   }
   function fm(t) { return window.formatMathHtml ? window.formatMathHtml(t || '', true) : esc(t || ''); }
   function chipSoal(s) {
-    return '<span class="px-3 py-1.5 rounded-lg text-sm font-bold ' + (s.dijawab ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700') + '">' + esc(s.id) + '</span>';
+    return '<span class="px-3 py-1.5 rounded-lg text-sm font-bold ' + (s.dijawab ? 'bg-[#A94438] text-white' : 'bg-slate-200 text-slate-700') + '">' + esc(s.id) + '</span>';
   }
   function isiIdx(v, i) { return Array.isArray(v) ? v.indexOf(i) !== -1 : v === i; }
 
@@ -873,7 +873,7 @@
       cekStatusTO();
     }).catch(function (e) {
       renderDaftarGagal(e && e.code === 'tidak_aktif'
-        ? 'Akun Anda belum aktif. Hubungi admin.'
+        ? 'Akunmu belum aktif. Hubungi admin.'
         : 'Daftar TO gagal dimuat.');
     });
   }
@@ -1409,7 +1409,7 @@
         'Yang dihitung hanya percobaan pertama tiap TO.</p></div>';
     }
 
-    const L = 44, A = 12, T = 12, B = 28, W = 560, H = 200;
+    const L = 44, A = 24, T = 12, B = 28, W = 560, H = 200;
     const lebar = W - L - A, tinggi = H - T - B;
     const x = function (i) { return L + (titik.length === 1 ? lebar / 2 : (lebar * i) / (titik.length - 1)); };
     const y = function (v) { return T + tinggi - (tinggi * Math.max(0, Math.min(100, v))) / 100; };
@@ -1644,7 +1644,7 @@
     el.innerHTML = '<form id="form-mikrocek">' +
       '<div class="rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-white dark:bg-[#1F3D2B] p-4 space-y-2">' +
         '<div class="text-sm font-extrabold">Sudah dipilih ' + terisi + ' dari ' + wajib.length + ' soal</div>' +
-        (belum.length ? '<div class="text-xs font-bold opacity-75">Belum dipilih (ketuk untuk lompat):</div>' + daftarBelum : '<div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Semua soal sudah dipilih. Anda bisa mengirim mikrocek.</div>') +
+        (belum.length ? '<div class="text-xs font-bold opacity-75">Belum dipilih (ketuk untuk lompat):</div>' + daftarBelum : '<div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Semua soal sudah dipilih. Kamu bisa mengirim mikrocek.</div>') +
       '</div>' +
       '<p class="muted-kecil" style="margin-top:8px;">Mikrocek hanya bisa dikirim sekali. Pilih penyebab untuk setiap soal yang salah atau kosong.</p>' +
       kelompok +
@@ -1710,9 +1710,8 @@
     });
   }
 
-  // NILAI UJI SEMENTARA. Nilai produksi: 30 menit. Sekarang dinaikkan supaya pengujian tidak
-  // terputus dan tidak perlu minta OTP berulang. Kembalikan ke 30 sebelum dipakai peserta sungguhan.
-  // Dicatat di dokumen project NILAI-UJI-SEMENTARA.md.
+  // Batas diam sebelum keluar otomatis. 30 menit adalah nilai produksi.
+  // Kalau diubah untuk pengujian, catat dulu di dokumen project NILAI-UJI-SEMENTARA.md.
   const MENIT_DIAM = 30;
 
   // Logout otomatis setelah tidak ada aktivitas, khusus menu siswa.
