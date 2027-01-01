@@ -129,7 +129,8 @@
   .sec-judul { padding: 18px 22px 0; font-size: 18px; font-weight: 800; }
   .sec-body { padding: 0 22px 22px; }
   .chev { display: inline-block; transition: transform .2s; font-size: 14px; opacity: .75; }
-  .sec.buka .chev, .to-item.buka .chev { transform: rotate(180deg); }
+  .sec.buka > .sec-head .chev, .to-item.buka > .to-head .chev { transform: rotate(180deg); }
+  .daftar-atas .tombol-kedua { width: auto; }
 
   /* Kartu TO (Daftar TO) */
   .daftar-list { display: grid; gap: 16px; padding: 18px 22px 22px; }
@@ -2347,6 +2348,7 @@
         if (item) {
           const body = item.parentElement.querySelector('.to-body');
           const buka = !body.classList.toggle('hidden');
+          item.parentElement.classList.toggle('buka', buka);
           const panel = body.querySelector('.panel-isi');
           if (buka && panel) renderPanel(panel);
           return;
