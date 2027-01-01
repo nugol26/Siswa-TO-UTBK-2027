@@ -900,6 +900,20 @@
       return new Promise(function (r) { setTimeout(r, JEDA_ULANG[ke]); }).then(function () { return panggilFungsi(body, ke + 1); });
     });
   }
+  // Satu akun satu sesi: kalau akun ini masuk di perangkat lain, sesi di sini sudah dihapus server.
+  // Dipastikan dulu ke server login, supaya gangguan sesaat tidak mengeluarkan siswa.
+  let memeriksaSesi = false;
+  function periksaSesiLain() {
+    if (memeriksaSesi) return;
+    memeriksaSesi = true;
+    sb.auth.getUser().then(function (r) {
+      const e = r && r.error;
+      if (!e || !(e.code === 'session_not_found' || e.status === 403 || e.name === 'AuthSessionMissingError')) { memeriksaSesi = false; return; }
+      try { sessionStorage.setItem('sesi_berakhir', '1'); } catch (x) { /* pesannya saja yang tidak tampil */ }
+      const ulang = function () { location.replace(HALAMAN_INI); };
+      sb.auth.signOut({ scope: 'local' }).then(ulang, ulang);
+    }).catch(function () { memeriksaSesi = false; });
+  }
   function panggilSekali(body) {
     return sb.auth.getSession().then(function (r) {
       const token = r.data && r.data.session && r.data.session.access_token;
@@ -911,6 +925,7 @@
       });
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.status === 401) periksaSesiLain();
         if (!res.ok) throw { code: j.error || 'gagal', status: res.status, rilis_at: j.rilis_at };
         return j;
       });
@@ -2489,7 +2504,12 @@
     .then(function () { return sb.auth.getSession(); })
     .then(function (res) {
       const session = res.data.session;
-      if (!session) return;
+      if (!session) {
+        try {
+          if (sessionStorage.getItem('sesi_berakhir')) { sessionStorage.removeItem('sesi_berakhir'); setMsg('Akunmu masuk di perangkat lain, jadi sesi di sini berakhir. Masuk lagi kalau ingin pindah ke sini.', 'err'); }
+        } catch (x) { /* tanpa pesan */ }
+        return;
+      }
       if (NEXT_URL) { location.replace(NEXT_URL); return; }
       tampilMenu();
     });
