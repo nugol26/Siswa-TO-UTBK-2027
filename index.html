@@ -1348,8 +1348,9 @@
       blokSebab = '<div class="blok-eval">' +
         '<p class="sebab-intro">Dari ' + totalTag + ' soal yang kamu tandai, penyebab terbanyak</p>' +
         '<p class="sebab-utama">' + esc(puncak.nama) + '</p>' +
-        '<p class="sebab-jumlah"><strong>' + puncak.jml + ' soal</strong> \u2014 ' + bagian + '% dari yang kamu tandai</p>' +
-        batang + '</div>';
+        '<p class="sebab-jumlah"><strong>' + puncak.jml + ' soal</strong>' +
+          (urutTag.length > 1 ? ' \u2014 ' + bagian + '% dari yang kamu tandai' : '') + '</p>' +
+        (urutTag.length > 1 ? '<div style="margin-top:12px;">' + batang + '</div>' : '') + '</div>';
     }
     return blokSebab +
       '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
