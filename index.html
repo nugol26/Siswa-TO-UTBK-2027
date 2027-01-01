@@ -776,6 +776,8 @@
       otpInput.focus();
       return;
     }
+    // Satu akun satu sesi (keputusan 10): masuk di sini mengakhiri sesi akun ini di perangkat lain.
+    sb.auth.signOut({ scope: 'others' }).catch(function () { /* dicoba lagi saat masuk berikutnya */ });
     document.getElementById('done-email').textContent = data.user.email;
     showStep('step-done');
     setLoading('Sedang menyiapkan halaman siswa...');
@@ -2084,7 +2086,7 @@
           '<div class="fk-kel-jalur" style="background:#C8A27A"><div style="width:' + Math.round(b / g.isi.length * 100) + '%;background:var(--fk-sudah)"></div></div>' +
           (sisa.length ? '<div class="fk-chip">Pelajari lagi ' + sisa.map(function (s) { return '<button type="button" data-fk="ke-baca" data-id="' + esc(s.id) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>' : '') + '</div>';
       }).join('') + '</div><div class="fk-panel"><h2>' + (belajar ? belajar + ' soal masih perlu dipelajari' : 'Semua sudah kamu perbaiki') + '</h2><p>' +
-      (belajar ? 'Daftarnya tersimpan di Evaluasi Diri, lengkap dengan pembahasannya.' : 'Tidak ada kesalahan yang terulang.') + '</p>' +
+      (belajar ? 'Daftarnya tersimpan di Evaluasi Diri, lengkap dengan pembahasannya.' : 'Tidak ada kesalahan yang terulang.') + ' Sudah dicatat di bukumu apa saja yang diperlukan?</p>' +
       '<button type="button" class="fk-utama" data-fk="ke-evaluasi">Buka Evaluasi Diri</button><button type="button" class="fk-polos" data-fk="ke-daftar">Ke Daftar TO</button></div></div>';
   }
 
