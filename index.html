@@ -1204,6 +1204,7 @@
   }
   // Mikrocek hanya muncul setelah hasil TO terakhir diumumkan.
   const mikrocekTerbuka = {};
+  const MAKS_PERCOBAAN = 2;  // harus sama dengan MAKS_PERCOBAAN di Edge Function
   const statusTO = {};   // tid -> status ringkas dari siswa_status_to
   const metaHasil = {};  // tid -> keterangan percobaan yang ditampilkan di Hasil TO
 
@@ -1219,6 +1220,8 @@
     if (info.perlu && !info.sudah) return { mode: 'kunci', teks: 'Isi Mikrocek dulu' };
     const s = statusTO[t.id] || {};
     if (s.remedial_perlu && !s.remedial_selesai) return { mode: 'kunci', teks: 'Selesaikan Remedial dulu' };
+    // Jatah percobaan habis: katakan di kartunya, jangan menawarkan tombol yang pasti ditolak server.
+    if (s.percobaan >= MAKS_PERCOBAAN) return { mode: 'kunci', teks: 'Jatah percobaanmu sudah habis' };
     return { mode: 'ulang', teks: 'Mulai Kembali' };
   }
   function kirimTombolKe(jendela, tid) {
