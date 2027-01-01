@@ -366,6 +366,7 @@
     <div class="sapaan">
       <h1>Welcome Back, <span id="welcome-nama"></span></h1>
       <p class="muted" id="welcome-email"></p>
+      <p class="muted-kecil" id="welcome-peserta" style="margin-top:2px;"></p>
     </div>
 
     <!-- Daftar TO: selalu tampil -->
@@ -663,6 +664,9 @@
   function tglWaktu(iso) {
     return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' });
   }
+  function tglSaja(iso) {
+    return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+  }
   function kodeHuruf(i) { return typeof i === 'number' ? String.fromCharCode(65 + i) : '—'; }
   function fmtJawab(tipe, v) {
     if (v === null || v === undefined || v === '') return '—';
@@ -696,6 +700,17 @@
     document.getElementById('sb-nama').textContent = n;
     document.getElementById('welcome-nama').textContent = n;
     document.getElementById('sb-avatar').textContent = n.charAt(0).toUpperCase();
+  }
+  function tampilPeserta(nomor, berlakuSampai) {
+    const el = document.getElementById('welcome-peserta');
+    if (!el) return;
+    const bagian = [];
+    if (nomor) bagian.push('Nomor peserta: ' + esc(nomor));
+    if (berlakuSampai) {
+      const lewat = new Date(berlakuSampai).getTime() < Date.now();
+      bagian.push((lewat ? 'Masa berlaku habis pada ' : 'Berlaku sampai ') + esc(tglSaja(berlakuSampai)));
+    }
+    el.innerHTML = bagian.join(' &middot; ');
   }
   function setInfoNama(text, cls) {
     const el = document.getElementById('info-nama');
@@ -814,6 +829,7 @@
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
       daftarTO = j.tryouts || [];
       namaPeserta = j.nama_peserta || null;
+      tampilPeserta(j.nomor_peserta, j.berlaku_sampai);
       tampilNama();
       renderDaftar();
       renderListHasil('hasil');
