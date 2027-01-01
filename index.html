@@ -1070,6 +1070,8 @@
       panggilFungsi({ aksi: 'siswa_selesai_remedial', tryout_id: tid }).then(function () {
         delete hasilPerTO[tid];
         renderPanel(el);
+        // Status ringkas ikut diperbarui, supaya tombol di kartu Daftar TO tidak tertinggal.
+        cekStatusTO();
         showToast('Remedial ditandai selesai.');
       }).catch(function () {
         tombolSelesai.disabled = false;
