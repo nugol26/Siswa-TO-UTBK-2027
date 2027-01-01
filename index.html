@@ -1534,6 +1534,9 @@
       msg.textContent = 'Mengirim...';
       panggilFungsi({ aksi: 'siswa_simpan_hasil', tryout_id: t.id, mikrocek: Object.assign({}, p) }).then(function (j) {
         mikrocekInfo[t.id] = { perlu: false, sudah: true };
+        // Hasil yang tersimpan di memori belum memuat tag mikrocek, jadi dibuang
+        // supaya halaman Remedial mengambil ulang dan bisa mengelompokkan per penyebab.
+        delete hasilPerTO[t.id];
         // Saran sistem dibuat server saat submit, langsung dipakai di Evaluasi Diri (keputusan 61).
         saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { sistem: (j && j.saran_sistem) || null });
         renderMikrocek(t);
