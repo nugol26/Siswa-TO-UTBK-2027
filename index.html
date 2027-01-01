@@ -362,7 +362,7 @@
     <section class="sec hidden" id="sec-hasil">
       <button type="button" class="sec-head" data-sec="hasil"><span>Hasil TO</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-hasil">
-        <p class="muted-kecil" style="margin-bottom:4px;">Pilih TO untuk melihat rangkuman per subtes, soal, dan pembahasan.</p>
+        <p class="muted-kecil" style="margin-bottom:4px;">Skor per subtes dari TO yang sudah kamu kerjakan. Hasil keluar 2 hari setelah selesai.</p>
         <div id="hasil-list"></div>
       </div>
     </section>
@@ -371,7 +371,6 @@
     <section class="sec hidden" id="sec-remedial">
       <button type="button" class="sec-head" data-sec="remedial"><span>Remedial</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-remedial">
-        <p class="muted-kecil" style="margin-bottom:4px;">Remedial muncul setelah Mikrocek TO ini selesai.</p>
         <div id="remedial-list"></div>
       </div>
     </section>
@@ -885,7 +884,7 @@
     const kartuTag = Object.keys(grup).map(function (t) {
       return kartuRemedial(t, grup[t], SARAN_TAG[t] || '');
     }).join('');
-    const kartuTanpaTag = tanpaTag.length ? kartuRemedial('Penyebab belum dipilih', tanpaTag, 'Di halaman simulasi, pilih penyebab untuk tiap soal salah agar bagian ini lebih jelas.') : '';
+    const kartuTanpaTag = tanpaTag.length ? kartuRemedial('Penyebab belum dipilih', tanpaTag, 'Penyebab diisi di halaman Mikrocek. Setelah terisi, soal di sini dikelompokkan per penyebab.') : '';
     const daftar = salah.map(function (s) {
       return '<details class="p-4 rounded-2xl border border-[#E2D5C3] dark:border-[#2F523C] bg-[#FAF6F0] dark:bg-[#16291E]">' +
         '<summary class="cursor-pointer text-sm font-extrabold">' + esc(s.id) + (s.topic ? ' · ' + esc(s.topic) : '') + '</summary>' +
@@ -899,7 +898,9 @@
       '<p class="text-sm font-extrabold">' + salah.length + ' soal salah atau kosong perlu diulang</p>' +
       kartuTag + kartuTanpaTag +
       '<div class="space-y-3">' + daftar + '</div>' +
-      '<button type="button" class="tombol-kedua" data-selesai-remedial="' + esc(h.tryout_id || '') + '">Tandai remedial selesai</button>' +
+      (h.remedial_selesai_at
+        ? '<p class="text-sm font-extrabold">&#10003; Remedial sudah ditandai selesai pada ' + esc(tglWaktu(h.remedial_selesai_at)) + ' WIB.</p>'
+        : '<button type="button" class="tombol-kedua" data-selesai-remedial="' + esc(h.tryout_id || '') + '">Tandai remedial selesai</button>') +
       '<p class="text-xs opacity-75">Untuk mengulang, tekan Mulai Kembali di Daftar TO.</p></div>';
   }
 
@@ -1018,6 +1019,7 @@
       panggilFungsi({ aksi: 'siswa_selesai_remedial', tryout_id: tid }).then(function () {
         delete hasilPerTO[tid];
         renderPanel(el);
+        showToast('Remedial ditandai selesai.');
       }).catch(function () {
         tombolSelesai.disabled = false;
         showToast('Remedial belum bisa ditandai selesai. Coba lagi.');
@@ -1130,11 +1132,14 @@
     const pola = KELOMPOK_POLA.map(function (pair) {
       const isi = ((sis.pola || {})[pair[0]] || []);
       if (!isi.length) return '';
+      const lainnya = (sis.pola || {})[pair[0] + '_lainnya'] || 0;
       return '<div class="kotak-saran"><div class="kotak-saran-judul">' + esc(pair[1]) + '</div>' +
         isi.map(function (x) {
           return '<p class="kotak-saran-isi">' + esc(x.subtes) + ' &middot; ' + esc(x.topic) + ' — ' +
             x.benar + '/' + x.total + ' benar (' + x.akurasi + '%)' + (x.catatan ? ' &middot; ' + esc(x.catatan) : '') + '</p>';
-        }).join('') + '</div>';
+        }).join('') +
+        (lainnya ? '<p class="kotak-saran-isi" style="opacity:.75;">dan ' + lainnya + ' topik lain di kelompok ini.</p>' : '') +
+        '</div>';
     }).join('');
     return '<div class="blok-eval"><h3 class="judul-eval">Ringkasan Mikrocek</h3>' +
       '<p class="muted-kecil">Benar ' + (r.benar || 0) + ' dari ' + (r.total || 0) + ' soal' +
@@ -1399,6 +1404,8 @@
         // Saran sistem dibuat server saat submit, langsung dipakai di Evaluasi Diri (keputusan 61).
         saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { sistem: (j && j.saran_sistem) || null });
         renderMikrocek(t);
+        renderNavSub();
+        renderListHasil('remedial');
         showToast('Mikrocek tersimpan. Saran sistem sudah ada di Evaluasi Diri.');
       }).catch(function (err) {
         if (err && err.code === 'mikrocek_sudah_diisi') {
