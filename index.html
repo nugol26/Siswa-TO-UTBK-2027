@@ -286,6 +286,29 @@
   .huruf { font-weight: 800; margin-right: 4px; }
   .tanda { font-size: 12px; font-weight: 700; opacity: .8; margin-left: 8px; }
 
+  /* Kirim masukan */
+  .ajak-masukan { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+  body .ajak-masukan button { flex: 0 0 auto; width: auto; margin: 0; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  body .fk-bahas .lapor-soal { width: auto; margin: 10px 0 0; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #masukan { width: min(480px, calc(100vw - 24px)); max-height: calc(100vh - 24px); margin: auto; padding: 22px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); overflow: auto; }
+  #masukan::backdrop { background: rgba(20, 34, 25, .55); }
+  #masukan h2 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+  #masukan p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  #masukan .jenis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 14px; padding: 0; border: 0; }
+  #masukan .jenis label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 6px; margin: 0; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14.5px; line-height: 1.2; font-weight: 600; text-align: center; cursor: pointer; color: var(--text); }
+  #masukan .jenis input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  #masukan .jenis label:has(:checked) { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
+  #masukan .jenis label:has(:focus-visible), #masukan button:focus-visible, .ajak-masukan button:focus-visible, .lapor-soal:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+  #masukan .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  #masukan .isi-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+  #masukan textarea, #masukan select, #masukan input[type=text] { width: 100%; box-sizing: border-box; margin: 0; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--input); color: var(--text); font-size: 16px; line-height: 1.5; }
+  #masukan textarea { min-height: 132px; resize: vertical; }
+  #masukan .aksi { display: flex; gap: 10px; margin-top: 16px; }
+  body #masukan .aksi button { flex: 1 1 0; width: auto; margin: 0; min-height: 50px; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+  body #masukan .aksi .batal { flex: 0 0 auto; padding: 0 20px; border: 1.5px solid var(--border); background: transparent; color: var(--text); }
+  body #masukan .aksi .kirim { border: 0; background: var(--btn); color: var(--btn-text); }
+  #masukan .galat { color: var(--err); font-weight: 600; } #masukan .galat:empty { display: none; }
+
   /* Ponsel: menu di bawah layar, langkah sekarang di atas */
   .hp-kepala, .nav-bawah, .langkah, .akun-hp { display: none; }
   @media (max-width: 768px) {
@@ -636,6 +659,7 @@
       <button type="button" class="sec-head" data-sec="mikrocek"><span>Mikrocek</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-mikrocek"></div>
     </section>
+    <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran?</span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
   </main>
   <nav class="nav-bawah" aria-label="Menu siswa">
     <button type="button" data-nav="daftar" class="aktif" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"></rect><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Daftar TO</button>
@@ -1023,6 +1047,65 @@
       '<iframe class="sim-frame" loading="lazy" data-frame-to="' + esc(t.id) + '" data-src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1' + infoTO(t) + '" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
       '</div>';
   }
+  // ---- Kirim masukan: ditulis langsung ke tabel masukan. Pengirim dan waktunya diisi database. ----
+  const LABEL_MASUKAN = { kendala: 'Apa yang terjadi? Tulis juga kamu sedang melakukan apa.', soal: 'Apa yang janggal dari soal itu?', saran: 'Apa yang sebaiknya ditambah atau diubah?' };
+  let dialogMasukan = null, asalMasukan = {};
+  function buatDialogMasukan() {
+    const d = document.createElement('dialog');
+    d.id = 'masukan'; d.setAttribute('aria-labelledby', 'masukan-judul');
+    document.body.appendChild(d);
+    d.addEventListener('change', function (e) { if (e.target.name === 'jenis') aturJenisMasukan(); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-tutup]')) tutupMasukan(); });
+    d.addEventListener('submit', function (e) { e.preventDefault(); kirimMasukan(); });
+    return d;
+  }
+  function tutupMasukan() { if (dialogMasukan.close) dialogMasukan.close(); else dialogMasukan.removeAttribute('open'); }
+  function aturJenisMasukan() {
+    const j = dialogMasukan.querySelector('[name=jenis]:checked').value;
+    dialogMasukan.querySelector('#masukan-label').textContent = LABEL_MASUKAN[j];
+    dialogMasukan.querySelector('.baris').hidden = j !== 'soal';
+    dialogMasukan.querySelector('.baris').style.display = j === 'soal' ? '' : 'none';
+  }
+  function bukaMasukan(jenis, to, soal) {
+    dialogMasukan = dialogMasukan || buatDialogMasukan();
+    const aktif = document.querySelector('.nav-bawah .aktif');
+    asalMasukan = { halaman: document.getElementById('fokus') && !document.getElementById('fokus').classList.contains('hidden') && soal ? 'Pembahasan' : aktif ? aktif.textContent.trim() : '' };
+    dialogMasukan.innerHTML = '<form><h2 id="masukan-judul">Kirim masukan</h2><p>Langsung terbaca oleh admin. Jangan tulis kata sandi atau kode OTP.</p>' +
+      '<fieldset class="jenis"><legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Jenis masukan</legend>' + [['kendala', 'Kendala'], ['soal', 'Soal janggal'], ['saran', 'Saran']].map(function (x) {
+        return '<label><input type="radio" name="jenis" value="' + x[0] + '"' + (x[0] === jenis ? ' checked' : '') + '>' + x[1] + '</label>';
+      }).join('') + '</fieldset>' +
+      '<div class="baris"><div><label class="isi-label" for="masukan-to">TO</label><select id="masukan-to">' + daftarTO.map(function (t) { return '<option' + (t.id === to ? ' selected' : '') + '>' + esc(t.id) + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="isi-label" for="masukan-soal">Nomor soal</label><input type="text" id="masukan-soal" maxlength="12" placeholder="Misalnya PK-7" value="' + esc(soal || '') + '"></div></div>' +
+      '<label class="isi-label" for="masukan-isi" id="masukan-label"></label><textarea id="masukan-isi" maxlength="2000" required></textarea>' +
+      '<p class="galat" role="alert"></p><div class="aksi"><button type="button" class="batal" data-tutup>Batal</button><button type="submit" class="kirim">Kirim</button></div></form>';
+    aturJenisMasukan();
+    if (dialogMasukan.showModal) dialogMasukan.showModal(); else dialogMasukan.setAttribute('open', '');
+    dialogMasukan.querySelector('#masukan-isi').focus();
+  }
+  async function kirimMasukan() {
+    const d = dialogMasukan, ambil = function (s) { return d.querySelector(s); }, galat = ambil('.galat'), tombol = ambil('.kirim');
+    const jenis = ambil('[name=jenis]:checked').value, isi = ambil('#masukan-isi').value.trim(), soal = jenis === 'soal';
+    galat.textContent = '';
+    if (isi.length < 5) { galat.textContent = 'Tulis sedikit lebih jelas dulu, ya.'; ambil('#masukan-isi').focus(); return; }
+    tombol.disabled = true; tombol.textContent = 'Mengirim...';
+    const r = await sb.from('masukan').insert({
+      jenis: jenis, isi: isi, tryout_id: soal ? ambil('#masukan-to').value || null : null, soal_id: soal ? ambil('#masukan-soal').value.trim().toUpperCase() || null : null,
+      halaman: asalMasukan.halaman || null, perangkat: (window.innerWidth + 'x' + window.innerHeight + ' ' + navigator.userAgent).slice(0, 300),
+    }).then(function (x) { return x; }, function () { return { error: { message: 'jaringan' } }; });
+    if (r.error) {
+      tombol.disabled = false; tombol.textContent = 'Kirim';
+      galat.textContent = /batas_masukan/.test(r.error.message || '') ? 'Kamu sudah mengirim 20 masukan hari ini. Coba lagi besok.' : 'Belum terkirim. Periksa koneksimu, lalu tekan Kirim lagi. Tulisanmu tidak hilang.';
+      return;
+    }
+    d.innerHTML = '<h2 id="masukan-judul">Masukanmu sudah terkirim</h2><p>Terima kasih. Admin akan membacanya. Kalau soalnya memang keliru, nilaimu dihitung ulang.</p><div class="aksi"><button type="button" class="kirim" data-tutup>Tutup</button></div>';
+    ambil('.kirim').focus();
+  }
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-masukan]'); if (!b) return;
+    const jenis = b.getAttribute('data-masukan'), m = jenis === 'soal' ? ((document.querySelector('#fokus .fk-baris') || {}).textContent || '').match(/(PU|PK|PM)-\d+/) : null;
+    bukaMasukan(jenis, jenis === 'soal' && fk.t ? fk.t.id : (daftarTO.filter(function (t) { return t.percobaan; }).pop() || {}).id, m ? m[0] : '');
+  });
+
   // ---- Ponsel: satu kartu "langkah sekarang", lalu daftar TO yang ringkas (tanpa iframe, supaya ringan) ----
   const layarHp = window.matchMedia('(max-width: 768px)');
   function teksIsiTO(t) {
@@ -1889,7 +1972,7 @@
     return isi + (adaLain ? '<button type="button" class="fk-teks-tombol fk-hanya-hp" data-fk="semua">' + (fk.semua ? 'Ringkas pilihan' : 'Lihat semua pilihan') + '</button>' : '');
   }
   function fkBahas(teks) {
-    return '<div class="fk-bahas"><h2>Pembahasan</h2><div>' + fm(teks || 'Belum ada pembahasan.') + '</div></div>';
+    return '<div class="fk-bahas"><h2>Pembahasan</h2><div>' + fm(teks || 'Belum ada pembahasan.') + '</div><button type="button" class="lapor-soal" data-masukan="soal">Laporkan soal ini</button></div>';
   }
   function fkJudulSoal(s, status, ok) {
     const topik = s.topic || (s.konten || {}).topic;
@@ -2302,6 +2385,7 @@
       p.disabled = !siap; p.textContent = siap ? 'Periksa jawaban' : 'Jawab dulu';
     });
     document.addEventListener('keydown', function (e) {
+    if (dialogMasukan && dialogMasukan.open) return; // form masukan sedang terbuka
       if (!fk || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Escape') { if (fk.peta) { fk.peta = false; fkGambar(); } else fkTutup(); return; }
       if (e.target.id === 'fk-isian') { if (e.key === 'Enter') { e.preventDefault(); fkPeriksa(); } return; }
