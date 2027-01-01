@@ -286,7 +286,7 @@
   .huruf { font-weight: 800; margin-right: 4px; }
   .tanda { font-size: 12px; font-weight: 700; opacity: .8; margin-left: 8px; }
 
-  .kaki-masuk { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); } .kaki-masuk + .kaki-masuk { margin-top: 8px; } .kaki-masuk a, .ajak-masukan a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+  .kaki-masuk { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); } .kaki-masuk a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   /* Kirim masukan */
   .ajak-masukan { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; font-size: 14.5px; line-height: 1.45; color: var(--text); }
   body .ajak-masukan button { flex: 0 0 auto; width: auto; margin: 0; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-size: 14.5px; font-weight: 600; cursor: pointer; }
@@ -594,7 +594,6 @@
   </div>
 
   <div id="msg" class="msg"></div>
-  <p class="kaki-masuk">Dengan masuk, kamu menyetujui <a href="./privasi.html">kebijakan privasi</a>. Kalau usiamu belum 18 tahun, baca dulu bersama orang tua atau wali.</p>
   <p class="kaki-masuk">Tidak bisa masuk? Hubungi <a href="mailto:nugas.online2026@gmail.com">nugas.online2026@gmail.com</a></p>
 </div>
 
@@ -702,7 +701,7 @@
       <button type="button" class="sec-head" data-sec="mikrocek"><span>Mikrocek</span><span class="chev">▾</span></button>
       <div class="sec-body hidden" id="body-mikrocek"></div>
     </section>
-    <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran? <a href="./privasi.html">Kebijakan privasi</a></span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
+    <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran?</span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
   </main>
   <nav class="nav-bawah" aria-label="Menu siswa">
     <button type="button" data-nav="daftar" class="aktif" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"></rect><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Daftar TO</button>
