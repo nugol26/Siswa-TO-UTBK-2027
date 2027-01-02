@@ -216,6 +216,7 @@
   .tren-tutup { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; } .tren-buram { filter: blur(5px); opacity: .45; padding: 8px; } body .tren-tutup .tren-svg { width: 100%; max-width: none; }
   #body-evaluasi .tren-tutup > p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; text-align: center; font-size: 16px; line-height: 1.4; font-weight: 700; } .tren-tutup small { font-size: 14px; font-weight: 500; color: var(--muted); }
   dialog.tahan { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 26px 24px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); text-align: center; } dialog.tahan::backdrop { background: rgba(15, 31, 22, .55); }
+  dialog.tahan h2, .langkah h2, .fk-panel h2, .ev-simpul h3 { text-wrap: balance; }
   dialog.tahan .tombol-utama + .tombol-kedua { margin-top: 10px; }
   dialog.tahan h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; } dialog.tahan p { margin: 0 0 20px; font-size: 16px; line-height: 1.55; } dialog.tahan button { width: 100%; min-height: 50px; margin: 0; font-size: 16px; }
   .mk-baris > i { flex: 0 0 auto; width: 30px; height: 30px; border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; } .mk-baris > i svg { width: 18px; height: 18px; } .mk-baris.beres > i { border-color: #4F7A5C; background: #4F7A5C; color: #FFFFFF; }
@@ -1228,18 +1229,18 @@
   }
   function langkahSekarang() {
     const jalan = daftarTO.find(function (t) { return t.percobaan === 'berjalan'; });
-    if (jalan) return { t: jalan, ke: 0, judul: 'Lanjutkan ' + jalan.id, ket: 'Waktumu masih berjalan. Jawaban yang tersimpan ikut dilanjutkan.', tombol: 'Lanjutkan simulasi', aksi: 'lanjut' };
+    if (jalan) return { t: jalan, ke: 0, judul: 'Lanjutkan ' + jalan.nama, ket: 'Waktumu masih berjalan. Jawaban yang tersimpan ikut dilanjutkan.', tombol: 'Lanjutkan simulasi', aksi: 'lanjut' };
     const selesai = daftarTO.filter(function (t) { return t.percobaan === 'selesai'; });
     for (let i = 0; i < selesai.length; i++) {
       const t = selesai[i], s = statusTO[t.id], tahap = tahapTO(t);
       if (!tahap) return null;
       const n = s.salah ? s.salah + ' soal' : 'Soal', ada = s.salah ? s.salah + ' soal' : '';
-      if (tahap === 'tunggu') return { t: t, ke: 1, judul: 'Hasil ' + t.id + ' belum keluar', ket: 'Hasil keluar ' + (s.rilis_at ? tglWaktu(s.rilis_at) + ' WIB' : 'sebentar lagi') + '. Kalau ada yang salah atau kosong, lanjut ke Mikrocek dan Remedial.', kecil: 'menunggu hasil' };
-      if (tahap === 'mikrocek') return { t: t, ke: 1, judul: 'Isi Mikrocek ' + t.id, ket: n + ' yang salah atau kosong perlu kamu tandai penyebabnya. Setelah itu Remedial terbuka.', tombol: 'Buka Mikrocek', aksi: 'mikrocek', kecil: ada };
-      if (tahap === 'remedial') return { t: t, ke: 2, judul: 'Kerjakan Remedial ' + t.id, ket: 'Jawab ulang ' + (ada || 'soal') + ' yang dulu salah atau kosong. Bisa dicicil, tanpa timer.', tombol: 'Buka Remedial', aksi: 'remedial', kecil: ada };
+      if (tahap === 'tunggu') return { t: t, ke: 1, judul: 'Hasil ' + t.nama + ' belum keluar', ket: 'Hasil keluar ' + (s.rilis_at ? tglWaktu(s.rilis_at) + ' WIB' : 'sebentar lagi') + '. Kalau ada yang salah atau kosong, lanjut ke Mikrocek dan Remedial.', kecil: 'menunggu hasil' };
+      if (tahap === 'mikrocek') return { t: t, ke: 1, judul: 'Isi Mikrocek ' + t.nama, ket: n + ' yang salah atau kosong perlu kamu tandai penyebabnya. Setelah itu Remedial terbuka.', tombol: 'Buka Mikrocek', aksi: 'mikrocek', kecil: ada };
+      if (tahap === 'remedial') return { t: t, ke: 2, judul: 'Kerjakan Remedial ' + t.nama, ket: 'Jawab ulang ' + (ada || 'soal') + ' yang dulu salah atau kosong. Bisa dicicil, tanpa timer.', tombol: 'Buka Remedial', aksi: 'remedial', kecil: ada };
     }
     const baru = daftarTO.find(function (t) { return !t.percobaan && !t.terkunci; });
-    if (baru) return { t: baru, ke: 0, judul: 'Kerjakan ' + baru.id, ket: teksIsiTO(baru) + '. Waktunya berjalan terus sejak kamu mulai, jadi siapkan waktu penuh.', tombol: 'Buka ' + baru.id, aksi: 'mulai', kecil: '' };
+    if (baru) return { t: baru, ke: 0, judul: 'Kerjakan ' + baru.nama, ket: teksIsiTO(baru) + '. Waktunya berjalan terus sejak kamu mulai, jadi siapkan waktu penuh.', tombol: 'Buka simulasi', aksi: 'mulai', kecil: '' };
     if (!selesai.length) return null;
     return { judul: 'Semua TO yang dibuka sudah tuntas', ket: 'Sambil menunggu TO berikutnya, lihat perkembangan nilaimu.', tombol: 'Buka Evaluasi Diri', aksi: 'evaluasi' };
   }
@@ -1247,7 +1248,7 @@
     const l = statusDaftar === 'siap' ? langkahSekarang() : null, el = document.getElementById('langkah');
     document.querySelectorAll('.nav-bawah [data-nav]').forEach(function (b) { b.classList.toggle('tanda', !!l && l.aksi === b.getAttribute('data-nav') && l.aksi !== 'evaluasi'); });
     if (!l) { el.innerHTML = ''; return; }
-    const urut = l.t ? ['Kerjakan ' + l.t.id, 'Isi Mikrocek', 'Kerjakan Remedial', 'TO berikutnya terbuka'] : [];
+    const urut = l.t ? ['Kerjakan simulasi', 'Isi Mikrocek', 'Kerjakan Remedial', 'TO berikutnya terbuka'] : [];
     el.innerHTML = '<h2>' + esc(l.judul) + '</h2><p>' + esc(l.ket) + '</p>' + (l.tombol ? '<button type="button" data-langkah="' + l.aksi + '"' + (l.t ? ' data-tid="' + esc(l.t.id) + '"' : '') + '>' + esc(l.tombol) + '</button>' : '') +
       (urut.length ? '<ol>' + urut.map(function (x, i) {
         const k = i < l.ke ? 'sudah' : i === l.ke ? 'kini' : 'nanti';
@@ -1601,19 +1602,19 @@
   function toPenahan(t) { return t.percobaan === 'selesai' ? t : daftarTO[daftarTO.indexOf(t) - 1]; }
   function langkahTertahan(t) {
     const s = toPenahan(t); if (!s) return null;
-    if (s.percobaan === 'berjalan') return { aksi: 'lanjut', tid: s.id, teks: 'Lanjutkan ' + s.id };
-    if (s.percobaan !== 'selesai') return s.status === 'dibuka' ? { aksi: s.terkunci ? 'tahan' : 'mulai', tid: s.id, teks: 'Buka ' + s.id } : null;
+    if (s.percobaan === 'berjalan') return { aksi: 'lanjut', tid: s.id, teks: 'Lanjutkan simulasi' };
+    if (s.percobaan !== 'selesai') return s.status === 'dibuka' ? { aksi: s.terkunci ? 'tahan' : 'mulai', tid: s.id, teks: 'Buka ' + s.nama } : null;
     const tahap = tahapTO(s);
-    return tahap === 'mikrocek' ? { aksi: tahap, tid: s.id, teks: 'Isi Mikrocek ' + s.id } : tahap === 'remedial' ? { aksi: tahap, tid: s.id, teks: 'Kerjakan Remedial ' + s.id } : null;
+    return tahap === 'mikrocek' ? { aksi: tahap, tid: s.id, teks: 'Isi Mikrocek' } : tahap === 'remedial' ? { aksi: tahap, tid: s.id, teks: 'Kerjakan Remedial' } : null;
   }
   function alasanTertahan(t) {
     const sebab = toPenahan(t);
     if (!sebab || !sebab.percobaan) return (t.terkunci || 'Syaratnya belum lengkap') + '.';
     const tahap = tahapTO(sebab), s = statusTO[sebab.id] || {}, awal = 'Kamu belum bisa memulai simulasi baru karena ';
-    if (sebab.percobaan === 'berjalan') return awal + sebab.id + ' masih kamu kerjakan.';
-    if (tahap === 'tunggu') return 'Hasil ' + sebab.id + ' belum keluar.' + (s.rilis_at ? ' Hasilnya keluar ' + tglWaktu(s.rilis_at) + ' WIB.' : '') + ' Setelah itu, selesaikan Mikrocek dan Remedialnya kalau ada yang salah atau kosong.';
-    if (tahap === 'mikrocek') return awal + 'Mikrocek dan Remedial ' + sebab.id + ' belum selesai. Mulai dari Mikrocek.';
-    if (tahap === 'remedial') return awal + 'Remedial ' + sebab.id + ' belum selesai.';
+    if (sebab.percobaan === 'berjalan') return awal + sebab.nama + ' masih kamu kerjakan.';
+    if (tahap === 'tunggu') return 'Hasil ' + sebab.nama + ' belum keluar.' + (s.rilis_at ? ' Hasilnya keluar ' + tglWaktu(s.rilis_at) + ' WIB.' : '') + ' Setelah itu, selesaikan Mikrocek dan Remedialnya kalau ada yang salah atau kosong.';
+    if (tahap === 'mikrocek') return awal + 'Mikrocek dan Remedial ' + sebab.nama + ' belum selesai. Mulai dari Mikrocek.';
+    if (tahap === 'remedial') return awal + 'Remedial ' + sebab.nama + ' belum selesai.';
     return (t.terkunci || 'Syaratnya belum lengkap') + '.';
   }
   function popupTertahan(tid) {
@@ -1623,7 +1624,7 @@
     d.className = 'tahan'; d.setAttribute('aria-labelledby', 'tahan-judul');
     // Tombol utama langsung ke langkah yang harus dikerjakan, jadi siswa tidak perlu mencari menunya.
     const ke = langkahTertahan(t);
-    d.innerHTML = '<h2 id="tahan-judul">Belum bisa mulai ' + esc(t.id) + '</h2><p>' + esc(alasanTertahan(t)) + '</p>' +
+    d.innerHTML = '<h2 id="tahan-judul">Belum bisa mulai ' + esc(t.nama) + '</h2><p>' + esc(alasanTertahan(t)) + '</p>' +
       (ke ? '<button type="button" class="tombol-utama" data-ke="1">' + esc(ke.teks) + '</button><button type="button" class="tombol-kedua">Nanti</button>' : '<button type="button" class="tombol-utama">Oke</button>');
     d.addEventListener('click', function (e) {
       const b = e.target.closest('button'); if (!b) return;
@@ -1723,14 +1724,14 @@
     const kini = to[to.length - 1], lalu = to[to.length - 2], rendah = evTerendah(kini), isi = function (j, p) { return '<section class="ev-simpul"><h3>' + j + '</h3>' + p.filter(Boolean).map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</section>'; };
     if (kini.benar === kini.total) return isi('Semua jawabanmu benar', ['Pertahankan cara belajarmu, lalu lanjut ke TO berikutnya.']);
     const berikut = rendah ? 'Latihan berikutnya: ' + rendah.m.nama.toLowerCase() + '. Itu yang paling rendah sekarang.' : '';
-    if (!lalu) return isi(rendah ? 'Mulai dari ' + rendah.m.nama.toLowerCase() : 'Mulai dari materinya', [rendah ? 'Di ' + esc(kini.id) + ', itu yang paling sering membuat soalmu meleset.' : '', rendah ? EV_LATIHAN[rendah.m.k] : EV_LATIHAN.konsep]);
+    if (!lalu) return isi(rendah ? 'Mulai dari ' + rendah.m.nama.toLowerCase() : 'Mulai dari materinya', [rendah ? 'Di ' + esc(kini.nama) + ', itu yang paling sering membuat soalmu meleset.' : '', rendah ? EV_LATIHAN[rendah.m.k] : EV_LATIHAN.konsep]);
     const beda = EV_MAMPU.map(function (m) { const a = evNilai(lalu, m.k), b = evNilai(kini, m.k); return { m: m, d: a === null || b === null ? 0 : b - a }; }).sort(function (a, b) { return b.d - a.d; });
     const naik = beda[0], turun = beda[3];
     // Perubahan di bawah 6 poin dianggap belum berubah, karena bisa saja kebetulan.
     if (naik.d >= 6) return isi(naik.m.milik + ' membaik', [
       (kini.kendala[naik.m.k] < lalu.kendala[naik.m.k] ? 'Soal yang meleset karena ' + naik.m.sebab + ' makin sedikit.' : 'Soal yang kamu jawab benar makin banyak.') + (kini.model.kuat > lalu.model.kuat ? ' Soal yang sudah kuat juga makin banyak.' : ''), berikut]);
-    if (turun.d <= -6) return isi(turun.m.milik + ' perlu dijaga', ['Di ' + esc(kini.id) + ' lebih banyak soal yang meleset karena ' + turun.m.sebab + ' daripada di ' + esc(lalu.id) + '. Ini bisa dilatih lagi.', EV_LATIHAN[turun.m.k]]);
-    return isi('Hasilmu masih sama', ['Kemampuanmu di ' + esc(kini.id) + ' hampir sama dengan ' + esc(lalu.id) + '.', berikut]);
+    if (turun.d <= -6) return isi(turun.m.milik + ' perlu dijaga', ['Di ' + esc(kini.nama) + ' lebih banyak soal yang meleset karena ' + turun.m.sebab + ' daripada di ' + esc(lalu.nama) + '. Ini bisa dilatih lagi.', EV_LATIHAN[turun.m.k]]);
+    return isi('Hasilmu masih sama', ['Kemampuanmu di ' + esc(kini.nama) + ' hampir sama dengan ' + esc(lalu.nama) + '.', berikut]);
   }
   function evKartuLatih(x, akhir) {
     const m = EV_MAMPU.find(function (y) { return y.k === x.kendala; }), d = EV_MODEL.find(function (y) { return y[0] === x.model; }), ulang = x.to.length > 1;
@@ -1750,7 +1751,7 @@
   function evPotong(to) { const maks = window.innerWidth < 700 ? 6 : 10; return to.slice(-maks); }
   function evTerakhir(to) { const p = evPotong(to); return p.length < to.length ? ' Menampilkan ' + p.length + ' TO terakhir.' : ''; }
   function evMampu(to) {
-    if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].id) + '. Makin panjang makin baik.</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
+    if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].nama) + '. Makin panjang makin baik.</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
     const p = evPotong(to);
     return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + '</p><div class="ev-empat">' + EV_MAMPU.map(function (m) {
       const t = p.map(function (x) { return { id: x.id, v: evNilai(x, m.k) }; });
@@ -1829,7 +1830,7 @@
       '<p class="ev-kecil" style="margin-top:6px;">Belum punya? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil di Google AI Studio</a>. Key tidak dikirim ke server kami.</p>' +
       '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Saya sering terburu-buru di PK."></textarea>' +
       '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">Mulai analisis</button><p class="msg" id="msg-ai"></p>';
-    el.innerHTML = '<div class="ev-ai"><h3>Analisis AI</h3>' + (data.ai ? '<p class="ev-kecil">Dibuat ' + esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) + ' untuk ' + esc(t.id) + '</p><div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div>' + (aiForm ? form : '<button type="button" class="tombol-kedua" data-ev-ai-form="1">Analisis ulang</button>')
+    el.innerHTML = '<div class="ev-ai"><h3>Analisis AI</h3>' + (data.ai ? '<p class="ev-kecil">Dibuat ' + esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) + ' untuk ' + esc(t.nama) + '</p><div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div>' + (aiForm ? form : '<button type="button" class="tombol-kedua" data-ev-ai-form="1">Analisis ulang</button>')
       : '<p class="ev-kecil">AI membaca hasilmu, lalu menyusun tiga topik prioritas dan rencana belajar 7 hari.</p>' + form) + '</div>';
     cekGeser();
   }
@@ -2393,15 +2394,15 @@
         return '<div class="fk-kel"><div class="fk-kel-atas"><span>' + esc(g.nama) + '</span><span><b>' + b + '</b> dari ' + g.isi.length + ' sudah benar</span></div>' +
           '<div class="fk-kel-jalur" style="background:#C8A27A"><div style="width:' + Math.round(b / g.isi.length * 100) + '%;background:var(--fk-sudah)"></div></div>' +
           (sisa.length ? '<div class="fk-chip">Pelajari lagi ' + sisa.map(function (s) { return '<button type="button" data-fk="ke-baca" data-id="' + esc(s.id) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>' : '') + '</div>';
-      }).join('') + '</div><div class="fk-panel"><h2>Remedial ' + esc(fk.t.id) + ' selesai</h2><p>' + esc(kabar.teks) + '</p><p>' +
+      }).join('') + '</div><div class="fk-panel"><h2>Remedial ' + esc(fk.t.nama) + ' selesai</h2><p>' + esc(kabar.teks) + '</p><p>' +
       (belajar ? belajar + ' soal masih perlu dipelajari. Pembahasannya bisa dibaca lagi di menu Remedial.' : 'Semua sudah kamu perbaiki.') + '</p>' +
-      '<button type="button" class="fk-utama" data-fk="ke-evaluasi">Buka Evaluasi Diri</button>' + (kabar.tid ? '<button type="button" class="fk-polos" data-fk="ke-mulai" data-id="' + esc(kabar.tid) + '">Buka ' + esc(kabar.tid) + '</button>' : '<button type="button" class="fk-polos" data-fk="ke-daftar">Ke Daftar TO</button>') + '</div></div>';
+      '<button type="button" class="fk-utama" data-fk="ke-evaluasi">Buka Evaluasi Diri</button>' + (kabar.tid ? '<button type="button" class="fk-polos" data-fk="ke-mulai" data-id="' + esc(kabar.tid) + '">Buka simulasi berikutnya</button>' : '<button type="button" class="fk-polos" data-fk="ke-daftar">Ke Daftar TO</button>') + '</div></div>';
   }
   // Daftar TO hanya berisi TO yang dibuka atau pernah dikerjakan, jadi TO yang belum dibuka tidak ada di sini.
   function kabarBerikutnya(t) {
     const n = daftarTO[daftarTO.indexOf(daftarTO.find(function (x) { return x.id === t.id; })) + 1];
     if (!n) return { teks: 'Tunggu TO berikutnya dibuka.' };
-    return !n.percobaan && n.status === 'dibuka' ? { teks: n.id + ' sudah bisa dikerjakan.', tid: n.id } : { teks: 'Lihat perkembanganmu di Evaluasi Diri.' };
+    return !n.percobaan && n.status === 'dibuka' ? { teks: n.nama + ' sudah bisa dikerjakan.', tid: n.id } : { teks: 'Lihat perkembanganmu di Evaluasi Diri.' };
   }
 
   // ---- Gambar dan kejadian ----
