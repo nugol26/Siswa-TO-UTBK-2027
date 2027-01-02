@@ -472,9 +472,10 @@
   .fk .fk-no.nanti { background: var(--fk-kotak); border-color: var(--border); }
   .fk .fk-no.sudah { background: var(--fk-sudah); color: var(--fk-sudah-teks); }
   .fk .fk-no.belajar { background: #C8A27A; color: #1F3D2B; }
-  .fk .w-salah { background: #A94438; color: #FFF; } .fk .w-benar { background: #4F7A5C; color: #FFF; } .fk .w-kosong { background: #12211A; color: #F4ECE1; }
-  html.dark .fk .w-kosong { border-color: #7C8F82; }
-  .fk .ditandai { position: relative; } .fk .ditandai::after { content: ''; position: absolute; top: 4px; right: 5px; width: 4px; height: 8px; border: solid #FFF; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+  /* Hanya garis tepinya yang berwarna, supaya siswa tidak kaget melihat deretan merah (permintaan pemilik, 2 Jan 2027) */
+  .fk .w-salah, .fk .w-benar, .fk .w-kosong { background: var(--fk-kotak); color: var(--text); } .fk .w-salah { border-color: #C26A5C; } .fk .w-benar { border-color: #5E9070; } .fk .w-kosong { border-color: #12211A; }
+  html.dark .fk .w-kosong { border-color: #93A598; border-style: dashed; }
+  .fk .ditandai { position: relative; background: var(--fk-ingat); } .fk .ditandai::after { content: ''; position: absolute; top: 4px; right: 5px; width: 3px; height: 7px; border: solid var(--text); border-width: 0 1.5px 1.5px 0; transform: rotate(40deg); }
   .fk-arti { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--fk-halus); } .fk-arti li { display: flex; align-items: center; gap: 7px; } .fk-arti i { box-sizing: border-box; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid transparent; }
   .fk-arti .ditandai::after { top: 3px; right: 6px; }
   .fk .fk-no.kini { box-shadow: 0 0 0 3px #C8A27A; }
