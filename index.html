@@ -242,7 +242,7 @@
   .ev summary::after { content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .ev details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
   .ev summary:focus-visible, body .ev-topik:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; border-radius: 6px; }
   .ev-isi { padding: 0 0 16px; }
-  body .ev-topik { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .ev-topik + .ev-topik { border-top: 1px dashed var(--border); }
+  div.ev-topik b { text-decoration: none !important; } body .ev-topik { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .ev-topik + .ev-topik { border-top: 1px dashed var(--border); }
   .ev-topik b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; } .ev-topik small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--muted); }
   .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; font-size: 15.5px; line-height: 1.55; }
   .ev .isi-ai h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; } .ev .isi-ai h4:first-child { margin-top: 2px; } .ev .isi-ai p { margin: 0 0 8px; } .ev .isi-ai ul { margin: 0 0 8px; padding: 0; list-style: none; } .ev .isi-ai li { padding: 7px 0; border-top: 1px dashed var(--border); } .ev .isi-ai li:first-child { border-top: 0; }
@@ -258,6 +258,9 @@
     html body .nav-bawah { padding: 3px 12px calc(3px + env(safe-area-inset-bottom)); } html body .nav-bawah button { flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; } html body .nav-bawah svg { width: 20px; height: 20px; }
     html body .nav-bawah .tanda::after { left: auto; right: 8px; }
   }
+  .rem-baris { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 0; border-top: 1px solid var(--border); } .rem-baris:first-child { border-top: 0; padding-top: 4px; }
+  .rem-baris > div { flex: 1 1 240px; min-width: 0; } .rem-baris b { display: block; font-size: 16.5px; line-height: 1.35; } .rem-baris span { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  body .rem-baris button { width: auto; flex: 0 0 auto; min-height: 48px; margin: 0; padding: 0 20px; } @media (max-width: 599px) { body .rem-baris button { flex: 1 1 100%; } }
   /* Data lebar: digeser ke samping di layar sempit, tampil utuh saat diputar mendatar */
   .geser { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; } .geser:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
   .geser.lebih::after { content: 'Geser ke samping untuk melihat semuanya'; display: block; position: sticky; left: 0; width: max-content; max-width: 100%; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
@@ -465,11 +468,15 @@
   .fk-nomor.lebar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .fk .fk-no { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 9px; border: 1.5px solid transparent; font-size: 14px; font-weight: 600; }
   .fk .fk-nomor.lebar .fk-no { min-height: 36px; font-size: 12.5px; }
-  .fk .fk-no.benar { color: var(--fk-halus); }
   .fk .fk-no.belum { background: var(--fk-kotak); border-color: var(--fk-salah); color: var(--fk-salah); }
   .fk .fk-no.nanti { background: var(--fk-kotak); border-color: var(--border); }
   .fk .fk-no.sudah { background: var(--fk-sudah); color: var(--fk-sudah-teks); }
   .fk .fk-no.belajar { background: #C8A27A; color: #1F3D2B; }
+  .fk .w-salah { background: #A94438; color: #FFF; } .fk .w-benar { background: #4F7A5C; color: #FFF; } .fk .w-kosong { background: #12211A; color: #F4ECE1; }
+  html.dark .fk .w-kosong { border-color: #7C8F82; }
+  .fk .ditandai { position: relative; } .fk .ditandai::after { content: ''; position: absolute; top: 4px; right: 5px; width: 4px; height: 8px; border: solid #FFF; border-width: 0 2px 2px 0; transform: rotate(40deg); }
+  .fk-arti { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--fk-halus); } .fk-arti li { display: flex; align-items: center; gap: 7px; } .fk-arti i { box-sizing: border-box; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid transparent; }
+  .fk-arti .ditandai::after { top: 3px; right: 6px; }
   .fk .fk-no.kini { box-shadow: 0 0 0 3px #C8A27A; }
   .fk-peta > p { font-size: 12.5px; line-height: 1.5; color: var(--fk-halus); }
   .fk.peta-buka .fk-peta { display: flex; flex-direction: column; gap: 16px; flex: 1 1 auto; min-height: 0; overflow: auto; padding: 4px 16px 20px; }
@@ -1359,6 +1366,13 @@
       '<span class="sub">' + esc(t.id) + '</span><span class="chev">▾</span></button>' +
       '<div class="to-body hidden"><div class="panel-isi" data-tid="' + esc(t.id) + '" data-mode="' + mode + '" data-kode="PU"></div></div></div>';
   }
+  // Remedial satu baris per TO: status dan tombolnya langsung terlihat. Yang sudah selesai hanya membuka soal yang salah dan kosong.
+  function barisRemedial(t) {
+    const st = statusTO[t.id] || {}, perlu = st.remedial_perlu !== false, selesai = perlu && st.remedial_selesai;
+    const ket = !perlu ? 'Semua jawabanmu benar, tidak ada yang perlu diulang.' : selesai ? 'Selesai. ' + (st.salah ? st.salah + ' soal dulu salah atau kosong.' : '') : (st.salah ? st.salah + ' soal salah atau kosong. ' : '') + 'Tanpa timer, bisa dicicil.';
+    return '<div class="rem-baris"><div><b>' + esc(t.nama) + '</b><span>' + ket + '</span></div>' +
+      (perlu ? '<button type="button" class="' + (selesai ? 'tombol-kedua' : 'tombol-utama') + '" data-remedial="' + esc(t.id) + '">' + (selesai ? 'Lihat soal salah dan kosong' : 'Kerjakan Remedial') + '</button>' : '') + '</div>';
+  }
   function renderListHasil(mode) {
     const id = mode === 'hasil' ? 'hasil-list' : 'remedial-list';
     const list = daftarTO.filter(function (t) {
@@ -1370,8 +1384,14 @@
         '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:8px;">Buka Mikrocek</button>'
       : htmlDaftarBelumAda('Belum ada hasil TO. Selesaikan satu TO dulu.');
     document.getElementById(id).innerHTML = list.length
-      ? list.map(function (t) { return itemHasil(t, mode); }).join('')
+      ? list.map(function (t) { return mode === 'remedial' ? barisRemedial(t) : itemHasil(t, mode); }).join('')
       : kosongHtml;
+    if (mode === 'remedial') document.querySelectorAll('#' + id + ' [data-remedial]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const t = daftarTO.find(function (x) { return x.id === b.getAttribute('data-remedial'); });
+        if ((statusTO[t.id] || {}).remedial_selesai) bukaPembahasan(t); else bukaRemedial(t);
+      });
+    });
     const tombolMikrocek = document.querySelector('#' + id + ' [data-buka-mikrocek]');
     if (tombolMikrocek) tombolMikrocek.addEventListener('click', function () {
       const navMk = document.querySelector('[data-nav="mikrocek"]');
@@ -1545,7 +1565,6 @@
   function renderPanel(el) {
     const tid = el.getAttribute('data-tid');
     const mode = el.getAttribute('data-mode');
-    if (mode === 'remedial') { renderKartuRemedial(el, tid); return; }
     if (!hasilPerTO[tid]) {
       el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat hasil...</p>';
       muatHasil(tid).then(function () { renderPanel(el); }).catch(function (e) {
@@ -1567,17 +1586,6 @@
       const buka = kotak.classList.toggle('hidden');
       tombol.textContent = buka ? 'Lihat Rincian Nilai' : 'Tutup Rincian Nilai';
     });
-  }
-  // Remedial: soalnya dikerjakan di layar penuh. Di sini hanya status dan tombolnya, tanpa memuat soal.
-  function renderKartuRemedial(el, tid) {
-    const t = daftarTO.find(function (x) { return x.id === tid; });
-    const st = statusTO[tid] || {};
-    const perlu = st.remedial_perlu !== false, selesai = perlu && st.remedial_selesai;
-    el.innerHTML = '<p class="muted-kecil">' + (!perlu ? 'Semua jawabanmu benar, jadi tidak ada remedial di TO ini.'
-      : selesai ? 'Remedial TO ini sudah selesai.'
-        : 'Kerjakan ulang soal yang salah dan kosong. Jawab dulu, baru pembahasannya muncul. Bisa dicicil, tanpa timer, dan skor TO-mu tidak berubah.') + '</p>' +
-      '<button type="button" class="' + (perlu && !selesai ? 'tombol-utama' : 'tombol-kedua') + '" style="margin-top:12px;">' + (!perlu ? 'Baca pembahasan' : selesai ? 'Lihat hasil remedial' : 'Kerjakan Remedial') + '</button>';
-    el.querySelector('button').addEventListener('click', function () { if (perlu) bukaRemedial(t); else bukaPembahasan(t); });
   }
   function bukaItemHasil(tid) {
     bukaBagian('hasil', true);
@@ -1675,7 +1683,7 @@
   }
   function renderNavSub() {
     const t = toTerakhirSelesai();
-    document.getElementById('nav-sub').innerHTML = (t && mikrocekTerbuka[t.id])
+    document.getElementById('nav-sub').innerHTML = (t && mikrocekTerbuka[t.id] && (mikrocekInfo[t.id] || {}).perlu && !(mikrocekInfo[t.id] || {}).sudah)
       ? '<button type="button" class="nav-btn nav-sub" data-nav="mikrocek">Mikrocek · ' + esc(t.nama) + '</button>'
       : '';
   }
@@ -1747,12 +1755,13 @@
       topik.sort(function (a, b) { return b.soal.length - a.soal.length; });
       return lipat(esc(NAMA_SUBTES[k]), topik.reduce(function (a, x) { return a + x.soal.length; }, 0), topik.map(function (x) {
         const sebab = x.soal.map(function (s) { return tag[s.id]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
-        return '<button type="button" class="ev-topik" data-pelajari="' + esc(x.soal[0].id) + '"><b>' + esc(x.nama) + '</b><small>' + x.soal.map(function (s) { return esc(s.id); }).join(', ') + (sebab.length ? '. ' + esc(sebab.join(', ')) : '') + '</small></button>';
+        const bagian = h.remedial_selesai_at ? ['button type="button" data-pelajari="' + esc(x.soal[0].id) + '"', 'button'] : ['div', 'div'];
+        return '<' + bagian[0] + ' class="ev-topik"><b>' + esc(x.nama) + '</b><small>' + x.soal.map(function (s) { return esc(s.id); }).join(', ') + (sebab.length ? '. ' + esc(sebab.join(', ')) : '') + '</small></' + bagian[1] + '>';
       }).join('') + (topik.length > 6 ? '<button type="button" class="ev-lagi">Lihat ' + (topik.length - 5) + ' topik lagi</button>' : ''));
     }).join('');
     return '<section class="ev-belajar"><h3>Yang perlu dipelajari</h3>' +
       (ulang.length ? lipat('Masih salah di Remedial', ulang.length, '<p>Dua kali dicoba dan belum benar.' + (ulang.length > 7 ? ' Mulai dari 6 soal ini.' : ' Dahulukan ini.') + '</p><div class="pelajari">' + ulang.map(function (s) { return '<button type="button" data-pelajari="' + esc(s.id) + '" aria-label="' + esc(s.id + ', ' + namaTopik(s)) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>' + (ulang.length > 7 ? '<button type="button" class="ev-lagi ev-lagi-ulang">Lihat ' + (ulang.length - 6) + ' soal lagi</button>' : ''), true) : '') +
-      perSubtes + '</section>';
+      perSubtes + (h.remedial_selesai_at ? '' : '<p class="ev-kecil" style="margin-top:10px;">Pembahasannya terbuka setelah Remedial selesai.</p>') + '</section>';
   }
 
   function kartuSaranAI(t) {
@@ -2056,13 +2065,12 @@
       return '<div><div class="fk-grup"><b>' + esc(NAMA_SUBTES[kode]) + '</b>' + (fk.jenis === 'baca' ? '' : '<span>' + (sisa ? sisa + ' belum' : 'selesai') + '</span>') + '</div><div class="fk-nomor">' +
         d.map(function (s) {
           const i = fk.soal.indexOf(s);
-          const k = s.skor >= 1 ? 'benar' : fk.jenis === 'baca' ? 'belum' : fk.tag[s.id] ? 'sudah' : 'belum';
-          const baca = { benar: 'benar', sudah: 'sudah ditandai', belum: fk.jenis === 'baca' ? 'salah atau kosong' : 'belum ditandai' }[k];
-          return '<button type="button" class="fk-no ' + k + (i === fk.i && fk.layar === 'soal' ? ' kini' : '') + '" data-fk="ke" data-i="' + i + '" aria-label="' + esc(s.id) + ', ' + baca + '">' + s.nomor + '</button>';
+          const k = s.skor >= 1 ? 'w-benar' : s.dijawab === false ? 'w-kosong' : 'w-salah', tanda = fk.jenis !== 'baca' && s.skor < 1 && !!fk.tag[s.id];
+          const baca = { 'w-benar': 'benar', 'w-kosong': 'kosong', 'w-salah': 'salah' }[k] + (tanda ? ', sudah ditandai' : '');
+          return '<button type="button" class="fk-no ' + k + (tanda ? ' ditandai' : '') + (i === fk.i && fk.layar === 'soal' ? ' kini' : '') + '" data-fk="ke" data-i="' + i + '" aria-label="' + esc(s.id) + ', ' + baca + '">' + s.nomor + '</button>';
         }).join('') + '</div></div>';
-    }).join('') + '<p>' + (fk.jenis === 'baca'
-      ? (fkWajib().length ? 'Bergaris merah adalah soal yang dulu salah atau kosong.' : 'Ketuk nomor untuk membaca pembahasannya.')
-      : 'Hijau sudah ditandai. Bergaris merah belum. Tanpa kotak berarti jawabanmu benar, dan pembahasannya tetap bisa dibaca.') + '</p>';
+    }).join('') + '<ul class="fk-arti"><li><i class="w-salah"></i>Salah</li><li><i class="w-kosong"></i>Kosong</li>' +
+      (fk.jenis === 'baca' ? '' : '<li><i class="w-benar"></i>Benar</li><li><i class="w-salah ditandai"></i>Sudah ditandai</li>') + '</ul>';
   }
   function fkMikrocek() {
     const s = fk.soal[fk.i], wajib = fkWajib().length, belum = fkBelum().length, sudah = wajib - belum;
@@ -2079,8 +2087,7 @@
     let panel;
     if (baca) {
       const terakhir = fk.i === fk.soal.length - 1;
-      panel = (wajib ? '<h2>Baca ulang pembahasan</h2><p>Mikrocek dan Remedial TO ini sudah selesai. Buka lagi kapan saja kamu perlu.</p>'
-        : '<h2>Semua jawabanmu benar</h2><p>Tidak ada yang perlu ditandai atau diulang. Pembahasannya tetap bisa kamu baca.</p>') +
+      panel = '<h2>' + (kosong ? 'Dulu kamu kosongkan' : 'Dulu jawabanmu salah') + '</h2><p>Baca pembahasannya, lalu catat di bukumu bagian yang belum kamu pahami.</p>' +
         '<button type="button" class="fk-utama" data-fk="' + (terakhir ? 'tutup' : 'maju') + '">' + (terakhir ? 'Selesai' : 'Soal berikutnya') + '</button>' +
         '<button type="button" class="fk-polos" data-fk="mundur"' + (fk.i === 0 ? ' disabled style="opacity:.45"' : '') + '>Sebelumnya</button>';
     } else if (!belum && !fk.ubah) {
@@ -2115,7 +2122,7 @@
           '<div class="fk-chip">' + k.isi.map(function (s) { return '<button type="button" data-fk="ganti" data-i="' + fk.soal.indexOf(s) + '" aria-label="Ganti penyebab ' + esc(s.id) + '">' + esc(s.id) + '</button>'; }).join('') + '</div></div>';
       }).join('') + '<p style="font-size:13.5px;">Ketuk nomor soal kalau ingin mengganti penyebabnya.</p></div>' +
       '<div class="fk-panel"><h2>Setelah dikirim</h2><p>Saran belajar muncul di Evaluasi Diri, dan Remedial terbuka. Selesaikan Remedial untuk membuka TO berikutnya.</p>' +
-      '<p><b>Mikrocek hanya dikirim sekali dan tidak bisa diubah lagi.</b></p>' +
+      '<p><b>Mikrocek hanya dikirim sekali. Setelah itu, soal yang kamu jawab benar tidak bisa dibuka lagi.</b></p>' +
       '<button type="button" class="fk-utama" data-fk="kirim"' + (fk.sibuk ? ' disabled' : '') + '>' + (fk.sibuk ? 'Mengirim...' : 'Kirim Mikrocek') + '</button>' +
       '<button type="button" class="fk-polos" data-fk="periksa-lagi">Periksa lagi</button>' +
       (fk.galat ? '<p class="fk-galat" role="alert">' + esc(fk.galat) + '</p>' : '') + '</div></div>';
@@ -2197,21 +2204,19 @@
       if (buka) isi();
       return;
     }
-    if (!salah) {
-      const baca = function () { bukaPembahasan(t); };
-      kartu('Semua jawabanmu di TO ini benar. Tidak ada Mikrocek dan Remedial, tetapi pembahasannya tetap bisa kamu baca.', 'Baca pembahasan', baca);
-      if (buka) baca();
-      return;
-    }
-    if (h.remedial_selesai_at) { kartu('Mikrocek dan Remedial TO ini sudah selesai.', 'Baca ulang pembahasan', function () { bukaPembahasan(t); }); return; }
+    // Sesudah dikirim, soalnya tidak ditampilkan lagi di sini supaya tidak mudah disebarkan (permintaan pemilik, 2 Jan 2027).
+    if (!salah) { el.innerHTML = '<p class="muted-kecil">Semua jawabanmu di TO ini benar. Tidak ada Mikrocek dan Remedial.</p>'; return; }
+    if (h.remedial_selesai_at) { el.innerHTML = '<p class="muted-kecil">Mikrocek dan Remedial TO ini sudah selesai. Soal yang salah dan kosong bisa dibaca lagi di menu Remedial.</p>'; return; }
     kartu((info.sudah ? 'Mikrocek TO ini sudah dikirim.' : 'Mikrocek hanya diisi sekali, di percobaan pertama.') +
-      ' Sekarang kerjakan ulang soalnya di Remedial. Pembahasannya bisa dibuka lagi setelah itu.', 'Kerjakan Remedial', function () { bukaRemedial(t); });
+      ' Sekarang kerjakan ulang soal yang salah dan kosong di Remedial.', 'Kerjakan Remedial', function () { bukaRemedial(t); });
   }
-  // Mode baca: semua soal beserta pembahasannya, tanpa pertanyaan penyebab.
+  // Mode baca: hanya soal yang dulu salah atau kosong, beserta pembahasannya. Terbuka setelah Remedial selesai.
   function bukaPembahasan(t, soalId) {
     function mulai() {
-      const soal = fkUrutkan((hasilPerTO[t.id] || {}).soal || []);
-      if (!soal.length) { showToast('Pembahasan belum bisa dimuat. Coba lagi.'); return; }
+      const h = hasilPerTO[t.id] || {};
+      if (!h.remedial_selesai_at) { showToast('Selesaikan Remedial dulu. Setelah itu pembahasannya terbuka.'); return; }
+      const soal = fkUrutkan(h.soal || []).filter(function (s) { return s.skor < 1; });
+      if (!soal.length) { showToast('Tidak ada soal yang salah atau kosong di TO ini.'); return; }
       fkBuka({ jenis: 'baca', layar: 'soal', t: t, soal: soal, tag: {}, i: Math.max(0, soal.findIndex(function (s) { return s.id === soalId; })) });
     }
     if (((hasilPerTO[t.id] || {}).soal || []).length) { mulai(); return; }
@@ -2350,7 +2355,7 @@
     if (lama || !total) {
       return fkKepala('Remedial ' + fk.t.id, '', 0, false) + '<div class="fk-badan fk-ringkas"><div class="fk-akhir"><h1>' + (total ? 'Remedial sudah selesai' : 'Tidak ada yang perlu diulang') + '</h1>' +
         (total ? '<p>Diselesaikan pada ' + esc(tglWaktu(fk.selesaiAt)) + ' WIB.</p>' : '<p>Semua jawabanmu di TO ini benar.</p>') + '</div>' +
-        '<div class="fk-panel"><button type="button" class="fk-utama" data-fk="ke-baca">Baca ulang pembahasan</button><button type="button" class="fk-polos" data-fk="ke-daftar">Ke Daftar TO</button></div></div>';
+        '<div class="fk-panel"><button type="button" class="fk-utama" data-fk="ke-baca">Lihat soal salah dan kosong</button><button type="button" class="fk-polos" data-fk="ke-daftar">Ke Daftar TO</button></div></div>';
     }
     return fkKepala('Remedial ' + fk.t.id, total + ' dari ' + total + ' selesai', 100, false) +
       '<div class="fk-badan fk-ringkas"><div class="fk-akhir"><p>Dari ' + total + ' soal yang dulu salah atau kosong</p><h1>' + benar + ' sekarang benar</h1>' +
