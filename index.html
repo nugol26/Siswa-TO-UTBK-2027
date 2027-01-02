@@ -1346,14 +1346,15 @@
     renderNavSub();
     if (document.getElementById('body-evaluasi').offsetParent) muatEvaluasi();
   }
+  // Samakan kata dengan nama tombolnya, di semua jalur pemuatan.
+  function rapikanDaftar(d) { d.forEach(function (t) { if (t.terkunci) t.terkunci = t.terkunci.replace('Isi Mikrocek', 'Kerjakan Mikrocek'); }); return d; }
   function muatDaftarTO() {
     statusDaftar = 'memuat';
     document.getElementById('daftar-list').innerHTML =
       '<div class="muted-kecil"><span class="spinner spinner-besar"></span>Memuat daftar TO...</div>';
     if (!daftarTO.length) segarkanPanelTO();
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
-      daftarTO = j.tryouts || [];
-      daftarTO.forEach(function (t) { if (t.terkunci) t.terkunci = t.terkunci.replace('Isi Mikrocek', 'Kerjakan Mikrocek'); });
+      daftarTO = rapikanDaftar(j.tryouts || []);
       namaPeserta = j.nama_peserta || null;
       tampilPeserta(j.nomor_peserta, j.berlaku_sampai);
       tampilNama();
@@ -1700,7 +1701,7 @@
     const tuntas = selesai.filter(function (t) { return tahapTO(t) === 'tuntas'; }).map(function (t) { return t.id; }).join();
     if (!tuntas || tuntas === kunciDisegarkan || !daftarTO.some(function (t) { return t.terkunci; })) return;
     kunciDisegarkan = tuntas;
-    panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) { daftarTO = j.tryouts || daftarTO; renderDaftar(); }).catch(function () { /* tetap memakai daftar lama */ });
+    panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) { daftarTO = j.tryouts ? rapikanDaftar(j.tryouts) : daftarTO; renderDaftar(); }).catch(function () { /* tetap memakai daftar lama */ });
   }
   function cekStatusTO() {
     const selesai = daftarTO.filter(function (x) { return x.percobaan === 'selesai'; });
