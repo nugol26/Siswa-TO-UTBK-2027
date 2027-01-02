@@ -71,7 +71,7 @@
 
   /* Pojok kanan atas: tema dan keluar (sama di login dan di menu siswa) */
   .theme-toggle { position: fixed; top: 12px; right: 12px; z-index: 40; display: inline-flex; align-items: center; justify-content: space-between; width: 68px; height: 36px; margin: 0; padding: 4px; box-sizing: border-box; border-radius: 999px; background: var(--track); border: 1px solid rgba(200, 162, 122, 0.6); box-shadow: 0 1px 3px var(--shadow); cursor: pointer; transition: background-color .3s; }
-  .theme-toggle.tema-app { position: fixed; top: 12px; right: 12px; z-index: 40; display: none; }
+  .theme-toggle.tema-app { position: absolute; top: 12px; right: 12px; z-index: 40; display: none; }
   body.app-mode .theme-toggle.tema-login { display: none; }
   body.app-mode .theme-toggle.tema-app { display: inline-flex; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-bottom: 24px; }
@@ -85,7 +85,7 @@
   .theme-toggle .ico-moon { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-sun { color: var(--text); opacity: .45; }
   html.dark .theme-toggle .ico-moon { color: #16291E; opacity: 1; }
-  .keluar-top { position: fixed; top: 12px; right: 96px; z-index: 40; width: auto; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px var(--shadow); }
+  .keluar-top { position: absolute; top: 12px; right: 96px; z-index: 40; width: auto; margin: 0; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px var(--shadow); }
   .keluar-top:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ===== Tampilan siswa: sidebar + konten ===== */
@@ -95,6 +95,8 @@
   .shell h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
 
   .sidebar { width: 240px; flex-shrink: 0; background: var(--side); color: #F4ECE1; display: flex; flex-direction: column; padding: 22px 16px; box-sizing: border-box; }
+  /* Laptop: menu tetap terlihat saat daftar TO digulir. */
+  @media (min-width: 1000px) { .sidebar { position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; } }
   .logo { display: flex; align-items: center; gap: 12px; padding: 4px 8px 20px; }
   .logo-kotak { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #C8A27A; color: #1F3D2B; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
   .logo-judul { margin: 0; font-size: 15px; font-weight: 800; color: #F4ECE1; line-height: 1.25; }
@@ -2401,7 +2403,7 @@
   function fkIsianJawab(s) {
     const k = s.konten || {}, a = fk.jawab, mati = fk.sibuk ? ' disabled' : '';
     if (s.tipe === 'isian') {
-      return '<input class="fk-isian" id="fk-isian" inputmode="decimal" autocomplete="off" aria-label="Jawabanmu" placeholder="Ketik jawabanmu" value="' + esc(a == null ? '' : a) + '"' + mati + '>';
+      return '<input class="fk-isian" id="fk-isian" inputmode="decimal" autocomplete="off" aria-label="Jawabanmu" placeholder="Ketik angkanya saja" value="' + esc(a == null ? '' : a) + '"' + mati + '>';
     }
     if (s.tipe === 'bs') {
       return (k.statements || []).map(function (st, i) {
@@ -2581,7 +2583,9 @@
     });
     el.addEventListener('input', function (e) {
       if (!fk || e.target.id !== 'fk-isian') return;
-      fk.jawab = e.target.value;
+      const bersih = e.target.value.replace(/[^0-9.,\/\s-]/g, '').replace(/^\s+/, ''); // sama dengan halaman ujian
+      if (bersih !== e.target.value) e.target.value = bersih;
+      fk.jawab = bersih;
       const p = document.getElementById('fk-periksa'), siap = fkJawabLengkap();
       p.disabled = !siap; p.textContent = siap ? 'Periksa jawaban' : 'Jawab dulu';
     });
