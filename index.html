@@ -996,16 +996,20 @@
       sb.auth.signOut({ scope: 'local' }).then(ulang, ulang);
     }).catch(function () { memeriksaSesi = false; });
   }
+  // Database ada di Seoul. Fungsi dijalankan di sana juga, karena dari Singapura tiap pertanyaan ke database bolak-balik antarnegara (3,2 detik jadi 1,1 detik).
+  // Kalau wilayah itu terganggu, permintaan berikutnya memakai wilayah bawaan.
+  let wilayah = '?forceFunctionRegion=ap-northeast-2';
   function panggilSekali(body) {
     return sb.auth.getSession().then(function (r) {
       const token = r.data && r.data.session && r.data.session.access_token;
       if (!token) throw { code: 'belum_login' };
-      return fetch(SUPABASE_URL + '/functions/v1/submit-tryout', {
+      return fetch(SUPABASE_URL + '/functions/v1/submit-tryout' + wilayah, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'apikey': SUPABASE_PUBLISHABLE_KEY },
         body: JSON.stringify(body)
-      });
+      }).catch(function (e) { wilayah = ''; throw e; });
     }).then(function (res) {
+      if (res.status >= 502 && res.status <= 504) wilayah = '';
       return res.json().catch(function () { return {}; }).then(function (j) {
         if (res.status === 401) periksaSesiLain();
         if (!res.ok) throw { code: j.error || 'gagal', status: res.status, rilis_at: j.rilis_at };
@@ -1353,6 +1357,8 @@
     document.getElementById('daftar-list').innerHTML =
       '<div class="muted-kecil"><span class="spinner spinner-besar"></span>Memuat daftar TO...</div>';
     if (!daftarTO.length) segarkanPanelTO();
+    // Status diminta bersamaan dengan daftarnya, supaya kartu langkah berikutnya tidak menunggu dua kali.
+    const status = panggilFungsi({ aksi: 'siswa_status_to' }); status.catch(function () { /* ditangani di cekStatusTO */ });
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) {
       daftarTO = rapikanDaftar(j.tryouts || []);
       namaPeserta = j.nama_peserta || null;
@@ -1362,7 +1368,7 @@
       statusDaftar = 'siap';
       renderDaftar();
       segarkanPanelTO();
-      cekStatusTO();
+      cekStatusTO(status);
     }).catch(function (e) {
       statusDaftar = 'gagal';
       segarkanPanelTO();
@@ -1696,17 +1702,18 @@
   // Satu panggilan ringan untuk semua TO, supaya menu tidak menarik seluruh soal dan pembahasan
   // hanya untuk mengecek status (keputusan 64). Kalau server belum punya aksi ini, dipakai cara lama.
   // Begitu Remedial selesai, TO berikutnya terbuka di server. Daftarnya diambil ulang sekali, tanpa menunggu muat ulang.
-  let kunciDisegarkan = '';
+  let kunciDisegarkan = null;   // null: daftarnya baru saja dimuat, jadi belum perlu diambil lagi
   function segarkanKunci(selesai) {
     const tuntas = selesai.filter(function (t) { return tahapTO(t) === 'tuntas'; }).map(function (t) { return t.id; }).join();
+    if (kunciDisegarkan === null) { kunciDisegarkan = tuntas; return; }
     if (!tuntas || tuntas === kunciDisegarkan || !daftarTO.some(function (t) { return t.terkunci; })) return;
     kunciDisegarkan = tuntas;
     panggilFungsi({ aksi: 'siswa_daftar_to' }).then(function (j) { daftarTO = j.tryouts ? rapikanDaftar(j.tryouts) : daftarTO; renderDaftar(); }).catch(function () { /* tetap memakai daftar lama */ });
   }
-  function cekStatusTO() {
+  function cekStatusTO(sudahDiminta) {
     const selesai = daftarTO.filter(function (x) { return x.percobaan === 'selesai'; });
     if (!selesai.length) { renderNavSub(); renderListHasil('remedial'); return; }
-    panggilFungsi({ aksi: 'siswa_status_to' }).then(function (j) {
+    (sudahDiminta || panggilFungsi({ aksi: 'siswa_status_to' })).then(function (j) {
       (j.status || []).forEach(function (s) {
         mikrocekTerbuka[s.tryout_id] = !!s.dirilis;
         mikrocekInfo[s.tryout_id] = { perlu: !!s.mikrocek_perlu, sudah: !!s.mikrocek_sudah };
