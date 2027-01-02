@@ -127,8 +127,6 @@
   .sec-head { width: 100%; margin: 0; padding: 18px 22px; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 800; color: var(--text); text-align: left; }
   .sec-judul { padding: 18px 22px 0; font-size: 18px; font-weight: 800; }
   .sec-body { padding: 0 22px 22px; }
-  .chev { display: inline-block; transition: transform .2s; font-size: 14px; opacity: .75; }
-  .sec.buka > .sec-head .chev, .to-item.buka > .to-head .chev { transform: rotate(180deg); }
   .daftar-atas .tombol-kedua { width: auto; }
 
   /* Kartu TO (Daftar TO) */
@@ -174,17 +172,11 @@
   .kt-status { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
   .kt-status.buka { background: var(--btn); color: var(--btn-text); }
   .kt-status.tutup { background: var(--track); color: var(--muted); }
-  .sim-blok { margin-bottom: 18px; }
-  .sim-frame { display: block; width: 100%; border: 0; border-radius: 20px; background: transparent; }
   .catatan-tutup { font-size: 12px; color: var(--muted); margin-top: 10px; }
   @media (min-width: 900px) {
     .kartu-to2 { grid-template-columns: 1fr 300px; }
   }
 
-  .to-item { border: 1px solid var(--border); border-radius: 16px; background: var(--bg); margin-top: 10px; overflow: hidden; }
-  .to-head { width: 100%; margin: 0; padding: 14px 16px; border: 0; background: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--text); cursor: pointer; text-align: left; }
-  .to-judul { font-size: 16px; font-weight: 800; }
-  .to-body { padding: 0 16px 16px; }
   .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .tab-btn { width: auto; min-height: 40px; margin: 0; padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
   .tab-btn.aktif { background: var(--btn); color: var(--btn-text); border-color: var(--btn); }
@@ -225,8 +217,8 @@
   .tren-svg { width: 100%; height: auto; max-width: 560px; display: block; }
   .tren-PU { stroke: #1F3D2B; fill: #1F3D2B; background: #1F3D2B; } .tren-PK { stroke: #B8864F; fill: #B8864F; background: #B8864F; } .tren-PM { stroke: #6FA583; fill: #6FA583; background: #6FA583; } html.dark .tren-PU { stroke: #F4ECE1; fill: #F4ECE1; background: #F4ECE1; }
   path.tren-PU, path.tren-PK, path.tren-PM { fill: none; } html.dark path.tren-PU { fill: none; }
-  .ev .ev-tren > .ev-kecil { margin: 3px 0 12px; } .tren-tutup { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; } .tren-buram { filter: blur(5px); opacity: .45; padding: 8px; } body .tren-tutup .tren-svg { width: 100%; max-width: none; }
-  .ev .tren-tutup > p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; text-align: center; font-size: 16px; line-height: 1.4; font-weight: 700; } .tren-tutup small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .tren-tutup { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; } .tren-buram { filter: blur(5px); opacity: .45; padding: 8px; } body .tren-tutup .tren-svg { width: 100%; max-width: none; }
+  #body-evaluasi .tren-tutup > p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; text-align: center; font-size: 16px; line-height: 1.4; font-weight: 700; } .tren-tutup small { font-size: 14px; font-weight: 500; color: var(--muted); }
   dialog.tahan { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 26px 24px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); text-align: center; } dialog.tahan::backdrop { background: rgba(15, 31, 22, .55); }
   dialog.tahan h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; } dialog.tahan p { margin: 0 0 20px; font-size: 16px; line-height: 1.55; } dialog.tahan button { width: 100%; min-height: 50px; margin: 0; font-size: 16px; }
   .mk-baris > i { flex: 0 0 auto; width: 30px; height: 30px; border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; } .mk-baris > i svg { width: 18px; height: 18px; } .mk-baris.beres > i { border-color: #4F7A5C; background: #4F7A5C; color: #FFFFFF; }
@@ -236,24 +228,36 @@
   .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
   .judul-rincian { margin: 14px 0 6px; font-size: 13px; font-weight: 800; }
   .judul-rincian:first-child { margin-top: 0; }
-  /* Evaluasi Diri: satu hal untuk dikerjakan di atas, sisanya dilipat */
-  .ev { display: grid; gap: 22px; } .ev > div { min-width: 0; } .ev section + section, .ev section + details { margin-top: 22px; }
-  .ev h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; } .ev p { margin: 0; font-size: 15.5px; line-height: 1.55; }
-  .ev .ev-atas { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); font-weight: 600; } .ev .ev-kecil { font-size: 14px; color: var(--muted); }
-  .ev-fokus h3 { margin: 2px 0 8px; font-size: 27px; line-height: 1.15; letter-spacing: -0.02em; }
-  .ev-batang { display: flex; gap: 2px; height: 10px; margin-top: 18px; border-radius: 5px; overflow: hidden; }
-  .ev-sebab { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; } .ev-sebab li { display: flex; align-items: center; gap: 7px; } .ev-sebab i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; } .ev-sebab b { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .ev details { border-top: 1px solid var(--border); } .ev details:last-of-type { border-bottom: 1px solid var(--border); }
-  .ev summary { display: flex; align-items: center; gap: 12px; min-height: 54px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; } .ev summary::-webkit-details-marker { display: none; }
-  .ev summary em { margin-left: auto; font-style: normal; font-size: 14.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-  .ev summary::after { content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .ev details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
-  .ev summary:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; border-radius: 6px; }
-  .ev-isi { padding: 0 0 16px; }
+  /* Evaluasi Diri: empat tab */
+  #sec-evaluasi { --m-kuat: #1F3D2B; --m-hampir: #4F7A5C; --m-hati: #9DBBA5; --m-pelajari: #DCE5D8; --ev-lalu: #C8A27A; --ev-kini: #1F3D2B; --ev-alas: #EFE4D2; }
+  html.dark #sec-evaluasi { --m-kuat: #F4ECE1; --m-hampir: #A9CDB4; --m-hati: #5E9070; --m-pelajari: #37543F; --ev-lalu: #A98258; --ev-kini: #F4ECE1; --ev-alas: #2F523C; }
+  #body-evaluasi p { margin: 0; font-size: 15.5px; line-height: 1.55; } #body-evaluasi h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; } #body-evaluasi h4 { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 700; } #body-evaluasi .ev-kecil { margin-top: 3px; font-size: 14.5px; color: var(--muted); }
+  .ev-tab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; } body .ev-tab button { width: 100%; min-height: 52px; margin: 0; padding: 0 6px; border: 1.5px solid var(--border); border-radius: 12px; background: transparent; color: var(--text); font-size: 15.5px; font-weight: 700; cursor: pointer; } body .ev-tab button[aria-pressed="true"] { border-color: var(--btn); background: var(--btn); color: var(--btn-text); } .ev-tab .pdk { display: none; }
+  .ev-tab button:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+  .ev-tunggu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 18px; padding: 14px 16px; border: 1.5px solid #C8A27A; border-radius: 12px; } .ev-tunggu p { flex: 1 1 240px; } body .ev-tunggu button { width: auto; min-height: 46px; margin: 0; padding: 0 18px; }
+  .ev-dua { display: grid; gap: 20px; } .ev-dua > * { min-width: 0; } .ev-simpul { padding: 22px; border-radius: 14px; background: #1F3D2B; color: #F4ECE1; } html.dark .ev-simpul { background: #2A4D38; } #body-evaluasi .ev-simpul h3 { font-size: 25px; line-height: 1.2; letter-spacing: -0.01em; } #body-evaluasi .ev-simpul p { margin-top: 10px; color: #E4DED0; }
+  .ev-latih { padding: 14px 0; border-top: 1px solid var(--border); } .ev-kecil + .ev-latih { margin-top: 12px; } #body-evaluasi .ev-kapan { margin-top: 2px; font-size: 14.5px; color: var(--muted); } #body-evaluasi .ev-kapan.ulang { color: #A94438; font-weight: 600; } html.dark #body-evaluasi .ev-kapan.ulang { color: #E8A79B; }
+  .ev-cip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .ev-cip span { padding: 3px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 13.5px; font-weight: 600; } body .ev-kartu > .tombol-kedua { width: auto; margin-top: 4px; }
+  .ev-empat { display: grid; gap: 14px; margin-top: 14px; } .ev-empat > div { min-width: 0; padding: 15px 16px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+  .ev-tiang { display: flex; gap: 8px; height: 130px; margin-top: 30px; } .ev-tiang > div { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; } .ev-tiang em { font-style: normal; font-size: 14.5px; line-height: 1.3; color: var(--muted); } .ev-tiang i { flex: 0 0 auto; width: 100%; max-width: 72px; margin-top: 3px; border-radius: 4px 4px 0 0; background: var(--ev-lalu); } .ev-tiang .kini em { font-weight: 700; color: var(--text); } .ev-tiang .kini i { background: var(--ev-kini); }
+  .ev-sumbu { display: flex; gap: 8px; padding-top: 5px; border-top: 1px solid var(--muted); } .ev-sumbu span { flex: 1 1 0; text-align: center; white-space: nowrap; font-size: 13px; color: var(--muted); }
+  .ev-satu { margin-top: 18px; } .ev-satu p { display: flex; justify-content: space-between; } .ev-satu > div { height: 26px; margin-top: 6px; border-radius: 4px; overflow: hidden; background: var(--ev-alas); } .ev-satu i { display: block; height: 100%; border-radius: 4px; background: var(--ev-kini); }
+  .ev-lapis { display: grid; gap: 12px; margin-top: 16px; } .ev-baris { display: flex; align-items: center; gap: 12px; } .ev-baris > b { flex: 0 0 48px; font-size: 15px; font-weight: 600; } .ev-baris > div { flex: 1 1 auto; display: flex; gap: 2px; height: 52px; border-radius: 4px; overflow: hidden; } .ev-baris span { min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+  .m-kuat { background: var(--m-kuat); color: #F4ECE1; } .m-hampir { background: var(--m-hampir); color: #FFFFFF; } .m-hati { background: var(--m-hati); color: #1F3D2B; } .m-pelajari { background: var(--m-pelajari); color: #1F3D2B; } html.dark .m-kuat, html.dark .m-hampir { color: #16291E; } html.dark .m-hati { color: #0F1F16; } html.dark .m-pelajari { color: #F4ECE1; }
+  .ev-arti { display: grid; gap: 12px 28px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); } .ev-arti > div { display: flex; gap: 10px; } .ev-arti i { flex: 0 0 18px; height: 18px; margin-top: 3px; border: 1px solid #9DBBA5; border-radius: 4px; box-sizing: border-box; } #body-evaluasi .ev-arti p { font-size: 14.5px; line-height: 1.45; color: var(--muted); } .ev-arti b { display: block; font-size: 15.5px; color: var(--text); }
+  #ev-tren { display: grid; gap: 26px; margin-top: 14px; } #ev-tren > * { min-width: 0; } .ev-tren > .ev-kecil { margin-bottom: 12px; }
+  .ev-ai { margin-top: 16px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; } .ev-ai.tutup { display: flex; align-items: center; justify-content: space-between; gap: 14px; } #body-evaluasi .ev-ai h3 { font-size: 17px; } body .ev-ai .tombol-kedua { width: auto; margin: 10px 0 0; } body .ev-ai.tutup .tombol-kedua { margin: 0; }
+  @media (max-width: 699px) { .ev-tab { grid-template-columns: .8fr 1.2fr 1.25fr .7fr; gap: 2px; padding: 4px; border: 1.5px solid var(--border); border-radius: 12px; } body .ev-tab button { min-height: 46px; padding: 0; border: 0; border-radius: 9px; font-size: 13px; } .ev-tab .pjg { display: none; } .ev-tab .pdk { display: inline; } .ev-tiang { height: 110px; gap: 6px; } .ev-sumbu { gap: 6px; } .ev-sumbu span { font-size: 12px; } .ev-baris { gap: 8px; } .ev-baris > b { flex-basis: 42px; font-size: 14px; } .ev-baris > div { height: 42px; } .ev-baris span { font-size: 13px; } }
+  @media (min-width: 700px) { .ev-empat, .ev-arti, #ev-tren { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .ev-dua { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: start; } .ev-dua > .ev-kartu { padding: 20px 22px; border: 1px solid var(--border); border-radius: 14px; }
+    /* Laptop: daftar TO satu baris per TO, Hasil TO dua kolom dengan rincian yang langsung terlihat */
+    #sec-daftar .daftar-list { gap: 0; padding-top: 8px; } .to-hp { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-top: 1px solid var(--border); } .to-hp:first-child { border-top: 0; } .to-hp > span { flex: 1 1 auto; min-width: 0; } .to-hp b { display: block; font-size: 17.5px; line-height: 1.35; font-weight: 700; } .to-hp small { display: block; margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+    body .to-hp button { flex: 0 0 auto; width: auto; min-width: 190px; min-height: 48px; margin: 0; padding: 0 18px; border: 1.5px solid var(--border); border-radius: 12px; background: transparent; color: var(--text); font-size: 15.5px; font-weight: 700; cursor: pointer; } body .to-hp button.utama { border-color: var(--btn); background: var(--btn); color: var(--btn-text); } .to-hp button:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+    .hasil-kartu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; } .hasil-kartu .rincian-nilai.hidden { display: block !important; } .hasil-kartu .rincian-nilai { margin: 0; padding: 0; border: 0; } body .hasil-kartu [data-rincian] { display: none; } }
+  .hs-to { padding: 18px 0; border-top: 1px solid var(--border); } .hs-to:first-child { padding-top: 6px; border-top: 0; } .hs-to h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 700; }
   .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; font-size: 15.5px; line-height: 1.55; }
-  .ev .isi-ai h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; } .ev .isi-ai h4:first-child { margin-top: 2px; } .ev .isi-ai p { margin: 0 0 8px; } .ev .isi-ai ul { margin: 0 0 8px; padding: 0; list-style: none; } .ev .isi-ai li { padding: 7px 0; border-top: 1px dashed var(--border); } .ev .isi-ai li:first-child { border-top: 0; }
-  .ev .isi-ai p.nomor { display: flex; gap: 9px; } .ev .isi-ai p.nomor > span { min-width: 0; } .ev .isi-ai .geser { margin: 8px 0 12px; } .ev .isi-ai .katex { font-size: 1.05em; }
-  .ev .ev-ulang { margin-top: 10px; } .ev details.ev-ulang:last-of-type { border-bottom: 0; } .ev .ev-ulang summary { min-height: 48px; font-size: 15px; } .ev-isi a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
-  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } }
+  #body-evaluasi .isi-ai h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; } #body-evaluasi .isi-ai h4:first-child { margin-top: 2px; } #body-evaluasi .isi-ai p { margin: 0 0 8px; } #body-evaluasi .isi-ai ul { margin: 0 0 8px; padding: 0; list-style: none; } #body-evaluasi .isi-ai li { padding: 7px 0; border-top: 1px dashed var(--border); } #body-evaluasi .isi-ai li:first-child { border-top: 0; }
+  #body-evaluasi .isi-ai p.nomor { display: flex; gap: 9px; } #body-evaluasi .isi-ai p.nomor > span { min-width: 0; } #body-evaluasi .isi-ai .geser { margin: 8px 0 12px; } #body-evaluasi .isi-ai .katex { font-size: 1.05em; }
   /* HP mendatar: menu bawah ditipiskan supaya isi halaman lebih banyak terlihat */
   @media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
     html body .nav-bawah { padding: 3px 12px calc(3px + env(safe-area-inset-bottom)); } html body .nav-bawah button { flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; } html body .nav-bawah svg { width: 20px; height: 20px; }
@@ -984,7 +988,7 @@
   // ==================== TAMPILAN SISWA ====================
   let menuSiap = false;
   let idleTimer = null;
-  let resetIdle = null;   // dipanggil saat ada aktivitas di dalam simulasi (iframe), supaya sesi tidak dianggap diam
+  let resetIdle = null;   // dipanggil saat siswa masih aktif, supaya sesi tidak dianggap diam
   let emailUser = '';
   let namaPeserta = null;   // nama dari database (tabel peserta), null jika belum pernah diisi
   let daftarTO = [];
@@ -1067,9 +1071,7 @@
     if (nama !== 'daftar') bukaBagian(nama, true);
     if (nama === 'mikrocek') renderDaftarMikrocek();
     if (nama === 'evaluasi') muatEvaluasi();
-    // Kalau hasilnya baru satu, langsung dibuka.
-    const satu = nama === 'hasil' ? document.querySelectorAll('#hasil-list [data-toggle-item]') : [];
-    if (satu.length === 1 && satu[0].parentElement.querySelector('.to-body').classList.contains('hidden')) satu[0].click();
+    if (nama === 'hasil') isiHasilTerlihat();
   }
   function tandaNav(nama) {
     document.querySelectorAll('[data-nav]').forEach(function (b) {
@@ -1079,22 +1081,6 @@
     });
   }
 
-  // Tinggi iframe menyesuaikan isi halaman simulasi.
-  window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://nugol26.github.io' || !e.data) return;
-    // Aktivitas siswa di dalam simulasi (iframe) dihitung sebagai aktivitas di menu.
-    if (e.data.aktivitas && resetIdle) resetIdle();
-    if (e.data.mulaiTertahan) { popupTertahan(String(e.data.mulaiTertahan)); return; }
-    if (!e.data.tinggiSimulasi) return;
-    document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
-      if (f.getAttribute('data-frame-to') === String(e.data.to)) {
-        f.style.height = Math.min(2000, Math.max(200, e.data.tinggiSimulasi + 4)) + 'px';
-      }
-    });
-    kirimTombolKe(e.source, String(e.data.to));
-  });
-
-  // ---- Daftar TO: kartu langsung tampil, disusun ke bawah ----
   // Info TO dikirim lewat URL juga, karena siswa tidak bisa membaca tabel TO yang sedang ditutup (RLS).
   function infoTO(t) {
     const subs = t.subtes || [];
@@ -1104,13 +1090,6 @@
       '&total=' + total +
       '&urutan=' + encodeURIComponent(subs.map(function (x) { return x.kode; }).join(',')) +
       '&jml=' + encodeURIComponent(subs.map(function (x) { return x.kode + ':' + (Number(x.jumlah_soal) || 0); }).join(','));
-  }
-  function kartuTO(t) {
-    // Kartu diambil langsung dari halaman simulasi (mode embed), jadi desainnya tidak diulang di menu.
-    // Tombol "Lihat Rangkuman" dihapus (keputusan 136).
-    return '<div class="sim-blok">' +
-      '<iframe class="sim-frame" loading="lazy" data-frame-to="' + esc(t.id) + '" data-src="' + SIMULASI + '?to=' + encodeURIComponent(t.id) + '&embed=1' + infoTO(t) + '" title="' + esc(t.nama) + '" style="height:460px"></iframe>' +
-      '</div>';
   }
   // ---- Kirim masukan: ditulis langsung ke tabel masukan. Pengirim dan waktunya diisi database. ----
   const LABEL_MASUKAN = { kendala: 'Apa yang terjadi? Tulis juga kamu sedang melakukan apa.', soal: 'Apa yang janggal dari soal itu?', saran: 'Apa yang sebaiknya ditambah atau diubah?' };
@@ -1218,7 +1197,7 @@
     bukaMasukan(jenis, jenis === 'soal' && fk.t ? fk.t.id : (daftarTO.filter(function (t) { return t.percobaan; }).pop() || {}).id, m ? m[0] : '');
   });
 
-  // ---- Ponsel: satu kartu "langkah sekarang", lalu daftar TO yang ringkas (tanpa iframe, supaya ringan) ----
+  // ---- Ponsel: satu kartu "langkah sekarang", lalu daftar TO yang ringkas ----
   const layarHp = window.matchMedia('(max-width: 999px)');
   // Perangkatnya HP, dilihat dari ukuran layar fisiknya. Tetap benar walau browsernya memakai mode desktop.
   // Di HP tidak ada Analisis AI, hanya saran dari sistem (keputusan pemilik, 2 Jan 2027).
@@ -1266,12 +1245,16 @@
       }).join('') + '</ol>' : '');
   }
   function kartuHp(t) {
-    const s = tombolKartu(t) || {}, tahap = t.percobaan === 'selesai' ? tahapTO(t) : '';
+    const s = tombolKartu(t) || {}, tahap = t.percobaan === 'selesai' ? tahapTO(t) : '', lebar = !layarHp.matches;
     const ket = t.percobaan === 'berjalan' ? 'Sedang dikerjakan.' : t.percobaan === 'selesai'
       ? (tahap === 'tunggu' ? 'Sudah dikerjakan. Hasilnya belum keluar.' : tahap === 'mikrocek' ? 'Mikrocek belum diisi.' : tahap === 'remedial' ? 'Remedial belum selesai.' : 'Sudah dikerjakan. Hasilnya ada di menu Hasil.')
       : t.terkunci ? t.terkunci + '. ' + teksIsiTO(t) + '.' : teksIsiTO(t) + '.';
-    return '<div class="to-hp' + (t.terkunci && !t.percobaan ? ' kunci' : '') + '"><span><b>' + esc(t.nama) + '</b><small>' + esc(ket) + '</small></span>' +
-      (t.status !== 'dibuka' || (t.percobaan && s.mode !== 'ulang') ? '' : '<button type="button" data-langkah="' + (s.tahan ? 'tahan' : 'mulai') + '" data-tid="' + esc(t.id) + '">' + (s.mode === 'ulang' ? 'Ulangi' : 'Mulai') + '</button>') + '</div>';
+    const tombol = function (aksi, teks, utama) { return '<button type="button"' + (utama ? ' class="utama"' : '') + ' data-langkah="' + aksi + '" data-tid="' + esc(t.id) + '">' + teks + '</button>'; };
+    // Di HP dan tablet, langkah berikutnya sudah ada di kartu hijau di atas. Di laptop tombolnya ada di barisnya sendiri.
+    const aksi = t.percobaan === 'berjalan' ? (lebar ? tombol('lanjut', 'Lanjutkan Simulasi', true) : '')
+      : t.percobaan === 'selesai' ? (s.mode === 'ulang' ? (t.status === 'dibuka' ? tombol('mulai', lebar ? 'Mulai Kembali' : 'Ulangi') : '') : lebar && tahap === 'mikrocek' ? tombol('mikrocek', 'Isi Mikrocek', true) : lebar && tahap === 'remedial' ? tombol('remedial', 'Kerjakan Remedial', true) : '')
+      : t.status === 'dibuka' ? tombol(s.tahan ? 'tahan' : 'mulai', lebar ? 'Mulai Simulasi' : 'Mulai', lebar && !s.tahan) : '';
+    return '<div class="to-hp' + (t.terkunci && !t.percobaan ? ' kunci' : '') + '"><span><b>' + esc(t.nama) + '</b><small>' + esc(ket) + '</small></span>' + aksi + '</div>';
   }
   function jalankanLangkah(aksi, tid) {
     const t = daftarTO.find(function (x) { return x.id === tid; });
@@ -1294,31 +1277,9 @@
     // Selama ada TO yang sedang dikerjakan, hanya TO itu yang tampil sampai lembar kerjanya selesai.
     const sedangBerjalan = daftarTO.filter(function (t) { return t.percobaan === 'berjalan'; });
     const tampil = sedangBerjalan.length ? sedangBerjalan.slice(0, 1) : daftarTO;
-    list.innerHTML = tampil.map(layarHp.matches ? kartuHp : kartuTO).join('');
-    if (!layarHp.matches) pasangIframeMalas(list);
+    list.innerHTML = tampil.map(kartuHp).join('');
   }
 
-  // Satu kartu TO memuat seluruh halaman simulasi, jadi iframe baru diisi saat kartunya mendekati layar.
-  // Tanpa ini, sepuluh TO berarti sepuluh salinan halaman simulasi dimuat sekaligus di satu tab (keputusan 64).
-  function pasangIframeMalas(wadah) {
-    const frames = wadah.querySelectorAll('iframe[data-src]');
-    if (!frames.length) return;
-    function isi(f) {
-      const src = f.getAttribute('data-src');
-      if (!src) return;
-      f.removeAttribute('data-src');
-      f.src = src;
-    }
-    if (!('IntersectionObserver' in window)) { frames.forEach(isi); return; }
-    const pengamat = new IntersectionObserver(function (entri) {
-      entri.forEach(function (x) {
-        if (!x.isIntersecting) return;
-        isi(x.target);
-        pengamat.unobserve(x.target);
-      });
-    }, { rootMargin: '300px' });
-    frames.forEach(function (f) { pengamat.observe(f); });
-  }
   function renderDaftarGagal(pesan) {
     document.getElementById('daftar-list').innerHTML =
       '<p class="muted-kecil">' + esc(pesan) + '</p>' +
@@ -1364,11 +1325,17 @@
   }
 
   // ---- Hasil TO dan Remedial: daftar TO yang sudah selesai ----
-  function itemHasil(t, mode) {
-    return '<div class="to-item" data-tid="' + esc(t.id) + '">' +
-      '<button type="button" class="to-head" data-toggle-item="1"><span class="to-judul">' + esc(t.nama) + '</span>' +
-      '<span class="sub">' + esc(t.id) + '</span><span class="chev">▾</span></button>' +
-      '<div class="to-body hidden"><div class="panel-isi" data-tid="' + esc(t.id) + '" data-mode="' + mode + '" data-kode="PU"></div></div></div>';
+  function itemHasil(t) {
+    return '<section class="hs-to" data-tid="' + esc(t.id) + '"><h3>' + esc(t.nama) + '</h3><div class="panel-isi" data-tid="' + esc(t.id) + '"><p class="muted-kecil"><span class="spinner"></span>Memuat hasil...</p></div></section>';
+  }
+  // Semua hasil langsung terlihat, yang terbaru di atas. Datanya diambil saat bagiannya mendekati layar, supaya server tidak dibanjiri.
+  function isiHasilTerlihat() {
+    const panel = document.querySelectorAll('#hasil-list .panel-isi:not([data-isi])');
+    if (!panel.length || !document.getElementById('hasil-list').offsetParent) return;
+    const isi = function (el) { if (el.hasAttribute('data-isi')) return; el.setAttribute('data-isi', '1'); renderPanel(el); };
+    if (!('IntersectionObserver' in window)) { panel.forEach(isi); return; }
+    const pengamat = new IntersectionObserver(function (x) { x.forEach(function (e) { if (e.isIntersecting) { pengamat.unobserve(e.target); isi(e.target); } }); }, { rootMargin: '200px' });
+    panel.forEach(function (el) { pengamat.observe(el); });
   }
   // Remedial satu baris per TO: status dan tombolnya langsung terlihat. Yang sudah selesai hanya membuka soal yang salah dan kosong.
   function barisRemedial(t) {
@@ -1388,8 +1355,9 @@
         '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:8px;">Buka Mikrocek</button>'
       : htmlDaftarBelumAda('Belum ada hasil TO. Selesaikan satu TO dulu.');
     document.getElementById(id).innerHTML = list.length
-      ? list.map(function (t) { return mode === 'remedial' ? barisRemedial(t) : itemHasil(t, mode); }).join('')
+      ? (mode === 'remedial' ? list.map(barisRemedial) : list.slice().reverse().map(itemHasil)).join('')
       : kosongHtml;
+    if (mode === 'hasil') isiHasilTerlihat();
     if (mode === 'remedial') document.querySelectorAll('#' + id + ' [data-remedial]').forEach(function (b) {
       b.addEventListener('click', function () {
         const t = daftarTO.find(function (x) { return x.id === b.getAttribute('data-remedial'); });
@@ -1541,13 +1509,13 @@
       ? '<p class="catatan-hasil" style="margin-bottom:12px;">Percobaan terbarumu sudah tersimpan. Hasilnya keluar ' +
         esc(tglWaktu(meta.menunggu_rilis_at)) + ' WIB. Sampai saat itu, yang tampil di bawah ini hasil percobaan sebelumnya.</p>'
       : '';
-    return '<div class="hasil-kartu">' +
+    return '<div class="hasil-kartu"><div>' +
       menunggu +
       (ket.length ? '<p class="muted-kecil" style="margin-bottom:12px;">' + ket.join(' \u00b7 ') + '</p>' : '') +
       barisSkor(baris, pertama) +
       (temuan ? '<p class="temuan">' + temuan + '</p>' : '') +
       '<div style="margin-top:10px;">' + rincianRingkas(baris) + '</div>' +
-      '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:14px;">Lihat Rincian Nilai</button>' +
+      '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:14px;">Lihat Rincian Nilai</button></div>' +
       '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) +
       '<p class="muted-kecil" style="margin-top:12px;font-size:13px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' + (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + ' ' + esc(SUBTES_LAIN) + ' Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p></div>' +
       '</div>';
@@ -1566,7 +1534,6 @@
   }
   function renderPanel(el) {
     const tid = el.getAttribute('data-tid');
-    const mode = el.getAttribute('data-mode');
     if (!hasilPerTO[tid]) {
       el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat hasil...</p>';
       muatHasil(tid).then(function () { renderPanel(el); }).catch(function (e) {
@@ -1592,11 +1559,9 @@
   function bukaItemHasil(tid) {
     bukaBagian('hasil', true);
     tandaNav('hasil');
-    const item = document.querySelector('#hasil-list .to-item[data-tid="' + tid + '"]');
+    const item = document.querySelector('#hasil-list .hs-to[data-tid="' + tid + '"]');
     if (!item) return;
-    const body = item.querySelector('.to-body');
-    if (body.classList.contains('hidden')) item.querySelector('[data-toggle-item]').click();
-    item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    isiHasilTerlihat(); item.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ---- Evaluasi Diri: sub-menu mikrocek untuk TO terakhir yang sudah selesai (keputusan 107) ----
@@ -1613,8 +1578,7 @@
   const statusTO = {};   // tid -> status ringkas dari siswa_status_to
   const metaHasil = {};  // tid -> keterangan percobaan yang ditampilkan di Hasil TO
 
-  // Tombol di kartu TO mengikuti keadaan siswa (keputusan 4.1). Kartu itu halaman simulasi di dalam
-  // iframe, yang tidak tahu status percobaan, jadi menu yang mengirimkannya lewat postMessage.
+  // Tombol di kartu TO mengikuti keadaan siswa (keputusan 4.1).
   function tombolKartu(t) {
     if (t.percobaan === 'berjalan') return { mode: 'lanjut', teks: 'Lanjutkan Simulasi' };
     // TO yang belum pernah dikerjakan tapi syaratnya belum terpenuhi: katakan sejak awal,
@@ -1650,17 +1614,6 @@
     d.addEventListener('close', function () { d.remove(); });
     document.body.appendChild(d); d.showModal();
   }
-  function kirimTombolKe(jendela, tid) {
-    const t = daftarTO.filter(function (x) { return x.id === tid; })[0];
-    const s = t ? tombolKartu(t) : null;
-    if (!jendela || !s) return;
-    jendela.postMessage({ aturTombol: s, to: tid }, 'https://nugol26.github.io');
-  }
-  function segarkanTombolKartu() {
-    document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
-      if (f.contentWindow) kirimTombolKe(f.contentWindow, f.getAttribute('data-frame-to'));
-    });
-  }
   // Satu panggilan ringan untuk semua TO, supaya menu tidak menarik seluruh soal dan pembahasan
   // hanya untuk mengecek status (keputusan 64). Kalau server belum punya aksi ini, dipakai cara lama.
   // Begitu Remedial selesai, TO berikutnya terbuka di server. Daftarnya diambil ulang sekali, tanpa menunggu muat ulang.
@@ -1680,11 +1633,11 @@
         mikrocekInfo[s.tryout_id] = { perlu: !!s.mikrocek_perlu, sudah: !!s.mikrocek_sudah };
         statusTO[s.tryout_id] = s;
       });
-      renderNavSub(); renderListHasil('remedial'); segarkanTombolKartu();
-      renderLangkah(); if (layarHp.matches) renderDaftar();
+      renderNavSub(); renderListHasil('remedial');
+      renderDaftar();
       segarkanKunci(selesai);
     }).catch(function (e) {
-      if (e && e.code === 'aksi_tidak_dikenal') { selesai.forEach(cekMikrocekTerbuka); return; }
+      if (e && (e.code === 'aksi_tidak_dikenal' || e.code === 'tryout_id_kosong')) { selesai.forEach(cekMikrocekTerbuka); return; }
       renderNavSub(); renderListHasil('remedial');
     });
   }
@@ -1710,74 +1663,175 @@
   // Saran sistem dihitung server saat Submit Mikrocek. Key AI tetap milik siswa dan tidak pernah dikirim ke server.
   const AI_KEY_STORAGE = 'nugol_ai_api_key';
   const AI_TIMEOUT_MS = 60000;
-  let aiTerbuka = false;      // tetap terbuka setelah analisis selesai
   const saranPerTO = {};      // tid -> { sistem, ai }
+  // ---- Evaluasi Diri: empat tab, dari analisis tiap soal di server (permintaan pemilik, 2 Jan 2027) ----
+  // Hanya TO yang Remedialnya sudah selesai yang dihitung. Nomor soal tidak pernah ditampilkan di sini.
+  let evData = null, evTab = 'materi', evSemua = false;
+  const EV_TAB = [['materi', 'Evaluasi Materi', 'Materi'], ['mampu', 'Kemampuan Diri', 'Kemampuan'], ['kuasa', 'Tingkat Penguasaan', 'Penguasaan'], ['nilai', 'Perkembangan Nilai', 'Nilai']];
+  // Nama di Mikrocek (kendala) dan nama kemampuannya di grafik.
+  const EV_MAMPU = [
+    { k: 'teliti', kendala: 'Kurang teliti', nama: 'Ketelitian', milik: 'Ketelitianmu', sebab: 'kurang teliti' },
+    { k: 'konsep', kendala: 'Tidak tahu konsep', nama: 'Pemahaman konsep', milik: 'Pemahaman konsepmu', sebab: 'belum tahu konsepnya' },
+    { k: 'hitung', kendala: 'Salah hitung', nama: 'Ketepatan hitung', milik: 'Ketepatan hitungmu', sebab: 'salah hitung' },
+    { k: 'waktu', kendala: 'Kehabisan waktu', nama: 'Pengaturan waktu', milik: 'Pengaturan waktumu', sebab: 'kehabisan waktu' },
+  ];
+  const EV_MODEL = [['kuat', 'Sudah kuat', 'Benar, dan waktunya wajar.'], ['hampir', 'Hampir bisa', 'Benar tapi lama, atau baru bisa saat Remedial.'], ['hati', 'Kurang hati-hati', 'Dijawab cepat dan salah, padahal bisa.'], ['pelajari', 'Perlu dipelajari', 'Masih salah saat Remedial.']];
+  const EV_LATIHAN = {
+    teliti: 'Garis bawahi apa yang ditanyakan sebelum menghitung, lalu baca pertanyaannya lagi sebelum menjawab.',
+    konsep: 'Pilih satu materi di bawah. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
+    hitung: 'Tulis setiap langkah di kertas, terutama tanda minus dan satuan. Hitung ulang sekali sebelum pindah soal.',
+    waktu: 'Kalau buntu lebih dari satu menit, lewati dulu. Kerjakan soal yang kamu yakin, baru kembali.',
+  };
+  // Kesimpulan dari pertemuan kendala (kata siswa) dan model (kata buktinya).
+  const EV_SIMPUL = {
+    pelajari: {
+      konsep: 'Di Remedial juga masih salah. Pelajari lagi dari awal, lalu coba 3 soal tanpa timer.',
+      hitung: 'Kamu merasa salah hitung, tapi di Remedial masih salah. Kemungkinan langkahnya yang belum pas, bukan hitungannya.',
+      teliti: 'Kamu merasa kurang teliti, tapi di Remedial masih salah. Kemungkinan konsepnya belum kuat.',
+      waktu: 'Tanpa timer pun masih salah. Jadi yang dilatih materinya dulu, bukan kecepatannya.',
+    },
+    hati: {
+      konsep: 'Kamu merasa belum tahu konsepnya, tapi di Remedial langsung benar. Kamu lebih bisa dari yang kamu kira, jadi jangan terburu-buru.',
+      hitung: 'Caramu sudah benar. Kamu menjawab terlalu cepat, jadi cek ulang angkanya.',
+      teliti: 'Kamu sebenarnya bisa. Baca ulang pertanyaannya sebelum menjawab.',
+      waktu: 'Kamu menjawab cepat karena takut waktunya habis. Kerjakan dengan tenang, karena kamu sebenarnya bisa.',
+    },
+    hampir: {
+      konsep: 'Di Remedial kamu sudah bisa. Ulangi lagi beberapa hari ke depan supaya tidak lupa.',
+      hitung: 'Di Remedial kamu sudah bisa. Latih hitungannya supaya lebih cepat dan tepat.',
+      teliti: 'Di Remedial kamu sudah bisa. Biasakan membaca pertanyaannya dua kali.',
+      waktu: 'Kamu bisa kalau tidak dikejar waktu. Yang dilatih kecepatannya, bukan materinya.',
+    },
+  };
+  // Nilai kemampuan = soal benar dibagi (soal benar + soal yang salah karena kendala itu).
+  function evNilai(t, k) { const n = t.benar + (t.kendala[k] || 0); return n ? Math.round(100 * t.benar / n) : null; }
+  function evGabung(a) { return a.length < 2 ? a.join('') : a.length === 2 ? a.join(' dan ') : a.slice(0, -1).join(', ') + ', dan ' + a[a.length - 1]; }
+  function evTerendah(t) { return EV_MAMPU.map(function (m) { return { m: m, v: evNilai(t, m.k) }; }).filter(function (x) { return x.v !== null; }).sort(function (a, b) { return a.v - b.v; })[0]; }
+  function evKesimpulan(to) {
+    const kini = to[to.length - 1], lalu = to[to.length - 2], rendah = evTerendah(kini), isi = function (j, p) { return '<section class="ev-simpul"><h3>' + j + '</h3>' + p.filter(Boolean).map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</section>'; };
+    if (kini.benar === kini.total) return isi('Semua jawabanmu benar', ['Pertahankan cara belajarmu, lalu lanjut ke TO berikutnya.']);
+    const berikut = rendah ? 'Latihan berikutnya: ' + rendah.m.nama.toLowerCase() + '. Itu yang paling rendah sekarang.' : '';
+    if (!lalu) return isi(rendah ? 'Mulai dari ' + rendah.m.nama.toLowerCase() : 'Mulai dari materinya', [rendah ? 'Di ' + esc(kini.id) + ', itu yang paling sering membuat soalmu meleset.' : '', rendah ? EV_LATIHAN[rendah.m.k] : EV_LATIHAN.konsep]);
+    const beda = EV_MAMPU.map(function (m) { const a = evNilai(lalu, m.k), b = evNilai(kini, m.k); return { m: m, d: a === null || b === null ? 0 : b - a }; }).sort(function (a, b) { return b.d - a.d; });
+    const naik = beda[0], turun = beda[3];
+    // Perubahan di bawah 6 poin dianggap belum berubah, karena bisa saja kebetulan.
+    if (naik.d >= 6) return isi(naik.m.milik + ' membaik', [
+      (kini.kendala[naik.m.k] < lalu.kendala[naik.m.k] ? 'Soal yang meleset karena ' + naik.m.sebab + ' makin sedikit.' : 'Soal yang kamu jawab benar makin banyak.') + (kini.model.kuat > lalu.model.kuat ? ' Soal yang sudah kuat juga makin banyak.' : ''), berikut]);
+    if (turun.d <= -6) return isi(turun.m.milik + ' perlu dijaga', ['Di ' + esc(kini.id) + ' lebih banyak soal yang meleset karena ' + turun.m.sebab + ' daripada di ' + esc(lalu.id) + '. Ini bisa dilatih lagi.', EV_LATIHAN[turun.m.k]]);
+    return isi('Hasilmu masih sama', ['Kemampuanmu di ' + esc(kini.id) + ' hampir sama dengan ' + esc(lalu.id) + '.', berikut]);
+  }
+  function evKartuLatih(x, akhir) {
+    const m = EV_MAMPU.find(function (y) { return y.k === x.kendala; }), d = EV_MODEL.find(function (y) { return y[0] === x.model; }), ulang = x.to.length > 1;
+    const simpul = m ? (EV_SIMPUL[x.model] || {})[x.kendala] : '';
+    return '<div class="ev-latih"><h4>' + esc(x.tujuan) + '</h4><p class="ev-kapan' + (ulang ? ' ulang' : '') + '">' + (ulang ? 'Masih salah di ' + esc(evGabung(x.to)) : (akhir && x.to[0] === akhir ? 'Baru di ' : 'Di ') + esc(x.to[0])) + '</p>' +
+      '<div class="ev-cip">' + (m ? '<span>' + m.kendala + '</span>' : '') + (d ? '<span>' + d[1] + '</span>' : '') + '</div><p>' + (simpul || '') + (x.saran ? ' ' + esc(x.saran) : '') + '</p></div>';
+  }
+  function evMateri(to, latih) {
+    const akhir = to.length > 1 ? to[to.length - 1].id : '', tampil = evSemua ? latih : latih.slice(0, 3);
+    const daftar = latih.length ? '<section class="ev-kartu"><h3>Yang perlu kamu latih</h3><p class="ev-kecil">' + (to.length > 1 ? 'Yang paling sering berulang ada di atas.' : 'Yang paling perlu ada di atas.') + '</p>' + tampil.map(function (x) { return evKartuLatih(x, akhir); }).join('') +
+      (latih.length > 3 ? '<button type="button" class="tombol-kedua" data-ev-semua="1">' + (evSemua ? 'Tampilkan 3 teratas saja' : 'Lihat ' + (latih.length - 3) + ' tujuan lainnya') + '</button>' : '') + '</section>' : '<section class="ev-kartu"><h3>Tidak ada yang perlu dilatih lagi</h3><p class="ev-kecil">Semua materi yang dulu salah sudah kamu jawab benar.</p></section>';
+    return '<div class="ev-dua"><div>' + evKesimpulan(to) + (iniHp ? '' : '<div id="ev-ai"></div>') + '</div>' + daftar + '</div>';
+  }
+  function evBatang(t) {
+    return t.map(function (x, i) { return '<div class="' + (i === t.length - 1 ? 'kini' : '') + '"><em>' + (x.v === null ? '-' : x.v + '%') + '</em><i style="height:' + (x.v || 0) + '%"></i></div>'; }).join('');
+  }
+  function evPotong(to) { const maks = window.innerWidth < 700 ? 6 : 10; return to.slice(-maks); }
+  function evTerakhir(to) { const p = evPotong(to); return p.length < to.length ? ' Menampilkan ' + p.length + ' TO terakhir.' : ''; }
+  function evMampu(to) {
+    if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].id) + '. Makin panjang makin baik.</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
+    const p = evPotong(to);
+    return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + '</p><div class="ev-empat">' + EV_MAMPU.map(function (m) {
+      const t = p.map(function (x) { return { id: x.id, v: evNilai(x, m.k) }; });
+      return '<div role="img" aria-label="' + esc(m.nama + '. ' + t.map(function (x) { return x.id + ' ' + (x.v === null ? 'tidak ada' : x.v + ' persen'); }).join(', ')) + '"><h4>' + m.nama + '</h4><div class="ev-tiang">' + evBatang(t) + '</div><div class="ev-sumbu">' + t.map(function (x) { return '<span>' + esc(x.id) + '</span>'; }).join('') + '</div></div>';
+    }).join('') + '</div></section>';
+  }
+  // Persen dibulatkan dengan jumlah tetap 100, supaya batangnya tidak pernah 99 atau 101.
+  function evPersen(x) {
+    const a = EV_MODEL.map(function (m, i) { const v = 100 * (x.model[m[0]] || 0) / x.total; return { i: i, b: Math.floor(v), s: v - Math.floor(v) }; });
+    let sisa = 100 - a.reduce(function (n, y) { return n + y.b; }, 0);
+    a.slice().sort(function (p, q) { return q.s - p.s; }).forEach(function (y) { if (sisa > 0) { a[y.i].b += 1; sisa -= 1; } });
+    return a.map(function (y) { return y.b; });
+  }
+  function evKuasa(to) {
+    return '<section class="ev-kartu"><h3>Tingkat Penguasaan</h3><p class="ev-kecil">Dari ' + to[to.length - 1].total + ' soal di tiap TO. Makin panjang bagian hijau tua, makin kuat.' + evTerakhir(to) + '</p><div class="ev-lapis">' + evPotong(to).map(function (x) {
+      const p = evPersen(x);
+      return '<div class="ev-baris" role="img" aria-label="' + esc(x.id + ': ' + EV_MODEL.map(function (m, i) { return m[1] + ' ' + p[i] + ' persen'; }).join(', ')) + '"><b>' + esc(x.id) + '</b><div>' + EV_MODEL.map(function (m, i) { return p[i] ? '<span class="m-' + m[0] + '" style="flex:' + p[i] + ' 1 0">' + (p[i] >= (window.innerWidth < 700 ? 11 : 6) ? p[i] + '%' : '') + '</span>' : ''; }).join('') + '</div></div>';
+    }).join('') + '</div><div class="ev-arti">' + EV_MODEL.map(function (m) { return '<div><i class="m-' + m[0] + '"></i><p><b>' + m[1] + '</b>' + m[2] + '</p></div>'; }).join('') + '</div></section>';
+  }
+  // TO yang belum masuk hitungan: katakan apa yang masih ditunggu, dengan satu tombol ke tempatnya.
+  function evTunggu() {
+    const ada = {}; ((evData || {}).to || []).forEach(function (x) { ada[x.id] = 1; });
+    const t = daftarTO.filter(function (x) { return x.percobaan === 'selesai' && !ada[x.id]; })[0], tahap = t && tahapTO(t), s = t && (statusTO[t.id] || {});
+    if (!t || !tahap || tahap === 'tuntas') return '';
+    const k = { tunggu: 'Hasil ' + esc(t.nama) + ' belum keluar.' + (s.rilis_at ? ' Keluar ' + tglWaktu(s.rilis_at) + ' WIB.' : ''), mikrocek: 'Selesaikan Mikrocek dan Remedial ' + esc(t.nama) + ' dulu supaya hasilnya masuk ke sini.', remedial: 'Selesaikan Remedial ' + esc(t.nama) + ' dulu supaya hasilnya masuk ke sini.' }[tahap];
+    return '<div class="ev-tunggu"><p>' + k + '</p>' + (tahap === 'tunggu' ? '' : '<button type="button" class="tombol-utama" data-langkah="' + tahap + '" data-tid="' + esc(t.id) + '">' + (tahap === 'mikrocek' ? 'Isi Mikrocek' : 'Kerjakan Remedial') + '</button>') + '</div>';
+  }
+  function gambarEvaluasi() {
+    const el = document.getElementById('body-evaluasi'), to = (evData || {}).to || [], latih = (evData || {}).latih || [], tunggu = (evData || {}).belumSiap ? '' : evTunggu();
+    const kosong = (evData || {}).belumSiap ? '<section class="ev-kartu"><h3>Bagian ini sedang disiapkan</h3><p class="ev-kecil">Nilaimu tetap tersimpan. Lihat dulu tab Perkembangan Nilai.</p></section>' : '<section class="ev-kartu"><h3>Belum ada yang bisa dinilai</h3><p class="ev-kecil">' + (tunggu ? 'Bagian ini terisi setelah Remedialnya selesai.' : 'Kerjakan satu TO dulu. Setelah Mikrocek dan Remedialnya selesai, hasilnya muncul di sini.') + '</p></section>';
+    const isi = evTab === 'nilai' ? '<section class="ev-kartu"><h3>Perkembangan Nilai</h3><div id="ev-tren"></div></section>' : !to.length ? kosong : evTab === 'mampu' ? evMampu(to) : evTab === 'kuasa' ? evKuasa(to) : evMateri(to, latih);
+    el.innerHTML = '<div class="ev-tab" role="group" aria-label="Bagian Evaluasi Diri">' + EV_TAB.map(function (x) { return '<button type="button" data-ev-tab="' + x[0] + '" aria-pressed="' + (x[0] === evTab) + '"><span class="pjg">' + x[1] + '</span><span class="pdk">' + x[2] + '</span></button>'; }).join('') + '</div>' + tunggu + isi;
+    gambarTren(); gambarAI();
+  }
   function muatEvaluasi() {
-    const t = toTerakhirSelesai();
-    if (!t) { susunEvaluasi(htmlDaftarBelumAda('Belum ada TO yang selesai.')); return; }
-    susunEvaluasi('<p class="muted-kecil"><span class="spinner"></span>Memuat saran...</p>');
-    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
-      hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
-      mikrocekInfo[t.id] = { perlu: !!j.mikrocek_perlu, sudah: !!j.mikrocek_sudah };
-      saranPerTO[t.id] = { sistem: j.saran_sistem || null, ai: j.saran_ai || null };
-      renderEvaluasi(t);
-    }).catch(function (e) {
-      if (e && e.code === 'belum_dirilis') {
-        const waktu = e.rilis_at ? tglWaktu(e.rilis_at) : '';
-        susunEvaluasi('<p>Hasil ' + esc(t.nama) + ' belum keluar.' + (waktu ? ' Saran belajarmu muncul pada ' + esc(waktu) + ' WIB.' : '') + '</p>');
-      } else {
-        susunEvaluasi('<p>Saran belajar belum bisa dimuat. Coba lagi sebentar.</p>' +
-          '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>');
-      }
+    const el = document.getElementById('body-evaluasi');
+    if (statusDaftar !== 'siap') { el.innerHTML = htmlDaftarBelumAda(''); return; }
+    if (!evData) el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat evaluasi...</p>';
+    else gambarEvaluasi();
+    panggilFungsi({ aksi: 'siswa_evaluasi' }).then(function (j) { evData = j; gambarEvaluasi(); }).catch(function (e) {
+      // Server lama menjawab tryout_id_kosong untuk aksi yang belum ia kenal.
+      if (e && (e.code === 'aksi_tidak_dikenal' || e.code === 'tryout_id_kosong')) { evData = { to: [], latih: [], belumSiap: true }; gambarEvaluasi(); return; }
+      if (!evData) el.innerHTML = '<p>Evaluasi belum bisa dimuat. Coba lagi sebentar.</p><button type="button" class="tombol-kedua" data-ev-ulang="1" style="margin-top:10px;">Muat ulang</button>';
     });
   }
+  document.getElementById('body-evaluasi').addEventListener('click', function (e) {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.evTab) { evTab = b.dataset.evTab; gambarEvaluasi(); const k = document.querySelector('[data-ev-tab="' + evTab + '"]'); if (k) k.focus({ preventScroll: true }); }
+    else if (b.dataset.evSemua) { evSemua = !evSemua; gambarEvaluasi(); }
+    else if (b.dataset.evUlang) muatEvaluasi();
+    else if (b.dataset.evAi) bukaAI();
+    else if (b.dataset.evAiForm) { aiForm = true; gambarAI(); const k = document.getElementById('key-ai'); if (k) k.focus(); }
+    else if (b.hasAttribute('data-analisis-ai')) mintaSaranAI(b.getAttribute('data-analisis-ai'));
+  });
 
-  // Satu saran yang bisa langsung dikerjakan untuk tiap penyebab.
-  const LAKUKAN = {
-    'Tidak Tahu Konsep': 'Buka lagi pembahasannya di menu Remedial, lalu pilih satu topik. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
-    'Salah Hitung': 'Tulis setiap langkah di kertas, terutama tanda negatif dan satuan. Hitung ulang sekali sebelum pindah soal.',
-    'Kurang Teliti': 'Garis bawahi apa yang ditanyakan sebelum menghitung, lalu baca pertanyaannya lagi sebelum menjawab.',
-    'Kehabisan Waktu': 'Kalau buntu lebih dari satu menit, lewati dulu. Kerjakan soal yang kamu yakin, baru kembali.',
-  };
-  const WARNA_SEBAB = ['#A94438', '#C8A27A', '#4F7A5C', '#8B9488'];
-  function salahPerTO(h) { return fkUrutkan(h.soal || []).filter(function (s) { return !(s.skor >= 1); }); }
-  function kartuFokus(t) {
-    const h = hasilPerTO[t.id] || {}, soal = h.soal || [], salah = salahPerTO(h), tag = h.mikrocek || {};
-    const kosong = salah.filter(function (s) { return s.dijawab === false; }).length;
-    const urut = TAG_MIKROCEK.map(function (k) { return { nama: k, n: salah.filter(function (s) { return tag[s.id] === k; }).length }; })
-      .filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
-    const nilai = '<p class="ev-atas">' + esc(t.nama) + ': ' + (soal.length - salah.length) + ' dari ' + soal.length + ' benar</p>';
-    if (!salah.length) return '<section class="ev-fokus">' + nilai + '<h3>Semua jawabanmu benar</h3><p>Tidak ada yang perlu diperbaiki di TO ini. Lanjut ke TO berikutnya.</p></section>';
-    if (!urut.length) return '<section class="ev-fokus">' + nilai + '<h3>' + salah.length + ' soal masih salah</h3><p>Mulai dari subtes yang paling banyak salahnya.</p></section>';
-    return '<section class="ev-fokus">' + nilai +
-      '<p class="ev-kecil">Paling sering salah karena</p><h3>' + esc(urut[0].nama) + '</h3><p>' + LAKUKAN[urut[0].nama] + '</p>' +
-      (urut.length > 1 ? '<div class="ev-batang" aria-hidden="true">' + urut.map(function (x, i) { return '<span style="flex:' + x.n + ';background:' + WARNA_SEBAB[i] + '"></span>'; }).join('') + '</div>' : '') +
-      '<ul class="ev-sebab">' + urut.map(function (x, i) { return '<li><i style="background:' + WARNA_SEBAB[i] + '"></i>' + esc(x.nama) + ' <b>' + x.n + '</b></li>'; }).join('') + '</ul>' +
-      (kosong ? '<p class="ev-kecil" style="margin-top:12px;">' + kosong + ' soal kamu kosongkan. Lain kali isi dengan tebakan terbaikmu.</p>' : '') + '</section>';
+  // Analisis AI (bukan di HP). Hasil lengkapnya baru diambil saat dibuka, supaya halaman tetap ringan.
+  let aiBuka = false, aiForm = false;
+  function toUntukAI() { const to = (evData || {}).to || [], id = to.length && to[to.length - 1].id; return daftarTO.find(function (x) { return x.id === id; }); }
+  function bukaAI() {
+    const t = toUntukAI(); if (!t) return;
+    aiBuka = true; gambarAI();
+    panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
+      hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
+      saranPerTO[t.id] = { sistem: j.saran_sistem || null, ai: j.saran_ai || null };
+      gambarAI();
+    }).catch(function () { aiBuka = false; gambarAI(); showToast('Analisis AI belum bisa dibuka. Coba lagi sebentar.'); });
   }
-  function kartuSaranAI(t) {
-    const data = saranPerTO[t.id] || {};
+  function gambarAI() {
+    const el = document.getElementById('ev-ai'), t = el && toUntukAI(); if (!t) return;
+    const data = saranPerTO[t.id];
+    if (!aiBuka) { el.innerHTML = '<div class="ev-ai tutup"><div><h3>Analisis AI</h3><p class="ev-kecil">Opsional, dengan key milikmu sendiri.</p></div><button type="button" class="tombol-kedua" data-ev-ai="1">Buka</button></div>'; return; }
+    if (!data) { el.innerHTML = '<div class="ev-ai"><h3>Analisis AI</h3><p class="muted-kecil"><span class="spinner"></span>Memuat...</p></div>'; return; }
     let simpan = '';
     try { simpan = sessionStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
     const form = '<label class="label-eval" for="key-ai">API key Gemini atau OpenAI</label><input id="key-ai" class="isian-eval" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key" value="' + esc(simpan).replace(/"/g, '&quot;') + '">' +
       '<p class="ev-kecil" style="margin-top:6px;">Belum punya? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil di Google AI Studio</a>. Key tidak dikirim ke server kami.</p>' +
       '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Saya sering terburu-buru di PK."></textarea>' +
       '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">Mulai analisis</button><p class="msg" id="msg-ai"></p>';
-    return '<details class="ev-ai"' + (aiTerbuka ? ' open' : '') + '><summary><span>Analisis AI</span><em>' + (data.ai ? esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) : 'opsional') + '</em></summary><div class="ev-isi">' +
-      (data.ai ? '<div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div><details class="ev-ulang"><summary><span>Analisis ulang</span></summary>' + form + '</details>'
-        : '<p>AI membaca hasilmu, lalu menyusun tiga topik prioritas dan rencana belajar 7 hari.</p>' + form) + '</div></details>';
+    el.innerHTML = '<div class="ev-ai"><h3>Analisis AI</h3>' + (data.ai ? '<p class="ev-kecil">Dibuat ' + esc(tglWaktu(data.ai.dibuat_at).split(',')[0]) + ' untuk ' + esc(t.id) + '</p><div class="isi-ai">' + (window.formatMarkdownLite ? window.formatMarkdownLite(data.ai.isi) : esc(data.ai.isi)) + '</div>' + (aiForm ? form : '<button type="button" class="tombol-kedua" data-ev-ai-form="1">Analisis ulang</button>')
+      : '<p class="ev-kecil">AI membaca hasilmu, lalu menyusun tiga topik prioritas dan rencana belajar 7 hari.</p>' + form) + '</div>';
+    cekGeser();
   }
 
   // Dua grafik: percobaan pertama dan percobaan kedua. Baru digambar kalau sudah ada tiga TO, karena dua titik belum menunjukkan arah.
   const MIN_TREN = 3;
   const TREN = [
-    { kunci: 'skor_pertama', judul: 'Tren percobaan pertama', ket: 'Kemampuanmu saat pertama kali bertemu soalnya. Ini yang paling mirip UTBK.' },
-    { kunci: 'skor_kedua', judul: 'Tren percobaan kedua', ket: 'Nilaimu setelah Remedial, dengan soal yang sama. Kalau masih rendah, materinya belum kamu kuasai.' },
+    { kunci: 'skor_pertama', judul: 'Percobaan pertama', ket: 'Kemampuanmu saat pertama kali bertemu soalnya. Ini yang paling mirip UTBK.' },
+    { kunci: 'skor_kedua', judul: 'Percobaan kedua', ket: 'Nilaimu setelah Remedial, dengan soal yang sama. Kalau masih rendah, materinya belum kamu kuasai.' },
   ];
   const CONTOH_TREN = [{ id: '', skor: { PU: 45, PK: 30, PM: 38 } }, { id: '', skor: { PU: 58, PK: 46, PM: 42 } }, { id: '', skor: { PU: 66, PK: 52, PM: 60 } }, { id: '', skor: { PU: 80, PK: 63, PM: 71 } }];
   function gambarGrafik(titik) {
     const ringkas = window.innerWidth < 700 && titik.length <= 5;   // muat di layar HP tanpa digeser
-    const L = ringkas ? 30 : 44, A = ringkas ? 16 : 24, T = 12, B = 28, W = ringkas ? 330 : 560, H = 200;
+    const L = ringkas ? 30 : 44, A = ringkas ? 16 : 24, T = 12, B = 28, W = ringkas ? 330 : 560, H = ringkas ? 250 : 300;
     const lebar = W - L - A, tinggi = H - T - B;
     const x = function (i) { return L + (lebar * i) / (titik.length - 1); };
     const y = function (v) { return T + tinggi - (tinggi * Math.max(0, Math.min(100, v))) / 100; };
@@ -1797,7 +1851,7 @@
   function kartuTren(x) {
     const titik = daftarTO.filter(function (t) { const s = (statusTO[t.id] || {})[x.kunci]; return s && Object.keys(s).length > 0; })
       .map(function (t) { return { id: t.id, skor: statusTO[t.id][x.kunci] }; });
-    const kepala = '<section class="ev-tren"><h3>' + x.judul + '</h3><p class="ev-kecil">' + x.ket + '</p>';
+    const kepala = '<section class="ev-tren"><h4>' + x.judul + '</h4><p class="ev-kecil">' + x.ket + '</p>';
     if (titik.length < MIN_TREN) return kepala + '<div class="tren-tutup"><div class="tren-buram" aria-hidden="true">' + gambarGrafik(CONTOH_TREN) + '</div><p>Data ditampilkan minimal ' + MIN_TREN + 'x Tryout<small>Kamu baru punya ' + titik.length + '.</small></p></div></section>';
     const baca = titik.map(function (p) { return p.id + ': ' + URUT_SUBTES.map(function (k) { return k + ' ' + (p.skor[k] === undefined ? '-' : p.skor[k]); }).join(', '); }).join('. ');
     return kepala + '<div class="geser" tabindex="0" role="img" aria-label="' + esc(x.judul + '. ' + baca) + '">' + gambarGrafik(titik) + '</div>' +
@@ -1807,27 +1861,6 @@
     const el = document.getElementById('ev-tren');
     if (el) { el.innerHTML = TREN.map(kartuTren).join(''); cekGeser(); }
   }
-  // Kiri: saran untuk TO terakhir. Kanan (di HP: bawah): dua grafik, selalu tampil.
-  function susunEvaluasi(isi) {
-    const el = document.getElementById('body-evaluasi');
-    el.innerHTML = '<div class="ev"><div>' + isi + '</div><div id="ev-tren"></div></div>';
-    gambarTren();
-    return el;
-  }
-
-  function renderEvaluasi(t) {
-    const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
-    if (info.perlu && !info.sudah) {
-      susunEvaluasi('<p>Isi Mikrocek ' + esc(t.nama) + ' dulu. Setelah itu, saran belajarmu muncul di sini.</p>' +
-        '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:10px;">Buka Mikrocek</button>')
-        .querySelector('[data-buka-mikrocek]').addEventListener('click', function () { tampilBagian('mikrocek'); });
-      return;
-    }
-    const el = susunEvaluasi(kartuFokus(t) + (iniHp ? '' : kartuSaranAI(t)));
-    const btnAI = el.querySelector('[data-analisis-ai]');
-    if (btnAI) btnAI.addEventListener('click', function () { mintaSaranAI(btnAI.getAttribute('data-analisis-ai')); });
-  }
-
   // Analisis AI dijalankan dari browser siswa dengan key miliknya sendiri, dan boleh diulang (keputusan 62).
   function mintaSaranAI(tid) {
     const t = daftarTO.filter(function (x) { return x.id === tid; })[0];
@@ -1888,7 +1921,7 @@
         .then(function () { return teks; });
     }).then(function (teks) {
       saranPerTO[t.id] = Object.assign({}, saranPerTO[t.id], { ai: { isi: teks, dibuat_at: new Date().toISOString() } });
-      aiTerbuka = true; renderEvaluasi(t); aiTerbuka = false;
+      aiForm = false; gambarAI();
       showToast('Analisis AI selesai.');
     }).catch(function (err) {
       clearTimeout(batas);
@@ -2455,15 +2488,6 @@
           const nama = nav.getAttribute('data-nav');
           tampilBagian(nama);
           window.scrollTo({ top: 0, behavior: 'smooth' });
-          return;
-        }
-        const item = e.target.closest('[data-toggle-item]');
-        if (item) {
-          const body = item.parentElement.querySelector('.to-body');
-          const buka = !body.classList.toggle('hidden');
-          item.parentElement.classList.toggle('buka', buka);
-          const panel = body.querySelector('.panel-isi');
-          if (buka && panel) renderPanel(panel);
           return;
         }
         const lihat = e.target.closest('[data-lihat-hasil]');
