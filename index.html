@@ -451,6 +451,7 @@
   .fk-bahas { border-top: 1px solid var(--border); padding-top: 14px; }
   .fk-bahas h2 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
   .fk-bahas div { font-size: 15px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+  @media (max-width: 999px) { .fk .fk-hanya-lebar { display: none; } }
   .fk .fk-garis { width: 100%; min-height: 52px; border: 1.5px solid var(--text); border-radius: 10px; font-size: 15px; font-weight: 700; }
   .fk-ingat { background: var(--fk-ingat); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; }
   .fk .fk-isian { width: 100%; min-height: 52px; font-size: 18px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--fk-kotak); color: var(--text); }
@@ -462,6 +463,10 @@
   .fk-panel h2 { font-size: 17px; line-height: 1.3; font-weight: 700; margin-bottom: 8px; }
   .fk-panel p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
   .fk-panel .fk-arahan { display: none; }
+  /* HP dan tablet: sebelum pembahasan dibaca, tombol penyebab diganti petunjuk dan tombol yang membuka pembahasannya.
+     Dulu keempat tombolnya tampil mati tanpa penjelasan, dan "Lihat pembahasan" ada di luar layar. */
+  .fk-panel .fk-arahan.dulu { display: block; }
+  @media (max-width: 999px) { .fk-arahan.dulu ~ .fk-sebab { display: none; } .fk-arahan.dulu + .fk-utama { margin-bottom: 6px; } }
   .fk-sebab { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .fk .fk-sebab button { min-height: 60px; border-radius: 10px; background: #F4ECE1; color: #1F3D2B; text-align: left; padding: 8px 11px; display: flex; align-items: center; gap: 10px; line-height: 1.3; }
   .fk .fk-sebab button:disabled { background: #35523F; color: #CFC9BA; }
@@ -2235,7 +2240,7 @@
     const terbuka = baca || benar || fk.bahas || !!fk.tag[s.id];
     const isi = fkJudulSoal(s, benar ? 'Benar' : kosong ? 'Tidak dijawab' : 'Salah', benar) + fkTeks(s) +
       '<div class="fk-pilihan">' + fkJawaban(s) + '</div>' +
-      (terbuka ? fkBahas(s.pembahasan) : '<button type="button" class="fk-garis" data-fk="bahas">Lihat pembahasan</button>');
+      (terbuka ? fkBahas(s.pembahasan) : '<button type="button" class="fk-garis fk-hanya-lebar" data-fk="bahas">Lihat pembahasan</button>');
     const urung = fk.akhir
       ? '<div class="fk-urung"><span>' + esc(fk.akhir.id) + ' ditandai ' + esc(SEBAB[fk.akhir.tag].nama.toLowerCase()) + '</span><button type="button" data-fk="urung">Urungkan</button></div>' : '';
     let panel;
@@ -2253,7 +2258,8 @@
     } else {
       const pilihan = kosong ? ['Kehabisan Waktu', 'Tidak Tahu Konsep', 'Kurang Teliti'] : TAG_MIKROCEK;
       panel = '<h2>' + (kosong ? 'Kenapa tidak dijawab?' : 'Kenapa salah?') + '</h2>' +
-        '<p class="fk-arahan">' + (terbuka ? 'Klik satu, atau tekan angkanya di keyboard. Soal berikutnya langsung terbuka.' : 'Baca pembahasannya dulu, lalu pilih penyebabnya.') + '</p>' +
+        '<p class="fk-arahan' + (terbuka ? '' : ' dulu') + '">' + (terbuka ? 'Klik satu, atau tekan angkanya di keyboard. Soal berikutnya langsung terbuka.' : 'Baca pembahasannya dulu, lalu pilih penyebabnya.') + '</p>' +
+        (terbuka ? '' : '<button type="button" class="fk-utama fk-hanya-hp" data-fk="bahas">Lihat pembahasan</button>') +
         '<div class="fk-sebab' + (kosong ? ' tiga' : '') + '">' + pilihan.map(function (tg, n) {
           return '<button type="button" data-fk="tag" data-tag="' + esc(tg) + '" aria-pressed="' + (fk.tag[s.id] === tg) + '"' + (terbuka ? '' : ' disabled') + '><span><b>' + SEBAB[tg].nama + '</b><small>' +
             (kosong ? SEBAB[tg].kosong : SEBAB[tg].ket) + '</small></span><i>' + (n + 1) + '</i></button>';
