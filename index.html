@@ -247,6 +247,7 @@
   .ev-lapis { display: grid; gap: 12px; margin-top: 16px; } .ev-baris { display: flex; align-items: center; gap: 12px; } .ev-baris > b { flex: 0 0 48px; font-size: 15px; font-weight: 600; } .ev-baris > div { flex: 1 1 auto; display: flex; gap: 2px; height: 52px; border-radius: 4px; overflow: hidden; } .ev-baris span { min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
   .m-kuat { background: var(--m-kuat); color: #F4ECE1; } .m-hampir { background: var(--m-hampir); color: #FFFFFF; } .m-hati { background: var(--m-hati); color: #1F3D2B; } .m-pelajari { background: var(--m-pelajari); color: #1F3D2B; } html.dark .m-kuat, html.dark .m-hampir { color: #16291E; } html.dark .m-hati { color: #0F1F16; } html.dark .m-pelajari { color: #F4ECE1; }
   .ev-arti { display: grid; gap: 12px 28px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); } .ev-arti > div { display: flex; gap: 10px; } .ev-arti i { flex: 0 0 18px; height: 18px; margin-top: 3px; border: 1px solid #9DBBA5; border-radius: 4px; box-sizing: border-box; } #body-evaluasi .ev-arti p { font-size: 14.5px; line-height: 1.45; color: var(--muted); } .ev-arti b { display: block; font-size: 15.5px; color: var(--text); }
+  .ev-sulit { margin-top: 6px !important; } #ev-tren > .ev-sulit { grid-column: 1 / -1; margin: 0 !important; }
   #ev-tren { display: grid; gap: 26px; margin-top: 14px; align-items: end; } .ev-tren > h4 + div { margin-top: 10px; } #ev-tren > * { min-width: 0; } .ev-tren > .ev-kecil { margin-bottom: 12px; }
   .ev-ai { margin-top: 16px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; } .ev-ai.tutup { display: flex; align-items: center; justify-content: space-between; gap: 14px; } #body-evaluasi .ev-ai h3 { font-size: 17px; } body .ev-ai .tombol-kedua { width: auto; margin: 10px 0 0; } body .ev-ai.tutup .tombol-kedua { margin: 0; }
   @media (max-width: 699px) { .ev-tab { grid-template-columns: .8fr 1.2fr 1.25fr .7fr; gap: 2px; padding: 4px; border: 1.5px solid var(--border); border-radius: 12px; } body .ev-tab button { min-height: 46px; padding: 0; border: 0; border-radius: 9px; font-size: 13px; } .ev-tab .pjg { display: none; } .ev-tab .pdk { display: inline; } .ev-kel { gap: 7px; } body .ev-kel button { min-height: 50px; padding: 0 4px; font-size: 15px; } .ev-kel .pjg { display: none; } .ev-kel .pdk { display: inline; } .ev-tiang { height: 110px; gap: 6px; } .ev-sumbu { gap: 6px; } .ev-sumbu span { font-size: 12px; } .ev-baris { gap: 8px; } .ev-baris > b { flex-basis: 42px; font-size: 14px; } .ev-baris > div { height: 42px; } .ev-baris span { font-size: 13px; } }
@@ -1747,7 +1748,7 @@
   const EV_MODEL = [['kuat', 'Sudah kuat', 'Benar, dan waktunya wajar.'], ['hampir', 'Hampir bisa', 'Benar tapi lama, atau baru bisa saat Remedial.'], ['hati', 'Kurang hati-hati', 'Dijawab cepat dan salah, padahal bisa.'], ['pelajari', 'Perlu dipelajari', 'Masih salah saat Remedial.']];
   const EV_LATIHAN = {
     teliti: 'Garis bawahi apa yang ditanyakan sebelum menghitung, lalu baca pertanyaannya lagi sebelum menjawab.',
-    konsep: 'Pilih satu materi dari daftar. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
+    konsep: 'Tulis rangkuman materinya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
     hitung: 'Tulis setiap langkah di kertas, terutama tanda minus dan satuan. Hitung ulang sekali sebelum pindah soal.',
     waktu: 'Kalau buntu lebih dari satu menit, lewati dulu. Kerjakan soal yang kamu yakin, baru kembali.',
   };
@@ -1757,19 +1758,36 @@
   function evNilai(t, k) { const n = t.benar + (t.kendala[k] || 0); return n >= EV_MIN_SOAL ? Math.round(100 * t.benar / n) : null; }
   function evKurang(to) { return to.some(function (t) { return EV_MAMPU.some(function (m) { return evNilai(t, m.k) === null; }); }) ? ' Tanda - berarti soalnya belum cukup untuk dinilai.' : ''; }
   function evGabung(a) { return a.length < 2 ? a.join('') : a.length === 2 ? a.join(' dan ') : a.slice(0, -1).join(', ') + ', dan ' + a[a.length - 1]; }
-  function evTerendah(t) { return EV_MAMPU.map(function (m) { return { m: m, v: evNilai(t, m.k) }; }).filter(function (x) { return x.v !== null; }).sort(function (a, b) { return a.v - b.v; })[0]; }
-  function evKesimpulan(to) {
-    const kini = to[to.length - 1], lalu = to[to.length - 2], rendah = evTerendah(kini), isi = function (j, p) { return '<section class="ev-simpul"><h3>' + j + '</h3>' + p.filter(Boolean).map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</section>'; };
+  // Membandingkan TO awal dengan TO akhir, mulai TO ketiga, dari hasil yang sudah disetarakan tingkat kesulitannya di server.
+  // Batas 12 poin dari hitungan siswa tiruan (dokumen Riset evaluasi siswa). "Turun" sengaja tidak pernah disebut.
+  const EV_BATAS_NAIK = 12;
+  function evMembaik(to) {
+    const v = to.map(function (t) { return (statusTO[t.id] || {}).setara; });
+    if (v.length < 3 || v.some(function (x) { return typeof x !== 'number'; })) return false;
+    const h = Math.floor(v.length / 2), rata = function (a) { return a.reduce(function (p, q) { return p + q; }, 0) / a.length; };
+    return rata(v.slice(-h)) - rata(v.slice(0, h)) >= EV_BATAS_NAIK;
+  }
+  // Penyebab salah dijumlah dari semua TO. Selisih 2 soal atau kurang dianggap seri, jadi dua-duanya disebut.
+  function evPenyebab(to) {
+    const n = EV_MAMPU.map(function (m) { return { m: m, n: to.reduce(function (p, t) { return p + ((t.kendala || {})[m.k] || 0); }, 0) }; }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    return n.length > 1 && n[0].n - n[1].n <= 2 ? n.slice(0, 2) : n.slice(0, 1);
+  }
+  function evKesimpulan(to, latih) {
+    const kini = to[to.length - 1], sebab = evPenyebab(to), isi = function (j, p) { return '<section class="ev-simpul"><h3>' + j + '</h3>' + p.filter(Boolean).map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</section>'; };
     if (kini.benar === kini.total) return isi('Semua jawabanmu benar', ['Pertahankan cara belajarmu, lalu lanjut ke TO berikutnya.']);
-    const berikut = rendah ? 'Latihan berikutnya: ' + rendah.m.nama.toLowerCase() + '. Itu yang paling rendah sekarang.' : '';
-    if (!lalu) return isi(rendah ? 'Mulai dari ' + rendah.m.nama.toLowerCase() : 'Mulai dari materinya', [rendah ? 'Di ' + esc(kini.nama) + ', itu yang paling sering membuat soalmu meleset.' : '', rendah ? EV_LATIHAN[rendah.m.k] : EV_LATIHAN.konsep]);
-    const beda = EV_MAMPU.map(function (m) { const a = evNilai(lalu, m.k), b = evNilai(kini, m.k); return { m: m, d: a === null || b === null ? 0 : b - a }; }).sort(function (a, b) { return b.d - a.d; });
-    const naik = beda[0], turun = beda[3];
-    // Perubahan di bawah 6 poin dianggap belum berubah, karena bisa saja kebetulan.
-    if (naik.d >= 6) return isi(naik.m.milik + ' membaik', [
-      (kini.kendala[naik.m.k] < lalu.kendala[naik.m.k] ? 'Soal yang meleset karena ' + naik.m.sebab + ' makin sedikit.' : 'Soal yang kamu jawab benar makin banyak.') + (kini.model.kuat > lalu.model.kuat ? ' Soal yang sudah kuat juga makin banyak.' : ''), berikut]);
-    if (turun.d <= -6) return isi(turun.m.milik + ' perlu dijaga', ['Di ' + esc(kini.nama) + ' lebih banyak soal yang meleset karena ' + turun.m.sebab + ' daripada di ' + esc(lalu.nama) + '. Ini bisa dilatih lagi.', EV_LATIHAN[turun.m.k]]);
-    return isi('Hasilmu masih sama', ['Kemampuanmu di ' + esc(kini.nama) + ' hampir sama dengan ' + esc(lalu.nama) + '.', berikut]);
+    const sama = function (f) { return sebab.map(function (x) { return x.m[f].toLowerCase(); }).join(' dan '); };
+    const kenapa = sebab.length ? 'Soalmu paling sering meleset karena ' + sama('sebab') + '.' : '', caranya = sebab.length ? EV_LATIHAN[sebab[0].m.k] : '';
+    const satu = ['pelajari', 'cepat', 'ulang'].map(function (g) { return evPenting(latih, to, g)[0]; }).filter(function (x) { return x && x.kemampuan && !/^(Belum ditandai|Materi lain)$/.test(x.kemampuan); })[0];
+    const langkah = satu ? 'Sebelum TO berikutnya, pelajari dulu <b>' + esc(satu.kemampuan.charAt(0).toLowerCase() + satu.kemampuan.slice(1)) + '</b>.' : '';
+    if (to.length < 3) return isi(sebab.length ? 'Mulai dari ' + sama('nama') : 'Mulai dari materinya', [kenapa, caranya, langkah]);
+    if (evMembaik(to)) return isi('Kemampuanmu membaik', ['Dibandingkan TO awal, soal yang kamu jawab benar makin banyak.', (kenapa + ' ' + caranya).trim(), langkah]);
+    return isi('Belum terlihat perubahan yang jelas', ['Ini wajar, kemampuan biasanya baru terlihat berubah setelah beberapa TO.', (kenapa + ' ' + caranya).trim(), langkah]);
+  }
+  // TO yang soal sulitnya jauh lebih banyak membuat grafik turun walaupun kemampuannya tetap, jadi siswa perlu diberi tahu.
+  function evSulit(id) {
+    const a = id.map(function (x) { return { id: x, v: (statusTO[x] || {}).sulit }; }).filter(function (x) { return typeof x.v === 'number'; });
+    const min = Math.min.apply(null, a.map(function (x) { return x.v; })), b = a.filter(function (x) { return x.v >= min + 20; }).map(function (x) { return x.id; });
+    return b.length ? '<p class="ev-kecil ev-sulit">' + esc(evGabung(b)) + ' berisi lebih banyak soal sulit, jadi wajar kalau hasilnya lebih rendah.</p>' : '';
   }
   // Evaluasi Materi: tiga kelompok dari semua TO, masing-masing paling banyak 5 materi (permintaan pemilik, 2 Jan 2027).
   const EV_KEL = [
@@ -1779,12 +1797,13 @@
   ];
   const EV_BARIS = 5;
   function evKelompok(x) { return x.model === 'pelajari' ? 'pelajari' : x.lambat ? 'cepat' : 'ulang'; }
-  // Yang penting: salah di paling banyak TO, lalu di TO terbaru, lalu paling banyak soalnya. Materi yang sudah benar di TO berikutnya tidak dikirim server.
+  // Yang penting: belum pernah benar lagi, lalu salah di paling banyak TO, lalu di TO terbaru, lalu paling banyak soalnya.
+  // Materi yang 2 soalnya sudah benar di TO berikutnya tidak dikirim server.
   function evPenting(latih, to, g) {
     const ke = {}; to.forEach(function (t, i) { ke[t.id] = i; });
     const akhir = function (x) { return Math.max.apply(null, x.to.map(function (id) { return ke[id] === undefined ? -1 : ke[id]; })); };
     return latih.filter(function (x) { return evKelompok(x) === g; }).map(function (x, i) { return { x: x, i: i }; })
-      .sort(function (a, b) { return b.x.to.length - a.x.to.length || akhir(b.x) - akhir(a.x) || (b.x.soal || 1) - (a.x.soal || 1) || a.i - b.i; })
+      .sort(function (a, b) { return (a.x.sudah || 0) - (b.x.sudah || 0) || b.x.to.length - a.x.to.length || akhir(b.x) - akhir(a.x) || (b.x.soal || 1) - (a.x.soal || 1) || a.i - b.i; })
       .slice(0, EV_BARIS).map(function (y) { return y.x; });
   }
   function evMateri(to, latih) {
@@ -1795,7 +1814,7 @@
       }).join('') + '</div><p class="ev-artinya">' + g[3] + '</p>' + evPenting(latih, to, g[0]).map(function (x) {
         return '<div class="ev-latih"><h4>' + esc(x.tujuan) + '</h4>' + (x.saran ? '<p>' + esc(x.saran) + '</p>' : '') + (x.to.length > 1 ? '<p class="ev-pernah">Salah di ' + esc(evGabung(x.to)) + '</p>' : '') + '</div>';
       }).join('') + '</section>';
-    return daftar + '<div class="ev-akhir">' + evKesimpulan(to) + (iniHp ? '' : '<div id="ev-ai"></div>') + '</div>';
+    return daftar + '<div class="ev-akhir">' + evKesimpulan(to, latih) + (iniHp ? '' : '<div id="ev-ai"></div>') + '</div>';
   }
   function evBatang(t) {
     return t.map(function (x, i) { return '<div class="' + (i === t.length - 1 ? 'kini' : '') + '"><em>' + (x.v === null ? '-' : x.v + '%') + '</em><i style="height:' + (x.v || 0) + '%"></i></div>'; }).join('');
@@ -1805,7 +1824,7 @@
   function evMampu(to) {
     if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].nama) + '. Makin panjang makin baik.' + evKurang(to) + '</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
     const p = evPotong(to);
-    return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + evKurang(p) + '</p><div class="ev-empat">' + EV_MAMPU.map(function (m) {
+    return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + evKurang(p) + '</p>' + evSulit(p.map(function (x) { return x.id; })) + '<div class="ev-empat">' + EV_MAMPU.map(function (m) {
       const t = p.map(function (x) { return { id: x.id, v: evNilai(x, m.k) }; });
       return '<div role="img" aria-label="' + esc(m.nama + '. ' + t.map(function (x) { return x.id + ' ' + (x.v === null ? 'tidak ada' : x.v + ' persen'); }).join(', ')) + '"><h4>' + m.nama + '</h4><div class="ev-tiang">' + evBatang(t) + '</div><div class="ev-sumbu">' + t.map(function (x) { return '<span>' + esc(x.id) + '</span>'; }).join('') + '</div></div>';
     }).join('') + '</div></section>';
@@ -1818,7 +1837,7 @@
     return a.map(function (y) { return y.b; });
   }
   function evKuasa(to) {
-    return '<section class="ev-kartu"><h3>Tingkat Penguasaan</h3><p class="ev-kecil">Dari ' + to[to.length - 1].total + ' soal di tiap TO. Makin panjang bagian hijau tua, makin kuat.' + evTerakhir(to) + '</p><div class="ev-lapis">' + evPotong(to).map(function (x) {
+    return '<section class="ev-kartu"><h3>Tingkat Penguasaan</h3><p class="ev-kecil">Dari ' + to[to.length - 1].total + ' soal di tiap TO. Makin panjang bagian hijau tua, makin kuat.' + evTerakhir(to) + '</p>' + evSulit(evPotong(to).map(function (x) { return x.id; })) + '<div class="ev-lapis">' + evPotong(to).map(function (x) {
       const p = evPersen(x);
       return '<div class="ev-baris" role="img" aria-label="' + esc(x.id + ': ' + EV_MODEL.map(function (m, i) { return m[1] + ' ' + p[i] + ' persen'; }).join(', ')) + '"><b>' + esc(x.id) + '</b><div>' + EV_MODEL.map(function (m, i) { return p[i] ? '<span class="m-' + m[0] + '" style="flex:' + p[i] + ' 1 0">' + (p[i] >= (window.innerWidth < 700 ? 11 : 6) ? p[i] + '%' : '') + '</span>' : ''; }).join('') + '</div></div>';
     }).join('') + '</div><div class="ev-arti">' + EV_MODEL.map(function (m) { return '<div><i class="m-' + m[0] + '"></i><p><b>' + m[1] + '</b>' + m[2] + '</p></div>'; }).join('') + '</div></section>';
@@ -1924,7 +1943,11 @@
   }
   function gambarTren() {
     const el = document.getElementById('ev-tren');
-    if (el) { el.innerHTML = TREN.map(kartuTren).join(''); cekGeser(); }
+    if (!el) return;
+    // Catatan soal sulit hanya kalau grafik percobaan pertamanya memang sudah tampil.
+    const id = daftarTO.filter(function (t) { return Object.keys((statusTO[t.id] || {}).skor_pertama || {}).length > 0; }).map(function (t) { return t.id; });
+    el.innerHTML = (id.length >= MIN_TREN ? evSulit(id) : '') + TREN.map(kartuTren).join('');
+    cekGeser();
   }
   // Analisis AI dijalankan dari browser siswa dengan key miliknya sendiri, dan boleh diulang (keputusan 62).
   function mintaSaranAI(tid) {
