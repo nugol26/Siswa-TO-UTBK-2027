@@ -250,8 +250,9 @@
   .ev .ev-ulang { margin-top: 10px; } .ev details.ev-ulang:last-of-type { border-bottom: 0; } .ev .ev-ulang summary { min-height: 48px; font-size: 15px; } .ev-isi a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
   body .ev-lagi { width: auto; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .ev-isi.semua .ev-lagi { display: none; }
+  .ev-isi:has(.ev-lagi-ulang):not(.semua) .pelajari button:nth-child(n+7) { display: none; }
   @media (max-width: 699px) { .ev-isi:has(.ev-lagi):not(.semua) .ev-topik:nth-child(n+6) { display: none; } }
-  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } .ev-lagi { display: none; } }
+  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } .ev-lagi:not(.ev-lagi-ulang) { display: none; } }
   /* HP mendatar: menu bawah ditipiskan supaya isi halaman lebih banyak terlihat */
   @media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
     html body .nav-bawah { padding: 3px 12px calc(3px + env(safe-area-inset-bottom)); } html body .nav-bawah button { flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; } html body .nav-bawah svg { width: 20px; height: 20px; }
@@ -1734,7 +1735,9 @@
     const h = hasilPerTO[t.id] || {}, salah = salahPerTO(h), tag = h.mikrocek || {}, c = h.remedial || {};
     if (!salah.length) return '';
     const lipat = function (judul, jumlah, isi, buka) { return '<details name="ev-belajar"' + (buka ? ' open' : '') + '><summary><span>' + judul + '</span><em>' + jumlah + ' soal</em></summary><div class="ev-isi">' + isi + '</div></details>'; };
-    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }) : [];
+    // Yang paling mudah dulu, dan hanya 6 yang langsung tampil supaya tidak jadi deretan panjang.
+    const URUT_TINGKAT = { mudah: 0, sedang: 1, sulit: 2 }, tk = function (s) { return s.tingkat in URUT_TINGKAT ? URUT_TINGKAT[s.tingkat] : 1; };
+    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }).sort(function (a, b) { return tk(a) - tk(b); }) : [];
     const perSubtes = URUT_SUBTES.map(function (k) {
       const topik = [];
       salah.filter(function (s) { return s.subtes === k; }).forEach(function (s) {
@@ -1749,7 +1752,7 @@
       }).join('') + (topik.length > 6 ? '<button type="button" class="ev-lagi">Lihat ' + (topik.length - 5) + ' topik lagi</button>' : ''));
     }).join('');
     return '<section class="ev-belajar"><h3>Yang perlu dipelajari</h3>' +
-      (ulang.length ? lipat('Masih salah di Remedial', ulang.length, '<p>Dua kali dicoba dan belum benar. Dahulukan ini.</p><div class="pelajari">' + ulang.map(function (s) { return '<button type="button" data-pelajari="' + esc(s.id) + '" aria-label="' + esc(s.id + ', ' + namaTopik(s)) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>', true) : '') +
+      (ulang.length ? lipat('Masih salah di Remedial', ulang.length, '<p>Dua kali dicoba dan belum benar.' + (ulang.length > 7 ? ' Mulai dari 6 soal ini.' : ' Dahulukan ini.') + '</p><div class="pelajari">' + ulang.map(function (s) { return '<button type="button" data-pelajari="' + esc(s.id) + '" aria-label="' + esc(s.id + ', ' + namaTopik(s)) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>' + (ulang.length > 7 ? '<button type="button" class="ev-lagi ev-lagi-ulang">Lihat ' + (ulang.length - 6) + ' soal lagi</button>' : ''), true) : '') +
       perSubtes + '</section>';
   }
 
