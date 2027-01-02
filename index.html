@@ -1502,9 +1502,9 @@
     const urut = baris.slice().sort(function (a, b) { return b.akhir - a.akhir; });
     const kuat = urut[0], lemah = urut[urut.length - 1];
     if (kuat.akhir === lemah.akhir) return '';
-    const selisih = kuat.akhir - lemah.akhir;
-    return esc(kuat.nama) + ' jadi kekuatanmu. Yang paling perlu dibenahi adalah <strong>' +
-      esc(lemah.nama) + '</strong>, tertinggal ' + selisih + ' poin dari subtes terkuatmu.';
+    // "Kekuatan" hanya disebut kalau subtes terbaiknya memang sudah Cukup (70%).
+    return (kuat.akhir >= 70 ? esc(kuat.nama) + ' jadi kekuatanmu. ' : 'Nilai tertinggimu di ' + esc(kuat.nama) + '. ') +
+      'Yang paling perlu dibenahi adalah <strong>' + esc(lemah.nama) + '</strong>.';
   }
   function barisSkor(baris, pertama) {
     return baris.map(function (s) {
@@ -1534,7 +1534,7 @@
     const salah = baris.reduce(function (a, s) { return a + s.salah; }, 0);
     const kosong = baris.reduce(function (a, s) { return a + s.kosong; }, 0);
     const total = baris.reduce(function (a, s) { return a + s.total; }, 0);
-    return '<p class="muted-kecil">' + benar + ' benar, ' + salah + ' salah, ' + kosong + ' kosong dari ' + total + ' soal.</p>';
+    return '<p class="muted-kecil">' + benar + ' benar, ' + salah + ' salah, ' + kosong + ' kosong dari ' + total + ' soal. Persen bisa berbeda dari jumlah benar, karena soal sulit bernilai lebih besar.</p>';
   }
   function renderHasilTO(h, tid) {
     const baris = hitungSubtes(h);
@@ -1563,7 +1563,7 @@
       '<div style="margin-top:10px;">' + rincianRingkas(baris) + '</div>' +
       '<button type="button" class="tombol-kedua" data-rincian="' + esc(tid) + '" style="margin-top:14px;">Lihat Rincian Nilai</button></div>' +
       '<div class="rincian-nilai hidden" id="rincian-' + esc(tid) + '">' + tabelRincian(baris) +
-      '<p class="muted-kecil" style="margin-top:12px;font-size:13px;line-height:1.5;">Celah putih pada batang menandai ambang 70%, batas Cukup.' + (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + ' ' + esc(SUBTES_LAIN) + ' Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p></div>' +
+      '<p class="muted-kecil" style="margin-top:12px;font-size:13px;line-height:1.5;">Garis kecil pada batang menandai 70%, batas Cukup.' + (pertama ? ' Angka kecil di kiri skor adalah selisih dari percobaan pertama.' : '') + ' ' + esc(SUBTES_LAIN) + ' Skor ini hitungan dari simulasi, bukan prediksi nilai UTBK.</p></div>' +
       '</div>';
   }
 
@@ -1837,7 +1837,7 @@
     return a.map(function (y) { return y.b; });
   }
   function evKuasa(to) {
-    return '<section class="ev-kartu"><h3>Tingkat Penguasaan</h3><p class="ev-kecil">Dari ' + to[to.length - 1].total + ' soal di tiap TO. Makin panjang bagian hijau tua, makin kuat.' + evTerakhir(to) + '</p>' + evSulit(evPotong(to).map(function (x) { return x.id; })) + '<div class="ev-lapis">' + evPotong(to).map(function (x) {
+    return '<section class="ev-kartu"><h3>Tingkat Penguasaan</h3><p class="ev-kecil">Dari ' + to[to.length - 1].total + ' soal di tiap TO. Makin panjang bagian "Sudah kuat", makin baik.' + evTerakhir(to) + '</p>' + evSulit(evPotong(to).map(function (x) { return x.id; })) + '<div class="ev-lapis">' + evPotong(to).map(function (x) {
       const p = evPersen(x);
       return '<div class="ev-baris" role="img" aria-label="' + esc(x.id + ': ' + EV_MODEL.map(function (m, i) { return m[1] + ' ' + p[i] + ' persen'; }).join(', ')) + '"><b>' + esc(x.id) + '</b><div>' + EV_MODEL.map(function (m, i) { return p[i] ? '<span class="m-' + m[0] + '" style="flex:' + p[i] + ' 1 0">' + (p[i] >= (window.innerWidth < 700 ? 11 : 6) ? p[i] + '%' : '') + '</span>' : ''; }).join('') + '</div></div>';
     }).join('') + '</div><div class="ev-arti">' + EV_MODEL.map(function (m) { return '<div><i class="m-' + m[0] + '"></i><p><b>' + m[1] + '</b>' + m[2] + '</p></div>'; }).join('') + '</div></section>';
@@ -1936,7 +1936,7 @@
     const titik = daftarTO.filter(function (t) { const s = (statusTO[t.id] || {})[x.kunci]; return s && Object.keys(s).length > 0; })
       .map(function (t) { return { id: t.id, skor: statusTO[t.id][x.kunci] }; });
     const kepala = '<section class="ev-tren"><h4>' + x.judul + '</h4>' + (x.ket ? '<p class="ev-kecil">' + x.ket + '</p>' : '');
-    if (titik.length < MIN_TREN) return kepala + '<div class="tren-tutup"><div class="tren-buram" aria-hidden="true">' + gambarGrafik(CONTOH_TREN) + '</div><p>Data ditampilkan minimal ' + MIN_TREN + 'x Tryout<small>Kamu baru punya ' + titik.length + '.</small></p></div></section>';
+    if (titik.length < MIN_TREN) return kepala + '<div class="tren-tutup"><div class="tren-buram" aria-hidden="true">' + gambarGrafik(CONTOH_TREN) + '</div><p>Data ditampilkan minimal ' + MIN_TREN + 'x Tryout<small>' + (titik.length ? 'Kamu baru mengerjakan ' + titik.length + ' TO.' : 'Belum ada nilainya.') + '</small></p></div></section>';
     const baca = titik.map(function (p) { return p.id + ': ' + URUT_SUBTES.map(function (k) { return k + ' ' + (p.skor[k] === undefined ? '-' : p.skor[k]); }).join(', '); }).join('. ');
     return kepala + '<div class="geser" tabindex="0" role="img" aria-label="' + esc(x.judul + '. ' + baca) + '">' + gambarGrafik(titik) + '</div>' +
       '<div class="legenda">' + URUT_SUBTES.map(function (k) { return '<span class="legenda-item"><span class="titik tren-' + k + '"></span>' + esc(NAMA_SUBTES[k]) + '</span>'; }).join('') + '</div></section>';
@@ -2259,7 +2259,7 @@
       .sort(function (a, b) { return b.isi.length - a.isi.length; });
     const maks = kel[0].isi.length || 1;
     return fkKepala('Mikrocek ' + fk.t.id, wajib.length + ' dari ' + wajib.length + ' ditandai', 100, false) +
-      '<div class="fk-badan fk-ringkas"><div class="fk-akhir"><p>' + wajib.length + ' soal sudah ditandai. Paling sering karena</p><h1>' + SEBAB[kel[0].tg].nama + '</h1>' +
+      '<div class="fk-badan fk-ringkas"><div class="fk-akhir"><p>' + wajib.length + ' soal sudah ditandai. Paling sering karena</p><h1>' + SEBAB[kel[0].tg].nama + (kel[1].isi.length === kel[0].isi.length ? ' dan ' + SEBAB[kel[1].tg].nama.toLowerCase() : '') + '</h1>' +
       kel.filter(function (k) { return k.isi.length; }).map(function (k, n) {
         return '<div class="fk-kel"><div class="fk-kel-atas"><span>' + SEBAB[k.tg].nama + '</span><b>' + k.isi.length + '</b></div>' +
           '<div class="fk-kel-jalur"><div style="width:' + Math.round(k.isi.length / maks * 100) + '%;background:' + (n ? '#C8A27A' : '#A94438') + '"></div></div>' +
