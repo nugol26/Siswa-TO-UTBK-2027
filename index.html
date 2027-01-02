@@ -108,12 +108,8 @@
   .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--side-aktif); color: #1F3D2B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
   .profil-nama { color: #F4ECE1; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .edit-link { display: inline; width: auto; margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--side-aktif); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }
-  .form-nama { margin: 6px 8px 12px; display: grid; gap: 8px; }
-  .form-nama input { padding: 9px 10px; font-size: 14px; border-radius: 10px; }
-  .form-nama button { width: 100%; margin: 0; padding: 9px 10px; border: 0; border-radius: 10px; background: var(--side-aktif); color: #1F3D2B; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
-  .info-nama { font-size: 12px; color: var(--side-text); padding: 0 8px; }
-  .info-nama.err { color: #FDA4AF; }
-
+  .kenalan { min-height: 100dvh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  dialog.tahan.data-diri { text-align: left; } .kenalan .msg:empty { display: none; } dialog.tahan.data-diri h2 { margin-bottom: 16px; } .data-diri dl { margin: 18px 0 20px; } .data-diri dt { font-size: 14px; color: var(--muted); } .data-diri dd { margin: 1px 0 12px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; } .data-diri .label-eval { font-size: 14px; font-weight: 600; } .data-diri .isian-eval { box-sizing: border-box; min-height: 48px; margin: 0; font-size: 16px; } dialog.tahan.data-diri .galat { margin: 0 0 10px; font-size: 15px; color: #A94438; } .data-diri .galat:empty { display: none; } html.dark dialog.data-diri .galat { color: #E8A79B; } .sapaan .muted:empty, .hp-kepala small:empty { display: none; }
   .nav { display: grid; gap: 6px; margin-top: 8px; }
   .nav-btn { width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 12px; background: transparent; color: var(--side-text); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
   .nav-btn:hover { background: rgba(244, 236, 225, 0.08); }
@@ -329,11 +325,9 @@
     body.akun-buka .sidebar { display: block; }
     .sidebar .nav { display: none; }
     .profil { padding: 0; }
-    .form-nama { margin: 12px 0 4px; } .form-nama input { font-size: 16px; min-height: 46px; } .form-nama button { min-height: 46px; font-size: 15px; }
     .edit-link { min-height: 40px; font-size: 14px; }
     .akun-hp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     body .akun-hp button { width: auto; margin: 0; min-height: 46px; padding: 0 12px; border: 1.5px solid rgba(244, 236, 225, .35); border-radius: 10px; background: transparent; color: #F4ECE1; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .akun-hp p { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.5; color: var(--side-text); }
     .hp-kepala { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; color: var(--text); }
     .hp-kepala > span:nth-child(2) { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
     .hp-kepala b { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -613,7 +607,7 @@
 <div class="shell hidden" id="app-shell">
   <div class="hp-kepala">
     <div class="avatar" id="hp-avatar" aria-hidden="true"></div>
-    <span><b id="hp-nama"></b><small id="hp-nomor"></small></span>
+    <span><b id="hp-nama"></b><small id="hp-habis"></small></span>
     <button type="button" id="btn-akun" aria-expanded="false" aria-controls="panel-akun">Akun</button>
   </div>
 
@@ -626,13 +620,7 @@
         <button type="button" class="edit-link" id="btn-edit-data">Edit Data</button>
       </div>
     </div>
-    <form id="form-nama" class="form-nama hidden">
-      <input id="input-nama" type="text" maxlength="30" placeholder="Nama panggilan" aria-label="Nama panggilan">
-      <button type="submit">Simpan</button>
-    </form>
-    <p class="info-nama hidden" id="info-nama"></p>
     <div class="akun-hp">
-      <p id="hp-info"></p>
       <button type="button" id="hp-tema">Ganti tema</button>
       <button type="button" id="hp-keluar">Keluar</button>
     </div>
@@ -668,9 +656,8 @@
       </div>
     </div>
     <div class="sapaan">
-      <h1>Welcome Back, <span id="welcome-nama"></span></h1>
-      <p class="muted" id="welcome-email"></p>
-      <p class="muted-kecil" id="welcome-peserta" style="margin-top:2px;"></p>
+      <h1>Welcome Back<span id="welcome-nama"></span></h1>
+      <p class="muted" id="welcome-habis"></p>
     </div>
 
     <!-- Daftar TO: selalu tampil -->
@@ -726,6 +713,28 @@
 </div>
 
 <!-- Mikrocek dan Remedial: layar penuh, satu soal per layar -->
+<!-- Kenalan: muncul sekali setelah masuk, selama nama panggilan belum diisi -->
+<div class="kenalan hidden" id="kenalan">
+  <form class="card" id="form-kenalan">
+    <h1>Biar kita kenal lebih dekat</h1>
+    <p>Boleh tahu nama panggilanmu?</p>
+    <label for="kenalan-nama">Nama panggilan</label>
+    <input id="kenalan-nama" type="text" maxlength="30" autocomplete="nickname" autocapitalize="words" placeholder="Misalnya Rani">
+    <button type="submit">Lanjut</button>
+    <p class="msg" id="kenalan-pesan" role="alert"></p>
+    <button type="button" class="link hidden" id="kenalan-lewati">Lewati dulu</button>
+  </form>
+</div>
+<dialog class="tahan data-diri" id="data-diri" aria-labelledby="data-judul">
+  <form id="form-data">
+    <h2 id="data-judul">Data kamu</h2>
+    <label class="label-eval" for="data-nama">Nama panggilan</label>
+    <input class="isian-eval" id="data-nama" type="text" maxlength="30" autocomplete="nickname" autocapitalize="words">
+    <dl><dt>Email</dt><dd id="data-email"></dd><dt>Nomor peserta</dt><dd id="data-nomor"></dd><dt>Berlaku sampai</dt><dd id="data-berlaku"></dd></dl>
+    <p class="galat" id="data-pesan" role="alert"></p>
+    <button type="submit" class="tombol-utama">Simpan</button><button type="button" class="tombol-kedua" id="data-tutup">Tutup</button>
+  </form>
+</dialog>
 <div class="fk hidden" id="fokus" tabindex="-1" role="dialog" aria-modal="true" aria-label="Mikrocek"></div>
 
 <!-- KaTeX dan renderer rumus, memakai salinan di repo simulasi -->
@@ -991,6 +1000,7 @@
   let idleTimer = null;
   let resetIdle = null;   // dipanggil saat siswa masih aktif, supaya sesi tidak dianggap diam
   let emailUser = '';
+  let kenalanDilewati = false;
   let namaPeserta = null;   // nama dari database (tabel peserta), null jika belum pernah diisi
   let daftarTO = [];
   let statusDaftar = 'memuat';   // 'memuat', 'siap', atau 'gagal'. Dipakai supaya panel lain tidak menulis "belum ada TO" saat daftar gagal dimuat
@@ -1011,47 +1021,46 @@
   function fm(t) { return window.formatMathHtml ? window.formatMathHtml(t || '', true) : esc(t || ''); }
   function isiIdx(v, i) { return Array.isArray(v) ? v.indexOf(i) !== -1 : v === i; }
 
-  // ---- Nama tampilan: nama dari database, atau nama depan dari email jika belum diisi ----
-  function namaDariEmail(email) {
-    const dasar = (email.split('@')[0] || '').split(/[._\-+]/)[0] || 'Peserta';
-    return dasar.charAt(0).toUpperCase() + dasar.slice(1);
-  }
-  function namaTampil() { return namaPeserta || namaDariEmail(emailUser || 'peserta'); }
+  // ---- Nama panggilan dari siswa sendiri. Selama belum ada, tidak ditebak dari email. ----
   function tampilNama() {
-    const n = namaTampil();
-    document.getElementById('sb-nama').textContent = n;
-    document.getElementById('welcome-nama').textContent = n;
-    document.getElementById('sb-avatar').textContent = n.charAt(0).toUpperCase();
-    document.getElementById('hp-avatar').textContent = n.charAt(0).toUpperCase();
-    document.getElementById('hp-nama').textContent = 'Halo, ' + n;
+    const n = namaPeserta || '', huruf = n ? n.charAt(0).toUpperCase() : 'N';
+    document.getElementById('sb-nama').textContent = n || 'Siswa';
+    document.getElementById('welcome-nama').textContent = n ? ', ' + n : '';
+    document.getElementById('sb-avatar').textContent = huruf;
+    document.getElementById('hp-avatar').textContent = huruf;
+    document.getElementById('hp-nama').textContent = n ? 'Halo, ' + n : 'Halo';
   }
+  // Email, nomor peserta, dan masa berlaku hanya ada di Edit Data. Yang sudah habis tetap diberitahukan di halaman depan.
   function tampilPeserta(nomor, berlakuSampai) {
-    const el = document.getElementById('welcome-peserta');
-    if (!el) return;
-    const bagian = [];
-    if (nomor) bagian.push('Nomor peserta: ' + esc(nomor));
-    if (berlakuSampai) {
-      const lewat = new Date(berlakuSampai).getTime() < Date.now();
-      bagian.push((lewat ? 'Masa berlaku habis pada ' : 'Berlaku sampai ') + esc(tglSaja(berlakuSampai)));
-    }
-    el.innerHTML = bagian.join(' &middot; ');
-    document.getElementById('hp-nomor').textContent = nomor || '';
-    document.getElementById('hp-info').textContent = emailUser + (berlakuSampai ? (new Date(berlakuSampai).getTime() < Date.now() ? '. Masa berlaku habis pada ' : '. Berlaku sampai ') + tglSaja(berlakuSampai) : '') + '.';
-  }
-  function setInfoNama(text, cls) {
-    const el = document.getElementById('info-nama');
-    el.textContent = text;
-    el.className = 'info-nama ' + (cls || '');
+    const habis = berlakuSampai && new Date(berlakuSampai).getTime() < Date.now() ? 'Masa berlaku habis pada ' + tglSaja(berlakuSampai) : '';
+    document.getElementById('welcome-habis').textContent = habis; document.getElementById('hp-habis').textContent = habis;
+    document.getElementById('data-nomor').textContent = nomor || '-';
+    document.getElementById('data-berlaku').textContent = berlakuSampai ? tglSaja(berlakuSampai) : 'Tanpa batas';
   }
   function simpanNama(nama) {
-    setInfoNama('Menyimpan...', '');
-    panggilFungsi({ aksi: 'siswa_ubah_nama', nama: nama }).then(function (j) {
-      namaPeserta = j.nama;
-      tampilNama();
-      document.getElementById('form-nama').classList.add('hidden');
-      setInfoNama('', '');
-    }).catch(function () {
-      setInfoNama('Nama belum tersimpan. Coba lagi.', 'err');
+    return panggilFungsi({ aksi: 'siswa_ubah_nama', nama: nama }).then(function (j) { namaPeserta = j.nama; tampilNama(); });
+  }
+  function bukaDataDiri() {
+    document.getElementById('data-nama').value = namaPeserta || '';
+    document.getElementById('data-email').textContent = emailUser || '-';
+    document.getElementById('data-pesan').textContent = '';
+    document.getElementById('data-diri').showModal();
+  }
+  function aturKenalan(buka) {
+    document.getElementById('kenalan').classList.toggle('hidden', !buka);
+    document.getElementById('app-shell').classList.toggle('hidden', buka);
+    document.querySelector('.nav-bawah').classList.toggle('hidden', buka);
+    if (buka) document.getElementById('kenalan-nama').focus();
+  }
+  // Satu cara menyimpan untuk kedua form nama.
+  function pasangFormNama(idForm, idIsian, idPesan, selesai, gagal) {
+    document.getElementById(idForm).addEventListener('submit', function (e) {
+      e.preventDefault();
+      const v = document.getElementById(idIsian).value.replace(/\s+/g, ' ').trim().slice(0, 30), p = document.getElementById(idPesan), b = this.querySelector('[type=submit]');
+      if (!v) { p.textContent = 'Tulis nama panggilanmu dulu.'; return; }
+      if (v === namaPeserta) { selesai(); return; }
+      p.textContent = ''; b.disabled = true;
+      simpanNama(v).then(function () { b.disabled = false; selesai(); }, function () { b.disabled = false; p.textContent = 'Nama belum tersimpan. Coba lagi.'; if (gagal) gagal(); });
     });
   }
 
@@ -1312,6 +1321,7 @@
       namaPeserta = j.nama_peserta || null;
       tampilPeserta(j.nomor_peserta, j.berlaku_sampai);
       tampilNama();
+      if (!namaPeserta && !kenalanDilewati) aturKenalan(true);
       statusDaftar = 'siap';
       renderDaftar();
       segarkanPanelTO();
@@ -1999,6 +2009,15 @@
     if (baru) { try { history.pushState({ fokus: 1 }, ''); } catch (e) { /* diabaikan */ } }
     fkGambar(true);
     document.getElementById('fokus').focus({ preventScroll: true });
+    layarPenuh(true);
+  }
+  // Sama seperti halaman ujian. Browser yang tidak mendukung (misalnya iPhone) tetap memakai satu halaman penuh biasa.
+  function layarPenuh(nyala) {
+    const akar = document.documentElement;
+    try {
+      const p = nyala ? (akar.requestFullscreen && !document.fullscreenElement && akar.requestFullscreen()) : (document.fullscreenElement && document.exitFullscreen());
+      if (p && p.catch) p.catch(function () { /* diabaikan */ });
+    } catch (e) { /* diabaikan */ }
   }
   function fkSembunyi() {
     if (!fk) return;
@@ -2007,6 +2026,7 @@
     document.documentElement.classList.remove('fk-terbuka');
     document.getElementById('fokus').classList.add('hidden');
     document.getElementById('fokus').innerHTML = '';
+    layarPenuh(false);
     if (lama.setelahTutup) lama.setelahTutup();
   }
   function fkTutup() {
@@ -2516,21 +2536,12 @@
       });
       // Siswa yang kembali dari halaman lain di ponsel langsung melihat keadaan terbaru.
       window.addEventListener('pageshow', function (e) { if (e.persisted) muatDaftarTO(); });
-      document.getElementById('btn-edit-data').addEventListener('click', function () {
-        const f = document.getElementById('form-nama');
-        const buka = f.classList.toggle('hidden') === false;
-        if (buka) {
-          const i = document.getElementById('input-nama');
-          i.value = namaTampil();
-          i.focus();
-        }
-      });
-      document.getElementById('form-nama').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const v = document.getElementById('input-nama').value.trim().slice(0, 30);
-        if (!v) { setInfoNama('Nama tidak boleh kosong.', 'err'); return; }
-        simpanNama(v);
-      });
+      document.getElementById('btn-edit-data').addEventListener('click', bukaDataDiri);
+      document.getElementById('data-tutup').addEventListener('click', function () { document.getElementById('data-diri').close(); });
+      pasangFormNama('form-data', 'data-nama', 'data-pesan', function () { document.getElementById('data-diri').close(); });
+      pasangFormNama('form-kenalan', 'kenalan-nama', 'kenalan-pesan', function () { aturKenalan(false); window.scrollTo(0, 0); },
+        function () { document.getElementById('kenalan-lewati').classList.remove('hidden'); });
+      document.getElementById('kenalan-lewati').addEventListener('click', function () { kenalanDilewati = true; aturKenalan(false); });
       pasangIdle();
     }
     document.body.classList.add('app-mode');
@@ -2540,7 +2551,6 @@
     sb.auth.getSession().then(function (r) {
       const u = r.data && r.data.session && r.data.session.user;
       emailUser = ((u && u.email) || '').toLowerCase();
-      document.getElementById('welcome-email').textContent = u && u.email ? u.email : '';
       tampilNama();
     });
     muatDaftarTO();
