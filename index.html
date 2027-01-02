@@ -243,16 +243,20 @@
   .ev-lapis { display: grid; gap: 12px; margin-top: 16px; } .ev-baris { display: flex; align-items: center; gap: 12px; } .ev-baris > b { flex: 0 0 48px; font-size: 15px; font-weight: 600; } .ev-baris > div { flex: 1 1 auto; display: flex; gap: 2px; height: 52px; border-radius: 4px; overflow: hidden; } .ev-baris span { min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
   .m-kuat { background: var(--m-kuat); color: #F4ECE1; } .m-hampir { background: var(--m-hampir); color: #FFFFFF; } .m-hati { background: var(--m-hati); color: #1F3D2B; } .m-pelajari { background: var(--m-pelajari); color: #1F3D2B; } html.dark .m-kuat, html.dark .m-hampir { color: #16291E; } html.dark .m-hati { color: #0F1F16; } html.dark .m-pelajari { color: #F4ECE1; }
   .ev-arti { display: grid; gap: 12px 28px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); } .ev-arti > div { display: flex; gap: 10px; } .ev-arti i { flex: 0 0 18px; height: 18px; margin-top: 3px; border: 1px solid #9DBBA5; border-radius: 4px; box-sizing: border-box; } #body-evaluasi .ev-arti p { font-size: 14.5px; line-height: 1.45; color: var(--muted); } .ev-arti b { display: block; font-size: 15.5px; color: var(--text); }
-  #ev-tren { display: grid; gap: 26px; margin-top: 14px; } #ev-tren > * { min-width: 0; } .ev-tren > .ev-kecil { margin-bottom: 12px; }
+  #ev-tren { display: grid; gap: 26px; margin-top: 14px; align-items: end; } .ev-tren > h4 + div { margin-top: 10px; } #ev-tren > * { min-width: 0; } .ev-tren > .ev-kecil { margin-bottom: 12px; }
   .ev-ai { margin-top: 16px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; } .ev-ai.tutup { display: flex; align-items: center; justify-content: space-between; gap: 14px; } #body-evaluasi .ev-ai h3 { font-size: 17px; } body .ev-ai .tombol-kedua { width: auto; margin: 10px 0 0; } body .ev-ai.tutup .tombol-kedua { margin: 0; }
   @media (max-width: 699px) { .ev-tab { grid-template-columns: .8fr 1.2fr 1.25fr .7fr; gap: 2px; padding: 4px; border: 1.5px solid var(--border); border-radius: 12px; } body .ev-tab button { min-height: 46px; padding: 0; border: 0; border-radius: 9px; font-size: 13px; } .ev-tab .pjg { display: none; } .ev-tab .pdk { display: inline; } .ev-tiang { height: 110px; gap: 6px; } .ev-sumbu { gap: 6px; } .ev-sumbu span { font-size: 12px; } .ev-baris { gap: 8px; } .ev-baris > b { flex-basis: 42px; font-size: 14px; } .ev-baris > div { height: 42px; } .ev-baris span { font-size: 13px; } }
   @media (min-width: 700px) { .ev-empat, .ev-arti, #ev-tren { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .ev-dua { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); align-items: start; } .ev-dua > .ev-kartu { padding: 20px 22px; border: 1px solid var(--border); border-radius: 14px; }
     /* Laptop: daftar TO berupa kartu ringan, Hasil TO dua kolom dengan rincian yang langsung terlihat */
-    #sec-daftar .daftar-list { gap: 14px; padding-top: 16px; }
-    .to-kartu { display: flex; align-items: center; gap: 28px; padding: 20px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg); color: var(--text); } .to-kartu > div { flex: 1 1 auto; min-width: 0; } .to-kartu h3 { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; } .to-kartu p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); } .to-kartu.kunci h3 { color: var(--muted); }
-    .to-kartu ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; } .to-kartu li b { font-weight: 700; color: var(--text); }
-    body .to-kartu button { flex: 0 0 210px; width: 210px; min-height: 50px; margin: 0; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 12px; background: transparent; color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; } body .to-kartu button.utama { border-color: var(--btn); background: var(--btn); color: var(--btn-text); } .to-kartu button:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
+    #sec-daftar .daftar-list { gap: 18px; padding-top: 16px; }
+    .to-kartu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 30px; padding: 28px; border: 1px solid var(--border); border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 2px 8px var(--shadow); }
+    .tk-merek { display: inline-flex; align-items: center; gap: 11px; padding: 7px 15px 7px 9px; border: 1px solid rgba(200, 162, 122, .7); border-radius: 14px; background: var(--bg); } .tk-merek svg { width: 34px; height: 34px; flex: 0 0 auto; } .tk-merek b { display: block; font-size: 14.5px; line-height: 1.25; font-weight: 800; } .tk-merek small { display: block; font-size: 12px; font-weight: 600; color: #94693C; } html.dark .tk-merek small { color: #C8A27A; }
+    .to-kartu h3 { margin: 16px 0 0; font-size: 28px; line-height: 1.18; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; } .to-kartu p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+    .to-kartu ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; } .to-kartu li { padding: 5px 13px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: 13px; line-height: 1.45; font-weight: 700; font-variant-numeric: tabular-nums; } .to-kartu li:nth-child(2) { border-color: rgba(200, 162, 122, .6); background: rgba(200, 162, 122, .2); }
+    .tk-kanan { min-width: 0; padding: 18px 20px 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg); } .tk-kanan em { display: block; width: fit-content; margin: 0 0 4px auto; padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-style: normal; font-weight: 700; } .tk-kanan .buka { background: #DCEBE0; color: #1F5A35; } .tk-kanan .tutup { background: var(--border); color: var(--text); }
+    .to-kartu dl { margin: 0; } .to-kartu dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; } .to-kartu dl div:last-child { border-bottom: 0; } .to-kartu dt { font-weight: 600; color: var(--muted); } .to-kartu dd { margin: 0; font-weight: 800; }
+    body .to-kartu button { width: 100%; min-height: 50px; margin: 10px 0 0; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; } body .to-kartu button.utama { border-color: var(--btn); background: var(--btn); color: var(--btn-text); } .to-kartu button:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
     .hasil-kartu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; } .hasil-kartu .rincian-nilai.hidden { display: block !important; } .hasil-kartu .rincian-nilai { margin: 0; padding: 0; border: 0; } body .hasil-kartu [data-rincian] { display: none; } }
   .hs-to { padding: 18px 0; border-top: 1px solid var(--border); } .hs-to:first-child { padding-top: 6px; border-top: 0; } .hs-to h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; font-weight: 700; }
   .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; font-size: 15.5px; line-height: 1.55; }
@@ -1275,13 +1279,17 @@
     if (lebar) {
       const subs = (t.subtes || []).slice().sort(function (a, b) { return (a.urutan || 0) - (b.urutan || 0); }), detik = function (d) { return Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0'); };
       const total = subs.reduce(function (a, x) { return a + (Number(x.durasi_detik) || 0); }, 0), soal = subs.reduce(function (a, x) { return a + (Number(x.jumlah_soal) || 0); }, 0);
-      // Satu kartu selebar halaman, disusun ke bawah. Rincian subtes ditulis sebagai satu baris teks.
-      return '<article class="to-kartu' + (t.terkunci && !t.percobaan ? ' kunci' : '') + '"><div><h3>' + esc(t.nama) + '</h3><p>' + esc(ket) + '</p>' +
-        (subs.length ? '<ul>' + subs.map(function (x) { return '<li><b>' + esc(x.kode) + '</b> ' + (Number(x.jumlah_soal) || 0) + ' soal, ' + detik(Number(x.durasi_detik) || 0) + '</li>'; }).join('') +
-          '<li><b>Total</b> ' + soal + ' soal, ' + Math.floor(total / 60) + ' menit' + (total % 60 ? ' ' + (total % 60) + ' detik' : '') + '</li></ul>' : '') + '</div>' + aksi + '</article>';
+      // Bentuknya mengikuti kartu di halaman pembuka Simulasi, disusun ke bawah.
+      const tanda = t.status === 'dibuka' ? ['buka', 'Dibuka'] : ['tutup', 'Ditutup'];
+      return '<article class="to-kartu' + (t.terkunci && !t.percobaan ? ' kunci' : '') + '"><div class="tk-kiri"><div class="tk-merek">' + LOGO_KARTU + '<span><b>Nugol - Nugas Online</b><small>Platform Latihan UTBK</small></span></div>' +
+        '<h3>' + esc(t.nama) + '</h3><p>' + esc(ket) + '</p>' +
+        (subs.length ? '<ul>' + subs.map(function (x) { return '<li>' + esc(x.kode) + ' &bull; ' + (Number(x.jumlah_soal) || 0) + ' Soal (' + detik(Number(x.durasi_detik) || 0) + ')</li>'; }).join('') + '</ul>' : '') + '</div>' +
+        '<div class="tk-kanan"><em class="' + tanda[0] + '">' + tanda[1] + '</em><dl><div><dt>Total Waktu</dt><dd>' + Math.floor(total / 60) + ' Menit' + (total % 60 ? ' ' + (total % 60) + ' Detik' : '') + '</dd></div>' +
+        '<div><dt>Jumlah Soal</dt><dd>' + soal + ' Soal</dd></div><div><dt>Subtes</dt><dd>' + subs.map(function (x) { return esc(x.kode); }).join(' &rarr; ') + '</dd></div></dl>' + aksi + '</div></article>';
     }
     return '<div class="to-hp' + (t.terkunci && !t.percobaan ? ' kunci' : '') + (bolehUlang ? ' susun' : '') + '"><span><b>' + esc(t.nama) + '</b><small>' + esc(ket) + '</small></span>' + aksi + '</div>';
   }
+  const LOGO_KARTU = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="24" fill="#FAF6F0" stroke="#1F3D2B" stroke-width="5"/><rect x="13" y="13" width="74" height="74" rx="18" fill="#1F3D2B"/><path d="M35 70V30H43.5L60.5 55.5V30H68V70H59.8L42.5 44V70H35Z" fill="#FAF6F0"/></svg>';
   function jalankanLangkah(aksi, tid) {
     const t = daftarTO.find(function (x) { return x.id === tid; });
     // TO baru dibuka di halaman mulainya dulu, supaya waktunya tidak berjalan karena salah ketuk.
@@ -1854,7 +1862,7 @@
   // Dua grafik: percobaan pertama dan percobaan kedua. Baru digambar kalau sudah ada tiga TO, karena dua titik belum menunjukkan arah.
   const MIN_TREN = 3;
   const TREN = [
-    { kunci: 'skor_pertama', judul: 'Percobaan pertama', ket: 'Kemampuanmu saat pertama kali bertemu soalnya. Ini yang paling mirip UTBK.' },
+    { kunci: 'skor_pertama', judul: 'Percobaan pertama', ket: '' },
     { kunci: 'skor_kedua', judul: 'Percobaan kedua', ket: 'Nilaimu setelah Remedial, dengan soal yang sama. Kalau masih rendah, materinya belum kamu kuasai.' },
   ];
   const CONTOH_TREN = [{ id: '', skor: { PU: 45, PK: 30, PM: 38 } }, { id: '', skor: { PU: 58, PK: 46, PM: 42 } }, { id: '', skor: { PU: 66, PK: 52, PM: 60 } }, { id: '', skor: { PU: 80, PK: 63, PM: 71 } }];
@@ -1880,7 +1888,7 @@
   function kartuTren(x) {
     const titik = daftarTO.filter(function (t) { const s = (statusTO[t.id] || {})[x.kunci]; return s && Object.keys(s).length > 0; })
       .map(function (t) { return { id: t.id, skor: statusTO[t.id][x.kunci] }; });
-    const kepala = '<section class="ev-tren"><h4>' + x.judul + '</h4><p class="ev-kecil">' + x.ket + '</p>';
+    const kepala = '<section class="ev-tren"><h4>' + x.judul + '</h4>' + (x.ket ? '<p class="ev-kecil">' + x.ket + '</p>' : '');
     if (titik.length < MIN_TREN) return kepala + '<div class="tren-tutup"><div class="tren-buram" aria-hidden="true">' + gambarGrafik(CONTOH_TREN) + '</div><p>Data ditampilkan minimal ' + MIN_TREN + 'x Tryout<small>Kamu baru punya ' + titik.length + '.</small></p></div></section>';
     const baca = titik.map(function (p) { return p.id + ': ' + URUT_SUBTES.map(function (k) { return k + ' ' + (p.skor[k] === undefined ? '-' : p.skor[k]); }).join(', '); }).join('. ');
     return kepala + '<div class="geser" tabindex="0" role="img" aria-label="' + esc(x.judul + '. ' + baca) + '">' + gambarGrafik(titik) + '</div>' +
