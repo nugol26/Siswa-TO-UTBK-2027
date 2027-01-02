@@ -1735,9 +1735,8 @@
     const h = hasilPerTO[t.id] || {}, salah = salahPerTO(h), tag = h.mikrocek || {}, c = h.remedial || {};
     if (!salah.length) return '';
     const lipat = function (judul, jumlah, isi, buka) { return '<details name="ev-belajar"' + (buka ? ' open' : '') + '><summary><span>' + judul + '</span><em>' + jumlah + ' soal</em></summary><div class="ev-isi">' + isi + '</div></details>'; };
-    // Yang paling mudah dulu, dan hanya 6 yang langsung tampil supaya tidak jadi deretan panjang.
-    const URUT_TINGKAT = { mudah: 0, sedang: 1, sulit: 2 }, tk = function (s) { return s.tingkat in URUT_TINGKAT ? URUT_TINGKAT[s.tingkat] : 1; };
-    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }).sort(function (a, b) { return tk(a) - tk(b); }) : [];
+    // Hanya 6 yang langsung tampil supaya tidak jadi deretan panjang.
+    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }) : [];
     const perSubtes = URUT_SUBTES.map(function (k) {
       const topik = [];
       salah.filter(function (s) { return s.subtes === k; }).forEach(function (s) {
