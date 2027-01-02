@@ -118,14 +118,13 @@
   .nav-btn { width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 12px; background: transparent; color: var(--side-text); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
   .nav-btn:hover { background: rgba(244, 236, 225, 0.08); }
   .nav-btn.aktif { background: var(--side-aktif); color: #1F3D2B; }
-  .nav-btn.nav-sub { padding-left: 30px; font-size: 14px; }
 
   .main { flex: 1; min-width: 0; padding: 22px 40px 32px; box-sizing: border-box; color: var(--text); }
   .sapaan { margin-bottom: 24px; }
   .sapaan .muted { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 4px; }
 
   .sec { background: var(--card); border: 1px solid var(--border); border-radius: 20px; margin-bottom: 16px; box-shadow: 0 4px 16px var(--shadow); overflow: hidden; scroll-margin-top: 16px; }
-  .sec-head { width: 100%; margin: 0; padding: 18px 22px; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 800; color: var(--text); cursor: pointer; text-align: left; }
+  .sec-head { width: 100%; margin: 0; padding: 18px 22px; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 800; color: var(--text); text-align: left; }
   .sec-judul { padding: 18px 22px 0; font-size: 18px; font-weight: 800; }
   .sec-body { padding: 0 22px 22px; }
   .chev { display: inline-block; transition: transform .2s; font-size: 14px; opacity: .75; }
@@ -224,6 +223,14 @@
   .legenda-item { display: inline-flex; align-items: center; gap: 6px; }
   .titik { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
   .tren-svg { width: 100%; height: auto; max-width: 560px; display: block; }
+  .tren-PU { stroke: #1F3D2B; fill: #1F3D2B; background: #1F3D2B; } .tren-PK { stroke: #B8864F; fill: #B8864F; background: #B8864F; } .tren-PM { stroke: #6FA583; fill: #6FA583; background: #6FA583; } html.dark .tren-PU { stroke: #F4ECE1; fill: #F4ECE1; background: #F4ECE1; }
+  path.tren-PU, path.tren-PK, path.tren-PM { fill: none; } html.dark path.tren-PU { fill: none; }
+  .ev .ev-tren > .ev-kecil { margin: 3px 0 12px; } .tren-tutup { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; } .tren-buram { filter: blur(5px); opacity: .45; padding: 8px; } body .tren-tutup .tren-svg { width: 100%; max-width: none; }
+  .ev .tren-tutup > p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; text-align: center; font-size: 16px; line-height: 1.4; font-weight: 700; } .tren-tutup small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  dialog.tahan { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 26px 24px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); text-align: center; } dialog.tahan::backdrop { background: rgba(15, 31, 22, .55); }
+  dialog.tahan h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; } dialog.tahan p { margin: 0 0 20px; font-size: 16px; line-height: 1.55; } dialog.tahan button { width: 100%; min-height: 50px; margin: 0; font-size: 16px; }
+  .mk-baris > i { flex: 0 0 auto; width: 30px; height: 30px; border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; } .mk-baris > i svg { width: 18px; height: 18px; } .mk-baris.beres > i { border-color: #4F7A5C; background: #4F7A5C; color: #FFFFFF; }
+  .rem-baris.mk-baris { align-items: center; gap: 12px 14px; } .rem-baris.mk-baris > div { flex: 1 1 200px; } .mk-baris.beres span { color: #2F5A3D; font-weight: 600; } html.dark .mk-baris.beres span { color: #A9D8B8; }
   .tren-garis { stroke: var(--border); stroke-width: 1; }
   .tren-sumbu { fill: var(--muted); font-size: 11px; font-weight: 600; }
   .rincian-nilai { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
@@ -236,23 +243,17 @@
   .ev-fokus h3 { margin: 2px 0 8px; font-size: 27px; line-height: 1.15; letter-spacing: -0.02em; }
   .ev-batang { display: flex; gap: 2px; height: 10px; margin-top: 18px; border-radius: 5px; overflow: hidden; }
   .ev-sebab { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; } .ev-sebab li { display: flex; align-items: center; gap: 7px; } .ev-sebab i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; } .ev-sebab b { margin-left: auto; font-variant-numeric: tabular-nums; }
-  .ev-belajar h3 { margin-bottom: 10px; } .ev details { border-top: 1px solid var(--border); } .ev details:last-of-type { border-bottom: 1px solid var(--border); }
+  .ev details { border-top: 1px solid var(--border); } .ev details:last-of-type { border-bottom: 1px solid var(--border); }
   .ev summary { display: flex; align-items: center; gap: 12px; min-height: 54px; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; } .ev summary::-webkit-details-marker { display: none; }
   .ev summary em { margin-left: auto; font-style: normal; font-size: 14.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
   .ev summary::after { content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .ev details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
-  .ev summary:focus-visible, body .ev-topik:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; border-radius: 6px; }
+  .ev summary:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; border-radius: 6px; }
   .ev-isi { padding: 0 0 16px; }
-  div.ev-topik b { text-decoration: none !important; } body .ev-topik { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 0; border: 0; border-radius: 0; background: none; color: var(--text); text-align: left; cursor: pointer; } .ev-topik + .ev-topik { border-top: 1px dashed var(--border); }
-  .ev-topik b { display: block; font-size: 15px; line-height: 1.35; font-weight: 600; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; } .ev-topik small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--muted); }
   .ev-ai .label-eval { margin-top: 14px; font-size: 14px; font-weight: 600; } .ev-ai .isian-eval { box-sizing: border-box; margin: 0; font-size: 16px; } .ev-ai .isi-ai { margin: 0; font-size: 15.5px; line-height: 1.55; }
   .ev .isi-ai h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; } .ev .isi-ai h4:first-child { margin-top: 2px; } .ev .isi-ai p { margin: 0 0 8px; } .ev .isi-ai ul { margin: 0 0 8px; padding: 0; list-style: none; } .ev .isi-ai li { padding: 7px 0; border-top: 1px dashed var(--border); } .ev .isi-ai li:first-child { border-top: 0; }
   .ev .isi-ai p.nomor { display: flex; gap: 9px; } .ev .isi-ai p.nomor > span { min-width: 0; } .ev .isi-ai .geser { margin: 8px 0 12px; } .ev .isi-ai .katex { font-size: 1.05em; }
   .ev .ev-ulang { margin-top: 10px; } .ev details.ev-ulang:last-of-type { border-bottom: 0; } .ev .ev-ulang summary { min-height: 48px; font-size: 15px; } .ev-isi a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
-  body .ev-lagi { width: auto; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--text); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .ev-isi.semua .ev-lagi { display: none; }
-  .ev-isi:has(.ev-lagi-ulang):not(.semua) .pelajari button:nth-child(n+7) { display: none; }
-  @media (max-width: 699px) { .ev-isi:has(.ev-lagi):not(.semua) .ev-topik:nth-child(n+6) { display: none; } }
-  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } .ev-lagi:not(.ev-lagi-ulang) { display: none; } }
+  @media (min-width: 700px) { .ev { grid-template-columns: 1fr 1fr; gap: 36px; } }
   /* HP mendatar: menu bawah ditipiskan supaya isi halaman lebih banyak terlihat */
   @media (max-width: 999px) and (max-height: 480px) and (orientation: landscape) {
     html body .nav-bawah { padding: 3px 12px calc(3px + env(safe-area-inset-bottom)); } html body .nav-bawah button { flex-direction: row; gap: 7px; min-height: 44px; font-size: 13.5px; } html body .nav-bawah svg { width: 20px; height: 20px; }
@@ -265,7 +266,7 @@
   .geser { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; } .geser:focus-visible { outline: 3px solid #C8A27A; outline-offset: 2px; }
   .geser.lebih::after { content: 'Geser ke samping untuk melihat semuanya'; display: block; position: sticky; left: 0; width: max-content; max-width: 100%; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
   .geser.lebih .tabel-hasil th:first-child, .geser.lebih .tabel-hasil td:first-child { position: sticky; left: 0; z-index: 1; background: var(--geser-alas, var(--bg)); box-shadow: 1px 0 0 var(--border); }
-  @media (max-width: 699px) { .ev-tren .tren-svg { width: 540px; max-width: none; } #sec-hasil .pengantar { display: none; } }
+  @media (max-width: 699px) { .ev-tren .tren-svg:not(.ringkas) { width: 540px; max-width: none; } #sec-hasil .pengantar { display: none; } }
   .label-eval { display: block; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
   .isian-eval { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--input); color: inherit; font: inherit; font-size: 14px; }
   .isi-ai { margin-top: 8px; font-size: 14px; line-height: 1.7; }
@@ -383,8 +384,6 @@
     body .nav-bawah button { flex: 0 1 148px; min-height: 64px; font-size: 14px; gap: 4px; } .nav-bawah svg { width: 26px; height: 26px; }
   }
 
-  .pelajari { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  body .pelajari button { width: auto; margin: 0; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 500; text-align: left; }
 
   /* ==================== Mikrocek dan Remedial: satu soal per layar ==================== */
   .fk { --fk-panel: #1F3D2B; --fk-sudah: #1F3D2B; --fk-sudah-teks: #F4ECE1; --fk-benar: #2F5A3D; --fk-benar-garis: #4F7A5C; --fk-benar-bg: #EDF2EA;
@@ -636,9 +635,9 @@
     <nav class="nav">
       <button type="button" class="nav-btn aktif" data-nav="daftar">Daftar TO</button>
       <button type="button" class="nav-btn" data-nav="hasil">Hasil TO</button>
-      <button type="button" class="nav-btn" data-nav="evaluasi">Evaluasi Diri</button>
-      <div id="nav-sub"></div>
+      <button type="button" class="nav-btn" data-nav="mikrocek">Mikrocek</button>
       <button type="button" class="nav-btn" data-nav="remedial">Remedial</button>
+      <button type="button" class="nav-btn" data-nav="evaluasi">Evaluasi Diri</button>
     </nav>
   </aside>
 
@@ -684,7 +683,7 @@
 
     <!-- Hasil TO: klik untuk membuka rangkuman -->
     <section class="sec hidden" id="sec-hasil">
-      <button type="button" class="sec-head" data-sec="hasil"><span>Hasil TO</span><span class="chev">▾</span></button>
+      <h2 class="sec-head">Hasil TO</h2>
       <div class="sec-body hidden" id="body-hasil">
         <p class="muted-kecil pengantar" style="margin-bottom:4px;">Skor per subtes dari TO yang sudah kamu kerjakan. Hasil keluar 2 hari setelah selesai.</p>
         <div id="hasil-list"></div>
@@ -693,20 +692,20 @@
 
     <!-- Remedial: klik untuk membuka -->
     <section class="sec hidden" id="sec-remedial">
-      <button type="button" class="sec-head" data-sec="remedial"><span>Remedial</span><span class="chev">▾</span></button>
+      <h2 class="sec-head">Remedial</h2>
       <div class="sec-body hidden" id="body-remedial">
         <div id="remedial-list"></div>
       </div>
     </section>
     <!-- Evaluasi Diri: induk sub-menu mikrocek -->
     <section class="sec hidden" id="sec-evaluasi">
-      <button type="button" class="sec-head" data-sec="evaluasi"><span>Evaluasi Diri</span><span class="chev">▾</span></button>
+      <h2 class="sec-head">Evaluasi Diri</h2>
       <div class="sec-body hidden" id="body-evaluasi"></div>
     </section>
 
     <!-- Mikrocek TO terakhir: form sekali isi -->
     <section class="sec hidden" id="sec-mikrocek">
-      <button type="button" class="sec-head" data-sec="mikrocek"><span>Mikrocek</span><span class="chev">▾</span></button>
+      <h2 class="sec-head">Mikrocek</h2>
       <div class="sec-body hidden" id="body-mikrocek"></div>
     </section>
     <div class="ajak-masukan"><span>Ada kendala, soal yang janggal, atau saran?</span><button type="button" data-masukan="kendala">Kirim masukan</button></div>
@@ -1066,7 +1065,7 @@
     });
     tandaNav(nama);
     if (nama !== 'daftar') bukaBagian(nama, true);
-    if (nama === 'mikrocek') muatMikrocek(true);
+    if (nama === 'mikrocek') renderDaftarMikrocek();
     if (nama === 'evaluasi') muatEvaluasi();
     // Kalau hasilnya baru satu, langsung dibuka.
     const satu = nama === 'hasil' ? document.querySelectorAll('#hasil-list [data-toggle-item]') : [];
@@ -1085,6 +1084,7 @@
     if (e.origin !== 'https://nugol26.github.io' || !e.data) return;
     // Aktivitas siswa di dalam simulasi (iframe) dihitung sebagai aktivitas di menu.
     if (e.data.aktivitas && resetIdle) resetIdle();
+    if (e.data.mulaiTertahan) { popupTertahan(String(e.data.mulaiTertahan)); return; }
     if (!e.data.tinggiSimulasi) return;
     document.querySelectorAll('iframe[data-frame-to]').forEach(function (f) {
       if (f.getAttribute('data-frame-to') === String(e.data.to)) {
@@ -1220,6 +1220,9 @@
 
   // ---- Ponsel: satu kartu "langkah sekarang", lalu daftar TO yang ringkas (tanpa iframe, supaya ringan) ----
   const layarHp = window.matchMedia('(max-width: 999px)');
+  // Perangkatnya HP, dilihat dari ukuran layar fisiknya. Tetap benar walau browsernya memakai mode desktop.
+  // Di HP tidak ada Analisis AI, hanya saran dari sistem (keputusan pemilik, 2 Jan 2027).
+  const iniHp = (navigator.maxTouchPoints || 0) > 0 && Math.min(screen.width, screen.height) < 600;
   function teksIsiTO(t) {
     const s = t.subtes || [], n = s.reduce(function (a, x) { return a + (Number(x.jumlah_soal) || 0); }, 0);
     const d = s.reduce(function (a, x) { return a + (Number(x.durasi_detik) || 0); }, 0), sisa = d % 60;
@@ -1249,7 +1252,7 @@
     const baru = daftarTO.find(function (t) { return !t.percobaan && !t.terkunci; });
     if (baru) return { t: baru, ke: 0, judul: 'Kerjakan ' + baru.id, ket: teksIsiTO(baru) + '. Waktunya berjalan terus sejak kamu mulai, jadi siapkan waktu penuh.', tombol: 'Buka ' + baru.id, aksi: 'mulai', kecil: '' };
     if (!selesai.length) return null;
-    return { judul: 'Semua TO yang dibuka sudah tuntas', ket: 'Sambil menunggu TO berikutnya, lihat lagi apa yang masih perlu kamu pelajari.', tombol: 'Buka Evaluasi Diri', aksi: 'evaluasi' };
+    return { judul: 'Semua TO yang dibuka sudah tuntas', ket: 'Sambil menunggu TO berikutnya, lihat perkembangan nilaimu.', tombol: 'Buka Evaluasi Diri', aksi: 'evaluasi' };
   }
   function renderLangkah() {
     const l = statusDaftar === 'siap' ? langkahSekarang() : null, el = document.getElementById('langkah');
@@ -1268,15 +1271,16 @@
       ? (tahap === 'tunggu' ? 'Sudah dikerjakan. Hasilnya belum keluar.' : tahap === 'mikrocek' ? 'Mikrocek belum diisi.' : tahap === 'remedial' ? 'Remedial belum selesai.' : 'Sudah dikerjakan. Hasilnya ada di menu Hasil.')
       : t.terkunci ? t.terkunci + '. ' + teksIsiTO(t) + '.' : teksIsiTO(t) + '.';
     return '<div class="to-hp' + (t.terkunci && !t.percobaan ? ' kunci' : '') + '"><span><b>' + esc(t.nama) + '</b><small>' + esc(ket) + '</small></span>' +
-      (s.mode === 'ulang' && t.status === 'dibuka' ? '<button type="button" data-langkah="mulai" data-tid="' + esc(t.id) + '">Ulangi</button>' : '') + '</div>';
+      (t.status !== 'dibuka' || (t.percobaan && s.mode !== 'ulang') ? '' : '<button type="button" data-langkah="' + (s.tahan ? 'tahan' : 'mulai') + '" data-tid="' + esc(t.id) + '">' + (s.mode === 'ulang' ? 'Ulangi' : 'Mulai') + '</button>') + '</div>';
   }
   function jalankanLangkah(aksi, tid) {
     const t = daftarTO.find(function (x) { return x.id === tid; });
     // TO baru dibuka di halaman mulainya dulu, supaya waktunya tidak berjalan karena salah ketuk.
-    if (aksi === 'mulai' && t) location.href = SIMULASI + '?to=' + encodeURIComponent(tid) + infoTO(t);
+    if (aksi === 'tahan') popupTertahan(tid);
+    else if (aksi === 'mulai' && t) location.href = SIMULASI + '?to=' + encodeURIComponent(tid) + infoTO(t);
     else if (aksi === 'lanjut') location.href = SIMULASI + '?to=' + encodeURIComponent(tid) + '&mulai=1';
     else if (aksi === 'remedial' && t) bukaRemedial(t);
-    else { tampilBagian(aksi); window.scrollTo(0, 0); }
+    else { tampilBagian(aksi); window.scrollTo(0, 0); if (aksi === 'mikrocek' && t) bukaMikrocek(t); }
   }
   layarHp.addEventListener('change', function () { if (statusDaftar === 'siap') renderDaftar(); });
 
@@ -1335,7 +1339,6 @@
     renderListHasil('remedial');
     renderNavSub();
     if (document.getElementById('body-evaluasi').offsetParent) muatEvaluasi();
-    if (document.getElementById('body-mikrocek').offsetParent) muatMikrocek();
   }
   function muatDaftarTO() {
     statusDaftar = 'memuat';
@@ -1395,9 +1398,7 @@
     });
     const tombolMikrocek = document.querySelector('#' + id + ' [data-buka-mikrocek]');
     if (tombolMikrocek) tombolMikrocek.addEventListener('click', function () {
-      const navMk = document.querySelector('[data-nav="mikrocek"]');
-      if (navMk) navMk.click();
-      else showToast('Mikrocek belum tersedia. Tunggu hasil TO keluar.');
+      tampilBagian('mikrocek');
     });
   }
 
@@ -1618,15 +1619,36 @@
     if (t.percobaan === 'berjalan') return { mode: 'lanjut', teks: 'Lanjutkan Simulasi' };
     // TO yang belum pernah dikerjakan tapi syaratnya belum terpenuhi: katakan sejak awal,
     // jangan biarkan siswa menekan tombol lalu baru ditolak.
-    if (t.percobaan !== 'selesai') return t.terkunci ? { mode: 'kunci', teks: t.terkunci } : null;
+    if (t.percobaan !== 'selesai') return t.terkunci ? { mode: 'kunci', teks: t.terkunci, tahan: 'Mulai Simulasi' } : null;
     if (!mikrocekTerbuka[t.id]) return { mode: 'tunggu', teks: 'Tunggu Hasil Keluar' };
     const info = mikrocekInfo[t.id] || {};
-    if (info.perlu && !info.sudah) return { mode: 'kunci', teks: 'Isi Mikrocek dulu' };
+    if (info.perlu && !info.sudah) return { mode: 'kunci', teks: 'Isi Mikrocek dulu', tahan: 'Mulai Kembali' };
     const s = statusTO[t.id] || {};
-    if (s.remedial_perlu && !s.remedial_selesai) return { mode: 'kunci', teks: 'Selesaikan Remedial dulu' };
+    if (s.remedial_perlu && !s.remedial_selesai) return { mode: 'kunci', teks: 'Selesaikan Remedial dulu', tahan: 'Mulai Kembali' };
     // Jatah percobaan habis: katakan di kartunya, jangan menawarkan tombol yang pasti ditolak server.
     if (s.percobaan >= MAKS_PERCOBAAN) return { mode: 'kunci', teks: 'Jatah percobaanmu sudah habis' };
     return { mode: 'ulang', teks: 'Mulai Kembali' };
+  }
+  // Simulasi baru ditahan: katakan apa yang belum selesai, lewat popup dengan satu tombol.
+  function alasanTertahan(t) {
+    const urut = daftarTO.indexOf(t), sebab = t.percobaan === 'selesai' ? t : daftarTO[urut - 1];
+    if (!sebab || !sebab.percobaan) return (t.terkunci || 'Syaratnya belum lengkap') + '.';
+    const tahap = tahapTO(sebab), s = statusTO[sebab.id] || {}, awal = 'Kamu belum bisa memulai simulasi baru karena ';
+    if (sebab.percobaan === 'berjalan') return awal + sebab.id + ' masih kamu kerjakan.';
+    if (tahap === 'tunggu') return 'Hasil ' + sebab.id + ' belum keluar.' + (s.rilis_at ? ' Hasilnya keluar ' + tglWaktu(s.rilis_at) + ' WIB.' : '') + ' Setelah itu, selesaikan Mikrocek dan Remedialnya dulu.';
+    if (tahap === 'mikrocek') return awal + 'Mikrocek dan Remedial ' + sebab.id + ' belum selesai.';
+    if (tahap === 'remedial') return awal + 'Remedial ' + sebab.id + ' belum selesai.';
+    return (t.terkunci || 'Syaratnya belum lengkap') + '.';
+  }
+  function popupTertahan(tid) {
+    const t = daftarTO.find(function (x) { return x.id === tid; });
+    if (!t || document.querySelector('dialog.tahan[open]')) return;
+    const d = document.createElement('dialog');
+    d.className = 'tahan'; d.setAttribute('aria-labelledby', 'tahan-judul');
+    d.innerHTML = '<h2 id="tahan-judul">Belum bisa mulai ' + esc(t.id) + '</h2><p>' + esc(alasanTertahan(t)) + '</p><button type="button" class="tombol-utama">Oke</button>';
+    d.querySelector('button').addEventListener('click', function () { d.close(); });
+    d.addEventListener('close', function () { d.remove(); });
+    document.body.appendChild(d); d.showModal();
   }
   function kirimTombolKe(jendela, tid) {
     const t = daftarTO.filter(function (x) { return x.id === tid; })[0];
@@ -1682,12 +1704,8 @@
     const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
     return info.sudah || !info.perlu;
   }
-  function renderNavSub() {
-    const t = toTerakhirSelesai();
-    document.getElementById('nav-sub').innerHTML = (t && mikrocekTerbuka[t.id] && (mikrocekInfo[t.id] || {}).perlu && !(mikrocekInfo[t.id] || {}).sudah)
-      ? '<button type="button" class="nav-btn nav-sub" data-nav="mikrocek">Mikrocek · ' + esc(t.nama) + '</button>'
-      : '';
-  }
+  // Panel yang bergantung pada status TO digambar ulang begitu statusnya tiba.
+  function renderNavSub() { renderDaftarMikrocek(); gambarTren(); }
   // ---- Evaluasi Diri: ringkasan mikrocek, saran sistem, dan analisis AI (keputusan 60, 61, 62) ----
   // Saran sistem dihitung server saat Submit Mikrocek. Key AI tetap milik siswa dan tidak pernah dikirim ke server.
   const AI_KEY_STORAGE = 'nugol_ai_api_key';
@@ -1696,9 +1714,8 @@
   const saranPerTO = {};      // tid -> { sistem, ai }
   function muatEvaluasi() {
     const t = toTerakhirSelesai();
-    const el = document.getElementById('body-evaluasi');
-    if (!t) { el.innerHTML = htmlDaftarBelumAda('Belum ada TO yang selesai.'); return; }
-    el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat evaluasi...</p>';
+    if (!t) { susunEvaluasi(htmlDaftarBelumAda('Belum ada TO yang selesai.')); return; }
+    susunEvaluasi('<p class="muted-kecil"><span class="spinner"></span>Memuat saran...</p>');
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
       hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
       mikrocekInfo[t.id] = { perlu: !!j.mikrocek_perlu, sudah: !!j.mikrocek_sudah };
@@ -1707,17 +1724,17 @@
     }).catch(function (e) {
       if (e && e.code === 'belum_dirilis') {
         const waktu = e.rilis_at ? tglWaktu(e.rilis_at) : '';
-        el.innerHTML = '<p class="muted-kecil">Hasil TO ini belum diumumkan.' + (waktu ? ' Evaluasi Diri tersedia pada ' + esc(waktu) + ' WIB.' : '') + '</p>';
+        susunEvaluasi('<p>Hasil ' + esc(t.nama) + ' belum keluar.' + (waktu ? ' Saran belajarmu muncul pada ' + esc(waktu) + ' WIB.' : '') + '</p>');
       } else {
-        el.innerHTML = '<p class="muted-kecil">Evaluasi belum bisa dimuat. Coba lagi beberapa saat lagi.</p>' +
-          '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>';
+        susunEvaluasi('<p>Saran belajar belum bisa dimuat. Coba lagi sebentar.</p>' +
+          '<button type="button" class="tombol-kedua" data-muat-ulang="1" style="margin-top:10px;">Muat ulang</button>');
       }
     });
   }
 
   // Satu saran yang bisa langsung dikerjakan untuk tiap penyebab.
   const LAKUKAN = {
-    'Tidak Tahu Konsep': 'Pilih satu topik dari daftar yang perlu dipelajari. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
+    'Tidak Tahu Konsep': 'Buka lagi pembahasannya di menu Remedial, lalu pilih satu topik. Tulis rangkumannya dengan kata-katamu sendiri, lalu kerjakan 3 soal sejenis tanpa timer.',
     'Salah Hitung': 'Tulis setiap langkah di kertas, terutama tanda negatif dan satuan. Hitung ulang sekali sebelum pindah soal.',
     'Kurang Teliti': 'Garis bawahi apa yang ditanyakan sebelum menghitung, lalu baca pertanyaannya lagi sebelum menjawab.',
     'Kehabisan Waktu': 'Kalau buntu lebih dari satu menit, lewati dulu. Kerjakan soal yang kamu yakin, baru kembali.',
@@ -1738,33 +1755,6 @@
       '<ul class="ev-sebab">' + urut.map(function (x, i) { return '<li><i style="background:' + WARNA_SEBAB[i] + '"></i>' + esc(x.nama) + ' <b>' + x.n + '</b></li>'; }).join('') + '</ul>' +
       (kosong ? '<p class="ev-kecil" style="margin-top:12px;">' + kosong + ' soal kamu kosongkan. Lain kali isi dengan tebakan terbaikmu.</p>' : '') + '</section>';
   }
-  function namaTopik(s) { return String(s.topic || 'Umum').replace(/^Teks \d+\s*•\s*/, '').replace(/\s*(&|dan)\s*Kuantitas P\/Q$|\s*\(Kuantitas P\/Q\)$/, ''); }
-  // Tiga baris subtes yang dilipat. Yang terbuka hanya satu, jadi halamannya tetap pendek.
-  function kartuBelajar(t) {
-    const h = hasilPerTO[t.id] || {}, salah = salahPerTO(h), tag = h.mikrocek || {}, c = h.remedial || {};
-    if (!salah.length) return '';
-    const lipat = function (judul, jumlah, isi, buka) { return '<details name="ev-belajar"' + (buka ? ' open' : '') + '><summary><span>' + judul + '</span><em>' + jumlah + ' soal</em></summary><div class="ev-isi">' + isi + '</div></details>'; };
-    // Hanya 6 yang langsung tampil supaya tidak jadi deretan panjang.
-    const ulang = h.remedial_selesai_at ? salah.filter(function (s) { return c[s.id] && !c[s.id].benar; }) : [];
-    const perSubtes = URUT_SUBTES.map(function (k) {
-      const topik = [];
-      salah.filter(function (s) { return s.subtes === k; }).forEach(function (s) {
-        const n = namaTopik(s), ada = topik.filter(function (x) { return x.nama === n; })[0];
-        if (ada) ada.soal.push(s); else topik.push({ nama: n, soal: [s] });
-      });
-      if (!topik.length) return '';
-      topik.sort(function (a, b) { return b.soal.length - a.soal.length; });
-      return lipat(esc(NAMA_SUBTES[k]), topik.reduce(function (a, x) { return a + x.soal.length; }, 0), topik.map(function (x) {
-        const sebab = x.soal.map(function (s) { return tag[s.id]; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
-        const bagian = h.remedial_selesai_at ? ['button type="button" data-pelajari="' + esc(x.soal[0].id) + '"', 'button'] : ['div', 'div'];
-        return '<' + bagian[0] + ' class="ev-topik"><b>' + esc(x.nama) + '</b><small>' + x.soal.map(function (s) { return esc(s.id); }).join(', ') + (sebab.length ? '. ' + esc(sebab.join(', ')) : '') + '</small></' + bagian[1] + '>';
-      }).join('') + (topik.length > 6 ? '<button type="button" class="ev-lagi">Lihat ' + (topik.length - 5) + ' topik lagi</button>' : ''));
-    }).join('');
-    return '<section class="ev-belajar"><h3>Yang perlu dipelajari</h3>' +
-      (ulang.length ? lipat('Masih salah di Remedial', ulang.length, '<p>Dua kali dicoba dan belum benar.' + (ulang.length > 7 ? ' Mulai dari 6 soal ini.' : ' Dahulukan ini.') + '</p><div class="pelajari">' + ulang.map(function (s) { return '<button type="button" data-pelajari="' + esc(s.id) + '" aria-label="' + esc(s.id + ', ' + namaTopik(s)) + '">' + esc(s.id) + '</button>'; }).join('') + '</div>' + (ulang.length > 7 ? '<button type="button" class="ev-lagi ev-lagi-ulang">Lihat ' + (ulang.length - 6) + ' soal lagi</button>' : ''), true) : '') +
-      perSubtes + (h.remedial_selesai_at ? '' : '<p class="ev-kecil" style="margin-top:10px;">Pembahasannya terbuka setelah Remedial selesai.</p>') + '</section>';
-  }
-
   function kartuSaranAI(t) {
     const data = saranPerTO[t.id] || {};
     let simpan = '';
@@ -1778,70 +1768,62 @@
         : '<p>AI membaca hasilmu, lalu menyusun tiga topik prioritas dan rencana belajar 7 hari.</p>' + form) + '</div></details>';
   }
 
-  const WARNA_SUBTES = { PU: '#1F3D2B', PK: '#C8A27A', PM: '#4F7A5C' };
-  function kartuTren() {
-    // Hanya percobaan pertama tiap TO, urut sesuai daftar TO.
-    const titik = daftarTO
-      .filter(function (x) { return statusTO[x.id] && statusTO[x.id].skor_pertama; })
-      .map(function (x) { return { nama: x.nama, id: x.id, skor: statusTO[x.id].skor_pertama }; })
-      .filter(function (x) { return Object.keys(x.skor).length > 0; });
-
-    if (titik.length < 2) return '';
-
-    const L = 44, A = 24, T = 12, B = 28, W = 560, H = 200;
+  // Dua grafik: percobaan pertama dan percobaan kedua. Baru digambar kalau sudah ada tiga TO, karena dua titik belum menunjukkan arah.
+  const MIN_TREN = 3;
+  const TREN = [
+    { kunci: 'skor_pertama', judul: 'Tren percobaan pertama', ket: 'Kemampuanmu saat pertama kali bertemu soalnya. Ini yang paling mirip UTBK.' },
+    { kunci: 'skor_kedua', judul: 'Tren percobaan kedua', ket: 'Nilaimu setelah Remedial, dengan soal yang sama. Kalau masih rendah, materinya belum kamu kuasai.' },
+  ];
+  const CONTOH_TREN = [{ id: '', skor: { PU: 45, PK: 30, PM: 38 } }, { id: '', skor: { PU: 58, PK: 46, PM: 42 } }, { id: '', skor: { PU: 66, PK: 52, PM: 60 } }, { id: '', skor: { PU: 80, PK: 63, PM: 71 } }];
+  function gambarGrafik(titik) {
+    const ringkas = window.innerWidth < 700 && titik.length <= 5;   // muat di layar HP tanpa digeser
+    const L = ringkas ? 30 : 44, A = ringkas ? 16 : 24, T = 12, B = 28, W = ringkas ? 330 : 560, H = 200;
     const lebar = W - L - A, tinggi = H - T - B;
-    const x = function (i) { return L + (titik.length === 1 ? lebar / 2 : (lebar * i) / (titik.length - 1)); };
+    const x = function (i) { return L + (lebar * i) / (titik.length - 1); };
     const y = function (v) { return T + tinggi - (tinggi * Math.max(0, Math.min(100, v))) / 100; };
-
     let svg = '';
     [0, 25, 50, 75, 100].forEach(function (v) {
       svg += '<line x1="' + L + '" y1="' + y(v) + '" x2="' + (W - A) + '" y2="' + y(v) + '" class="tren-garis"></line>' +
         '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" class="tren-sumbu" text-anchor="end">' + v + '</text>';
     });
-    ['PU', 'PK', 'PM'].forEach(function (kode) {
-      const ada = titik.filter(function (p) { return typeof p.skor[kode] === 'number'; });
-      if (ada.length < 2) return;
-      const d = titik.map(function (p, i) {
-        if (typeof p.skor[kode] !== 'number') return null;
-        return (i === 0 ? 'M' : 'L') + x(i) + ' ' + y(p.skor[kode]);
-      }).filter(Boolean).join(' ');
-      svg += '<path d="' + d + '" fill="none" stroke="' + WARNA_SUBTES[kode] + '" stroke-width="2.5" stroke-linejoin="round"></path>';
-      titik.forEach(function (p, i) {
-        if (typeof p.skor[kode] !== 'number') return;
-        svg += '<circle cx="' + x(i) + '" cy="' + y(p.skor[kode]) + '" r="4" fill="' + WARNA_SUBTES[kode] + '"></circle>';
-      });
+    URUT_SUBTES.forEach(function (kode) {
+      const ada = titik.map(function (p, i) { return { x: x(i), v: p.skor[kode] }; }).filter(function (p) { return typeof p.v === 'number'; });
+      svg += '<path d="' + ada.map(function (p, i) { return (i ? 'L' : 'M') + p.x + ' ' + y(p.v); }).join(' ') + '" fill="none" class="tren-' + kode + '" stroke-width="2.5" stroke-linejoin="round"></path>';
+      ada.forEach(function (p) { svg += '<circle cx="' + p.x + '" cy="' + y(p.v) + '" r="4" class="tren-' + kode + '" stroke="none"></circle>'; });
     });
-    titik.forEach(function (p, i) {
-      svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" class="tren-sumbu" text-anchor="middle">' + esc(p.id) + '</text>';
-    });
-
-    const legenda = ['PU', 'PK', 'PM'].map(function (kode) {
-      return '<span class="legenda-item"><span class="titik" style="background:' + WARNA_SUBTES[kode] + '"></span>' +
-        esc(NAMA_SUBTES[kode]) + '</span>';
-    }).join('');
-
-    return '<section class="ev-tren"><h3>Tren skor</h3>' +
-      '<div class="geser" tabindex="0" role="region" aria-label="Grafik tren, bisa digeser ke samping"><svg viewBox="0 0 ' + W + ' ' + H + '" class="tren-svg" role="img" aria-label="Tren skor per subtes">' + svg + '</svg></div>' +
-      '<div class="legenda">' + legenda + '</div><p class="ev-kecil">Dihitung dari percobaan pertama tiap TO.</p></section>';
+    titik.forEach(function (p, i) { svg += '<text x="' + x(i) + '" y="' + (H - 8) + '" class="tren-sumbu" text-anchor="middle">' + esc(p.id) + '</text>'; });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tren-svg' + (ringkas ? ' ringkas' : '') + '" aria-hidden="true">' + svg + '</svg>';
+  }
+  function kartuTren(x) {
+    const titik = daftarTO.filter(function (t) { const s = (statusTO[t.id] || {})[x.kunci]; return s && Object.keys(s).length > 0; })
+      .map(function (t) { return { id: t.id, skor: statusTO[t.id][x.kunci] }; });
+    const kepala = '<section class="ev-tren"><h3>' + x.judul + '</h3><p class="ev-kecil">' + x.ket + '</p>';
+    if (titik.length < MIN_TREN) return kepala + '<div class="tren-tutup"><div class="tren-buram" aria-hidden="true">' + gambarGrafik(CONTOH_TREN) + '</div><p>Data ditampilkan minimal ' + MIN_TREN + 'x Tryout<small>Kamu baru punya ' + titik.length + '.</small></p></div></section>';
+    const baca = titik.map(function (p) { return p.id + ': ' + URUT_SUBTES.map(function (k) { return k + ' ' + (p.skor[k] === undefined ? '-' : p.skor[k]); }).join(', '); }).join('. ');
+    return kepala + '<div class="geser" tabindex="0" role="img" aria-label="' + esc(x.judul + '. ' + baca) + '">' + gambarGrafik(titik) + '</div>' +
+      '<div class="legenda">' + URUT_SUBTES.map(function (k) { return '<span class="legenda-item"><span class="titik tren-' + k + '"></span>' + esc(NAMA_SUBTES[k]) + '</span>'; }).join('') + '</div></section>';
+  }
+  function gambarTren() {
+    const el = document.getElementById('ev-tren');
+    if (el) { el.innerHTML = TREN.map(kartuTren).join(''); cekGeser(); }
+  }
+  // Kiri: saran untuk TO terakhir. Kanan (di HP: bawah): dua grafik, selalu tampil.
+  function susunEvaluasi(isi) {
+    const el = document.getElementById('body-evaluasi');
+    el.innerHTML = '<div class="ev"><div>' + isi + '</div><div id="ev-tren"></div></div>';
+    gambarTren();
+    return el;
   }
 
   function renderEvaluasi(t) {
-    const el = document.getElementById('body-evaluasi');
     const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
     if (info.perlu && !info.sudah) {
-      el.innerHTML = '<p class="muted-kecil">Isi Mikrocek ' + esc(t.nama) + ' dulu. Setelah itu, yang perlu kamu pelajari muncul di sini.</p>' +
-        '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:10px;">Buka Mikrocek</button>';
+      susunEvaluasi('<p>Isi Mikrocek ' + esc(t.nama) + ' dulu. Setelah itu, saran belajarmu muncul di sini.</p>' +
+        '<button type="button" class="tombol-kedua" data-buka-mikrocek="1" style="margin-top:10px;">Buka Mikrocek</button>')
+        .querySelector('[data-buka-mikrocek]').addEventListener('click', function () { tampilBagian('mikrocek'); });
       return;
     }
-    el.innerHTML = '<div class="ev"><div>' + kartuFokus(t) + kartuTren() + '</div><div>' + kartuBelajar(t) + kartuSaranAI(t) + '</div></div>';
-    cekGeser();
-    const lagi = el.querySelectorAll('.ev-lagi');
-    lagi.forEach(function (b) { b.addEventListener('click', function () { b.parentElement.classList.add('semua'); }); });
-    el.querySelectorAll('[data-pelajari]').forEach(function (b) {
-      b.addEventListener('click', function () { bukaPembahasan(t, b.getAttribute('data-pelajari')); });
-    });
-    const bukaMk = el.querySelector('[data-buka-mikrocek]');
-    if (bukaMk) bukaMk.addEventListener('click', function () { tampilBagian('mikrocek'); });
+    const el = susunEvaluasi(kartuFokus(t) + (iniHp ? '' : kartuSaranAI(t)));
     const btnAI = el.querySelector('[data-analisis-ai]');
     if (btnAI) btnAI.addEventListener('click', function () { mintaSaranAI(btnAI.getAttribute('data-analisis-ai')); });
   }
@@ -1917,23 +1899,34 @@
     });
   }
 
-  // buka = true: layar Mikrocek langsung dibuka kalau ada yang harus diisi atau dibaca.
-  function muatMikrocek(buka) {
-    const t = toTerakhirSelesai();
-    const el = document.getElementById('body-mikrocek');
-    if (!t) { el.innerHTML = htmlDaftarBelumAda('Belum ada TO yang selesai.'); return; }
-    el.innerHTML = '<p class="muted-kecil"><span class="spinner"></span>Memuat mikrocek...</p>';
+  // Daftar Mikrocek: satu baris per TO yang pernah dikerjakan. Yang sudah beres bertanda centang hijau.
+  const IKON_CENTANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  function renderDaftarMikrocek() {
+    const el = document.getElementById('body-mikrocek'), list = daftarTO.filter(function (t) { return t.percobaan === 'selesai'; });
+    if (!list.length) { el.innerHTML = htmlDaftarBelumAda('Belum ada TO yang selesai. Mikrocek muncul setelah hasil TO keluar.'); return; }
+    el.innerHTML = list.map(function (t) {
+      const s = statusTO[t.id], tahap = tahapTO(t), beres = tahap === 'remedial' || tahap === 'tuntas';
+      const ket = !tahap ? 'Memuat status...' : tahap === 'tunggu' ? 'Hasil belum keluar.' + (s.rilis_at ? ' Bisa diisi mulai ' + tglWaktu(s.rilis_at) + ' WIB.' : '')
+        : tahap === 'mikrocek' ? (s.salah ? s.salah + ' soal' : 'Soal') + ' salah atau kosong perlu ditandai penyebabnya.' : s.percobaan === 1 && !s.salah ? 'Selesai. Semua jawabanmu benar, tidak ada yang perlu diisi.' : 'Selesai';
+      return '<div class="rem-baris mk-baris' + (beres ? ' beres' : '') + '"><i aria-hidden="true">' + (beres ? IKON_CENTANG : '') + '</i><div><b>' + esc(t.nama) + '</b><span>' + esc(ket) + '</span></div>' +
+        (tahap === 'mikrocek' ? '<button type="button" class="tombol-utama" data-isi-mikrocek="' + esc(t.id) + '">' + (hasilPerTO[t.id] && Object.keys(bacaDraf(t.id)).length ? 'Lanjutkan Mikrocek' : 'Isi Mikrocek') + '</button>' : '') + '</div>';
+    }).join('');
+    el.querySelectorAll('[data-isi-mikrocek]').forEach(function (b) {
+      b.addEventListener('click', function () { bukaMikrocek(daftarTO.find(function (x) { return x.id === b.getAttribute('data-isi-mikrocek'); }), b); });
+    });
+  }
+  let mkMemuat = false;
+  function bukaMikrocek(t, tombol) {
+    if (!t || mkMemuat) return;
+    mkMemuat = true; if (tombol) { tombol.disabled = true; tombol.textContent = 'Membuka...'; }
     panggilFungsi({ aksi: 'siswa_hasil', tryout_id: t.id }).then(function (j) {
+      mkMemuat = false;
       hasilPerTO[t.id] = j.hasil || { soal: [], subtes: {} };
       mikrocekInfo[t.id] = { perlu: !!j.mikrocek_perlu, sudah: !!j.mikrocek_sudah };
-      renderMikrocek(t, buka && !document.getElementById('sec-mikrocek').classList.contains('hidden'));
+      renderDaftarMikrocek(); isiMikrocek(t);
     }).catch(function (e) {
-      if (e && e.code === 'belum_dirilis') {
-        const waktu = e.rilis_at ? tglWaktu(e.rilis_at) : '';
-        el.innerHTML = '<p class="muted-kecil">Hasil TO ini belum diumumkan.' + (waktu ? ' Hasil akan tersedia pada ' + esc(waktu) + ' WIB.' : '') + '</p>';
-      } else {
-        el.innerHTML = '<p class="muted-kecil">Mikrocek belum bisa dimuat sekarang. Coba lagi beberapa saat lagi.</p>';
-      }
+      mkMemuat = false; renderDaftarMikrocek();
+      showToast(e && e.code === 'belum_dirilis' ? 'Hasil TO ini belum keluar.' : 'Mikrocek belum bisa dibuka. Coba lagi sebentar.');
     });
   }
   // Pesan singkat di bawah layar. Dipakai tombol remedial dan mikrocek.
@@ -2181,35 +2174,15 @@
   }
 
   // Kartu di bagian Mikrocek. Layar penuhnya langsung dibuka kalau ada yang harus diisi atau dibaca.
-  function renderMikrocek(t, buka) {
-    const el = document.getElementById('body-mikrocek');
-    const h = hasilPerTO[t.id] || {};
-    const soal = fkUrutkan(h.soal || []);
-    const info = mikrocekInfo[t.id] || { perlu: false, sudah: false };
-    if (!soal.length) { el.innerHTML = '<p class="muted-kecil">Rincian soal belum bisa dimuat. Coba lagi beberapa saat lagi.</p>'; return; }
-    const salah = soal.filter(function (s) { return s.skor < 1; }).length;
-    function kartu(teks, tombol, aksi) {
-      el.innerHTML = '<p class="muted-kecil">' + teks + '</p><button type="button" class="tombol-kedua" style="margin-top:10px;">' + tombol + '</button>';
-      el.querySelector('button').addEventListener('click', aksi);
-    }
-    if (info.perlu && salah) {
-      const isi = function () {
-        const tag = bacaDraf(t.id);
-        let i = soal.findIndex(function (s) { return s.skor < 1 && !tag[s.id]; });
-        const lengkap = i === -1;
-        if (lengkap) i = soal.findIndex(function (s) { return s.skor < 1; });
-        fkBuka({ jenis: 'isi', layar: lengkap ? 'kirim' : 'soal', t: t, soal: soal, i: i, tag: tag, setelahTutup: function () { if (hasilPerTO[t.id]) renderMikrocek(t); else muatMikrocek(); } });
-      };
-      const n = Object.keys(bacaDraf(t.id)).length;
-      kartu(salah + ' soal salah atau kosong perlu ditandai penyebabnya.' + (n ? ' Sudah ' + n + ', pilihanmu tersimpan di perangkat ini.' : ''), n ? 'Lanjutkan Mikrocek' : 'Mulai Mikrocek', isi);
-      if (buka) isi();
-      return;
-    }
-    // Sesudah dikirim, soalnya tidak ditampilkan lagi di sini supaya tidak mudah disebarkan (permintaan pemilik, 2 Jan 2027).
-    if (!salah) { el.innerHTML = '<p class="muted-kecil">Semua jawabanmu di TO ini benar. Tidak ada Mikrocek dan Remedial.</p>'; return; }
-    if (h.remedial_selesai_at) { el.innerHTML = '<p class="muted-kecil">Mikrocek dan Remedial TO ini sudah selesai. Soal yang salah dan kosong bisa dibaca lagi di menu Remedial.</p>'; return; }
-    kartu((info.sudah ? 'Mikrocek TO ini sudah dikirim.' : 'Mikrocek hanya diisi sekali, di percobaan pertama.') +
-      ' Sekarang kerjakan ulang soal yang salah dan kosong di Remedial.', 'Kerjakan Remedial', function () { bukaRemedial(t); });
+  // Sesudah dikirim, soalnya tidak ditampilkan lagi supaya tidak mudah disebarkan (permintaan pemilik, 2 Jan 2027).
+  function isiMikrocek(t) {
+    const soal = fkUrutkan((hasilPerTO[t.id] || {}).soal || []), info = mikrocekInfo[t.id] || {};
+    if (!info.perlu || !soal.some(function (s) { return s.skor < 1; })) { cekStatusTO(); return; }
+    const tag = bacaDraf(t.id);
+    let i = soal.findIndex(function (s) { return s.skor < 1 && !tag[s.id]; });
+    const lengkap = i === -1;
+    if (lengkap) i = soal.findIndex(function (s) { return s.skor < 1; });
+    fkBuka({ jenis: 'isi', layar: lengkap ? 'kirim' : 'soal', t: t, soal: soal, i: i, tag: tag, setelahTutup: renderDaftarMikrocek });
   }
   // Mode baca: hanya soal yang dulu salah atau kosong, beserta pembahasannya. Terbuka setelah Remedial selesai.
   function bukaPembahasan(t, soalId) {
@@ -2245,7 +2218,6 @@
     const ini = { jenis: 'remedial', layar: 'muat', t: t, setelahTutup: function () {
       delete hasilPerTO[t.id];
       cekStatusTO();
-      if (document.getElementById('body-mikrocek').offsetParent) muatMikrocek();
       if (document.getElementById('body-evaluasi').offsetParent) muatEvaluasi();
     } };
     fkBuka(ini);
@@ -2485,8 +2457,6 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        const sec = e.target.closest('[data-sec]');
-        if (sec) { bukaBagian(sec.getAttribute('data-sec')); return; }
         const item = e.target.closest('[data-toggle-item]');
         if (item) {
           const body = item.parentElement.querySelector('.to-body');
