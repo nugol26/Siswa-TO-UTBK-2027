@@ -1645,8 +1645,8 @@
     if (document.querySelector('dialog.tahan[open]')) return;
     const ulang = t.percobaan === 'selesai', d = document.createElement('dialog');
     d.className = 'tahan'; d.setAttribute('aria-labelledby', 'mulai-judul');
-    d.innerHTML = '<h2 id="mulai-judul">' + (ulang ? 'Kerjakan kembali ' : 'Mulai ') + esc(t.nama) + '?</h2><p>' + esc(teksIsiTO(t)) + '. Waktunya berjalan terus sejak kamu mulai, walaupun halamannya ditutup.' + (ulang ? ' Ini kesempatan terakhirmu untuk TO ini.' : '') + '</p>' +
-      '<button type="button" class="tombol-utama" data-ya="1">Mulai sekarang</button><button type="button" class="tombol-kedua">Nanti</button>';
+    d.innerHTML = '<h2 id="mulai-judul">Apakah kamu sudah yakin untuk ' + (ulang ? 'mengerjakan kembali' : 'memulai simulasi') + '?</h2><p><b>' + esc(t.nama) + '</b><br>' + esc(teksIsiTO(t)) + '. Waktunya berjalan terus sejak dimulai.' + (ulang ? ' Ini kesempatan terakhirmu untuk TO ini.' : '') + '</p>' +
+      '<button type="button" class="tombol-utama" data-ya="1">Ya</button><button type="button" class="tombol-kedua">Tidak</button>';
     d.addEventListener('click', function (e) {
       const b = e.target.closest('button'); if (!b) return;
       if (!b.dataset.ya) { d.close(); return; }
