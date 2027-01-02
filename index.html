@@ -394,6 +394,9 @@
 
 
   /* ==================== Mikrocek dan Remedial: satu soal per layar ==================== */
+  #watermark { position: fixed; inset: 0; z-index: 61; display: none; flex-wrap: wrap; align-content: space-around; justify-content: space-around; overflow: hidden; pointer-events: none; transform: rotate(-24deg) scale(1.4); opacity: .07; color: #1F3D2B; } html.fk-terbuka #watermark { display: flex; } html.dark #watermark { color: #F4ECE1; } #watermark span { padding: 18px 24px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  html.fk-terbuka .fk { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } html.fk-terbuka .fk input { -webkit-user-select: text; user-select: text; }
+  @media print { html.fk-terbuka body { display: none !important; } }
   .fk { --fk-panel: #1F3D2B; --fk-sudah: #1F3D2B; --fk-sudah-teks: #F4ECE1; --fk-benar: #2F5A3D; --fk-benar-garis: #4F7A5C; --fk-benar-bg: #EDF2EA;
     --fk-salah: #A94438; --fk-salah-bg: #F8ECE8; --fk-kotak: #FFFFFF; --fk-halus: #5B6356; --fk-ingat: #EFE4D2;
     position: fixed; inset: 0; z-index: 60; background: var(--bg); color: var(--text); display: flex; flex-direction: column; font-size: 16px; line-height: 1.5; }
@@ -1043,6 +1046,7 @@
   function tampilPeserta(nomor, berlakuSampai) {
     const habis = berlakuSampai && new Date(berlakuSampai).getTime() < Date.now() ? 'Masa berlaku habis pada ' + tglSaja(berlakuSampai) : '';
     document.getElementById('welcome-habis').textContent = habis; document.getElementById('hp-habis').textContent = habis;
+    nomorPeserta = nomor || '';
     document.getElementById('data-nomor').textContent = nomor || '-';
     document.getElementById('data-berlaku').textContent = berlakuSampai ? tglSaja(berlakuSampai) : 'Tanpa batas';
   }
@@ -1786,9 +1790,9 @@
   }
   function evKartuLatih(x, akhir) {
     const m = EV_MAMPU.find(function (y) { return y.k === x.kendala; }), d = EV_MODEL.find(function (y) { return y[0] === x.model; }), ulang = x.to.length > 1;
-    const simpul = m ? (EV_SIMPUL[x.model] || {})[x.kendala] : '';
+    const simpul = x.lambat ? 'Di Remedial kamu sudah bisa, tapi butuh waktu lebih lama dari waktu idealnya. Yang dilatih sekarang kecepatannya, bukan materinya.' : m ? (EV_SIMPUL[x.model] || {})[x.kendala] : '';
     return '<div class="ev-latih"><h4>' + esc(x.tujuan) + '</h4><p class="ev-kapan' + (ulang ? ' ulang' : '') + '">' + (ulang ? 'Masih salah di ' + esc(evGabung(x.to)) : (akhir && x.to[0] === akhir ? 'Baru di ' : 'Di ') + esc(x.to[0])) + '</p>' +
-      '<div class="ev-cip">' + (m ? '<span>' + m.kendala + '</span>' : '') + (d ? '<span>' + d[1] + '</span>' : '') + '</div><p>' + (simpul || '') + (x.saran ? ' ' + esc(x.saran) : '') + '</p></div>';
+      '<div class="ev-cip">' + (m ? '<span>' + m.kendala + '</span>' : '') + (d ? '<span>' + d[1] + '</span>' : '') + (x.lambat ? '<span>Kurang cepat</span>' : '') + '</div><p>' + (simpul || '') + (x.saran ? ' ' + esc(x.saran) : '') + '</p></div>';
   }
   function evMateri(to, latih) {
     const akhir = to.length > 1 ? to[to.length - 1].id : '', tampil = evSemua ? latih : latih.slice(0, 3);
@@ -2059,10 +2063,27 @@
     document.getElementById('fokus').classList.remove('hidden');
     // Tombol kembali di ponsel menutup layar ini, bukan keluar dari halaman.
     if (baru) { try { history.pushState({ fokus: 1 }, ''); } catch (e) { /* diabaikan */ } }
+    pasangWatermark();
     fkGambar(true);
     document.getElementById('fokus').focus({ preventScroll: true });
     layarPenuh(true);
   }
+  // Perlindungan soal, sama seperti halaman ujian: watermark identitas dan soal tidak bisa disalin atau dicetak.
+  // Ini pencegahan, bukan jaminan. Foto dari perangkat lain tidak bisa dicegah.
+  let nomorPeserta = '';
+  function pasangWatermark() {
+    const teks = [nomorPeserta, emailUser].filter(Boolean).join('  \u00b7  ');
+    let w = document.getElementById('watermark');
+    if (!w) { w = document.createElement('div'); w.id = 'watermark'; w.setAttribute('aria-hidden', 'true'); document.body.appendChild(w); }
+    w.innerHTML = new Array(61).join('<span>' + esc(teks) + '</span>');
+  }
+  // Kotak isian tetap bisa dipakai seperti biasa.
+  function jagaSoal(e) { if (fk && !(e.target.closest && e.target.closest('input, textarea'))) e.preventDefault(); }
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (n) { document.addEventListener(n, jagaSoal); });
+  document.addEventListener('keydown', function (e) {
+    const k = (e.key || '').toLowerCase();
+    if (fk && (e.ctrlKey || e.metaKey) && (['p', 's', 'u'].indexOf(k) !== -1 || (['c', 'x', 'a'].indexOf(k) !== -1 && !(e.target.closest && e.target.closest('input, textarea'))))) e.preventDefault();
+  });
   // Sama seperti halaman ujian. Browser yang tidak mendukung (misalnya iPhone) tetap memakai satu halaman penuh biasa.
   function layarPenuh(nyala) {
     const akar = document.documentElement;
@@ -2074,7 +2095,7 @@
   function fkSembunyi() {
     if (!fk) return;
     const lama = fk;
-    fk = null;
+    fk = null; catatJam();
     document.documentElement.classList.remove('fk-terbuka');
     document.getElementById('fokus').classList.add('hidden');
     document.getElementById('fokus').innerHTML = '';
@@ -2402,16 +2423,28 @@
       panel = '<div class="fk-arahan" style="color:inherit;">' + (sebab ? '<h2>Waktu itu kamu ' + sebab.dulu + '</h2><p>' + sebab.tip + '</p>' : '<h2>Coba kerjakan lagi</h2><p>Kerjakan sendiri dulu, pelan-pelan.</p>') + '</div>' +
         '<button type="button" class="fk-utama" id="fk-periksa" data-fk="periksa"' + (siap && !fk.sibuk ? '' : ' disabled') + '>' + (fk.sibuk ? 'Memeriksa...' : siap ? 'Periksa jawaban' : 'Jawab dulu') + '</button>' +
         (fk.galat ? '<p class="fk-galat" role="alert">' + esc(fk.galat) + '</p>' : '') +
-        '<p class="fk-arahan" style="margin:14px 0 0;">Pembahasan muncul setelah kamu menjawab. Tanpa timer, bisa dicicil, dan skor TO-mu tidak berubah.</p>';
+        '<p class="fk-arahan" style="margin:14px 0 0;">Pembahasan muncul setelah kamu menjawab. Tidak ada batas waktu, bisa dicicil, dan skor TO-mu tidak berubah. Lama mengerjakan hanya dipakai untuk saran di Evaluasi Diri.</p>';
     }
     return fkKepala('Remedial ' + fk.t.id, sudah + ' dari ' + total + ' selesai', total ? sudah / total * 100 : 100, true) +
       '<div class="fk-badan"><aside class="fk-peta" aria-label="Daftar soal">' + peta + '</aside><main class="fk-soal' + (fk.semua ? ' semua' : '') + '">' + isi + '</main><div class="fk-panel">' + panel + '</div></div>';
   }
+  // Lama mengerjakan tiap soal Remedial, tanpa batas waktu. Dipakai untuk saran "kurang cepat" di Evaluasi Diri.
+  // Hanya dihitung selama soalnya terlihat dan belum dijawab.
+  const jamRem = { id: '', sejak: 0, ms: {} };
+  function catatJam() {
+    const kini = Date.now();
+    if (jamRem.id) jamRem.ms[jamRem.id] = (jamRem.ms[jamRem.id] || 0) + kini - jamRem.sejak;
+    const jalan = fk && fk.jenis === 'remedial' && fk.layar === 'soal' && fk.kini && !fk.cek && !fk.sibuk && !document.hidden;
+    jamRem.id = jalan ? fk.t.id + '|' + fk.kini.id : ''; jamRem.sejak = kini;
+  }
+  document.addEventListener('visibilitychange', catatJam);
   function fkPeriksa() {
     if (fk.sibuk || fk.cek || !fkJawabLengkap()) return;
     const ini = fk, s = fk.kini;
+    catatJam();
+    const lama = Math.max(1, Math.round((jamRem.ms[fk.t.id + '|' + s.id] || 0) / 1000));
     fk.sibuk = true; fk.galat = ''; fkGambar();
-    panggilFungsi({ aksi: 'siswa_ulang_cek', tryout_id: fk.t.id, soal_id: s.id, jawaban: fk.jawab, ke: ((fk.catatan[s.id] || {}).kali || 0) + 1 }).then(function (j) {
+    panggilFungsi({ aksi: 'siswa_ulang_cek', tryout_id: fk.t.id, soal_id: s.id, jawaban: fk.jawab, waktu: lama, ke: ((fk.catatan[s.id] || {}).kali || 0) + 1 }).then(function (j) {
       ini.sibuk = false;
       ini.catatan[s.id] = j.catatan || { kali: 1, benar: !!j.benar };
       ini.cek = { benar: !!j.benar, kunci: j.kunci, pembahasan: j.pembahasan, catatan: ini.catatan[s.id], selesai: !!j.selesai };
@@ -2474,6 +2507,7 @@
     const m1 = el.querySelector('.fk-soal'), b1 = el.querySelector('.fk-badan');
     if (m1) m1.scrollTop = posisi[0];
     if (b1) b1.scrollTop = posisi[1];
+    catatJam();
   }
   function fkPindah(i) { fk.i = Math.max(0, Math.min(fk.soal.length - 1, i)); fk.bahas = false; fk.semua = false; fk.akhir = null; fk.ubah = false; fk.peta = false; fk.layar = 'soal'; fkGambar(true); }
   function fkKe(nama) { const f = fk; if (f) { f.setelahTutup = null; fkTutup(); } delete hasilPerTO[f.t.id]; cekStatusTO(); tampilBagian(nama); window.scrollTo(0, 0); }
