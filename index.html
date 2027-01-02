@@ -1756,7 +1756,10 @@
     },
   };
   // Nilai kemampuan = soal benar dibagi (soal benar + soal yang salah karena kendala itu).
-  function evNilai(t, k) { const n = t.benar + (t.kendala[k] || 0); return n ? Math.round(100 * t.benar / n) : null; }
+  // Di bawah 10 soal hasilnya kebetulan (2 benar dan 48 kehabisan waktu akan terbaca "Ketelitian 100%"), jadi tidak dinilai.
+  const EV_MIN_SOAL = 10;
+  function evNilai(t, k) { const n = t.benar + (t.kendala[k] || 0); return n >= EV_MIN_SOAL ? Math.round(100 * t.benar / n) : null; }
+  function evKurang(to) { return to.some(function (t) { return EV_MAMPU.some(function (m) { return evNilai(t, m.k) === null; }); }) ? ' Tanda - berarti soalnya belum cukup untuk dinilai.' : ''; }
   function evGabung(a) { return a.length < 2 ? a.join('') : a.length === 2 ? a.join(' dan ') : a.slice(0, -1).join(', ') + ', dan ' + a[a.length - 1]; }
   function evTerendah(t) { return EV_MAMPU.map(function (m) { return { m: m, v: evNilai(t, m.k) }; }).filter(function (x) { return x.v !== null; }).sort(function (a, b) { return a.v - b.v; })[0]; }
   function evKesimpulan(to) {
@@ -1790,9 +1793,9 @@
   function evPotong(to) { const maks = window.innerWidth < 700 ? 6 : 10; return to.slice(-maks); }
   function evTerakhir(to) { const p = evPotong(to); return p.length < to.length ? ' Menampilkan ' + p.length + ' TO terakhir.' : ''; }
   function evMampu(to) {
-    if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].nama) + '. Makin panjang makin baik.</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
+    if (to.length === 1) return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Hasil ' + esc(to[0].nama) + '. Makin panjang makin baik.' + evKurang(to) + '</p>' + EV_MAMPU.map(function (m) { const v = evNilai(to[0], m.k); return '<div class="ev-satu"><p><b>' + m.nama + '</b><b>' + (v === null ? '-' : v + '%') + '</b></p><div><i style="width:' + (v || 0) + '%"></i></div></div>'; }).join('') + '</section>';
     const p = evPotong(to);
-    return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + '</p><div class="ev-empat">' + EV_MAMPU.map(function (m) {
+    return '<section class="ev-kartu"><h3>Kemampuan Diri</h3><p class="ev-kecil">Makin tinggi makin baik.' + evTerakhir(to) + evKurang(p) + '</p><div class="ev-empat">' + EV_MAMPU.map(function (m) {
       const t = p.map(function (x) { return { id: x.id, v: evNilai(x, m.k) }; });
       return '<div role="img" aria-label="' + esc(m.nama + '. ' + t.map(function (x) { return x.id + ' ' + (x.v === null ? 'tidak ada' : x.v + ' persen'); }).join(', ')) + '"><h4>' + m.nama + '</h4><div class="ev-tiang">' + evBatang(t) + '</div><div class="ev-sumbu">' + t.map(function (x) { return '<span>' + esc(x.id) + '</span>'; }).join('') + '</div></div>';
     }).join('') + '</div></section>';
@@ -2585,6 +2588,7 @@
       pasangIdle();
     }
     document.body.classList.add('app-mode');
+    document.title = 'Halaman Siswa | Simulasi TO UTBK 2027';
     document.getElementById('login-card').classList.add('hidden');
     document.getElementById('app-shell').classList.remove('hidden');
     document.getElementById('btn-keluar').classList.remove('hidden');
