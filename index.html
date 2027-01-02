@@ -1881,7 +1881,7 @@
     if (!data) { el.innerHTML = '<div class="ev-ai"><h3>Analisis AI</h3><p class="muted-kecil"><span class="spinner"></span>Memuat...</p></div>'; return; }
     let simpan = '';
     try { simpan = sessionStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
-    const form = '<label class="label-eval" for="key-ai">API key Gemini atau OpenAI</label><input id="key-ai" class="isian-eval" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel API key" value="' + esc(simpan).replace(/"/g, '&quot;') + '">' +
+    const form = '<label class="label-eval" for="key-ai">API key Gemini atau OpenAI</label><input id="key-ai" class="isian-eval" style="-webkit-text-security:disc" type="text" name="key-ai" autocomplete="off" data-1p-ignore data-lpignore="true" readonly onfocus="this.readOnly=false" autocapitalize="off" spellcheck="false" placeholder="Tempel API key" value="' + esc(simpan).replace(/"/g, '&quot;') + '">' +
       '<p class="ev-kecil" style="margin-top:6px;">Belum punya? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Ambil di Google AI Studio</a>. Key tidak dikirim ke server kami.</p>' +
       '<label class="label-eval" for="catatan-ai">Pesan untuk AI, boleh kosong</label><textarea id="catatan-ai" class="isian-eval" rows="2" maxlength="500" placeholder="Saya sering terburu-buru di PK."></textarea>' +
       '<button type="button" class="tombol-utama" id="btn-analisis-ai" data-analisis-ai="' + esc(t.id) + '" style="margin-top:14px;">Mulai analisis</button><p class="msg" id="msg-ai"></p>';
@@ -1939,6 +1939,8 @@
     const catatan = (document.getElementById('catatan-ai').value || '').trim();
     if (!t) return;
     if (!key) { msg.textContent = 'Isi API key milikmu dulu.'; return; }
+    // Yang bukan API key tidak pernah dikirim ke mana pun, misalnya kata sandi yang terisi otomatis oleh browser.
+    if (!/^(AIza[\w-]{30,}|AQ\.[\w.-]{20,}|sk-[\w-]{20,})$/.test(key)) { document.getElementById('key-ai').value = ''; msg.textContent = 'Yang ditempel bukan API key, jadi tidak dikirim. Key Gemini diawali AIza atau AQ, key OpenAI diawali sk-.'; return; }
     try { sessionStorage.setItem(AI_KEY_STORAGE, key); } catch (e) {}
 
     const h = hasilPerTO[t.id] || { soal: [] };
